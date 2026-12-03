@@ -1,4 +1,5 @@
 import { save } from './admin-ui';
+import { bindSupplierQuotes } from './admin-supplier-quotes';
 
 const panel = document.querySelector<HTMLElement>('[data-admin-orders]');
 
@@ -9,6 +10,7 @@ if (panel) {
   const heading = panel.querySelector<HTMLElement>('#order-list')!;
   let results = panel.querySelector<HTMLElement>('[data-order-results]')!;
   let busy = false;
+  bindSupplierQuotes(results);
 
   async function update(success: string) {
     const url = new URL(search.action);
@@ -25,6 +27,7 @@ if (panel) {
     if (!next) throw new Error();
     results.replaceWith(next);
     results = next;
+    bindSupplierQuotes(results);
     feedback.textContent = success;
   }
 

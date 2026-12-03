@@ -1,4 +1,5 @@
 import { money } from './catalog';
+import { loadSupplierQuotes } from './admin-supplier-quotes';
 import { validCode } from './http';
 import { expireReservations, orderStages, type OrderRow } from './orders';
 
@@ -70,5 +71,6 @@ export async function loadAdminOrders(db: D1Database, request: Request, url: URL
       ORDER BY COALESCE(shipped_at, created_at) DESC, order_code DESC LIMIT ? OFFSET ?`)
     .bind(...terms, limit + 1, (page - 1) * limit).all<OrderRow>();
   const orders = orderResult.results.slice(0, limit);
-  return { orders, filter, query, page, hasNext: orderResult.results.length > limit, label: stages.find(stage => stage.id === filter)?.label };
+  const supplierQuotes = await loadSupplierQuotes(db, orders);
+  return { orders, supplierQuotes, filter, query, page, hasNext: orderResult.results.length > limit, label: stages.find(stage => stage.id === filter)?.label };
 }

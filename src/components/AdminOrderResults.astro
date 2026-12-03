@@ -1,6 +1,8 @@
 ---
 import { ArrowUpRight, Copy, Truck } from '@lucide/astro';
 import { adminDate, orderWhatsApp } from '../lib/admin-orders';
+import AdminSupplierQuotes from './AdminSupplierQuotes.astro';
+import { orderProductLabel, type QuoteLine } from '../lib/supplier-quotes';
 import { money } from '../lib/catalog';
 import { documentFormat } from '../lib/checkout-document';
 import { shippingLabels } from '../lib/http';
@@ -8,22 +10,21 @@ import { orderItems, orderStatusLabel, type OrderRow } from '../lib/orders';
 
 interface Props {
   orders: OrderRow[];
+  supplierQuotes: Map<string, QuoteLine[]>;
   filter: string;
   query: string;
   page: number;
   hasNext: boolean;
 }
 
-const { orders, filter, query, page, hasNext } = Astro.props;
+const { orders, supplierQuotes, filter, query, page, hasNext } = Astro.props;
 ---
 <div data-order-results data-page={page}>
   {orders.length ? orders.map(order => {
     const whatsApp = orderWhatsApp(order, Astro.url.origin);
     const documentLabel = documentFormat(order.document_type)?.label ?? 'Documento';
-    const perfumes = orderItems(order.items_json).map(({ quantity, name, brand, volume }) => {
-      const fullName = brand ? `${name} de ${brand}` : name;
-      return `${quantity} × ${fullName}${volume ? ` · ${volume} ml` : ''}`;
-    });
+    const perfumes = orderItems(order.items_json).map(orderProductLabel);
+    const quotes = supplierQuotes.get(order.order_code);
     const dispatchData = [
       `Cliente: ${order.customer_name}`,
       `Celular: +51 ${order.customer_phone}`,
@@ -56,6 +57,7 @@ const { orders, filter, query, page, hasNext } = Astro.props;
       <p class="error-message" role="alert"></p>
       <p class="muted admin-copy-status" role="status" data-copy-message></p>
       <textarea class="admin-copy-fallback" aria-label="Datos de envío para copiar" data-copy-fallback readonly hidden></textarea>
+      {quotes?.length && <AdminSupplierQuotes code={order.order_code} lines={quotes} />}
       {['PAID', 'PACKING', 'SHIPPED'].includes(order.status) && <details class="admin-editor admin-dispatch">
         <summary><Truck size={18} aria-hidden="true" /> {order.status === 'SHIPPED' ? 'Editar datos de envío' : 'Registrar envío'}</summary>
         <form data-dispatch-form class="admin-editor-form" action="/api/admin/dispatch" method="post" enctype="multipart/form-data">

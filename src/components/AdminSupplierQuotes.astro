@@ -1,0 +1,59 @@
+---
+import { ArrowUpRight, MessagesSquare } from '@lucide/astro';
+import { quoteGroups, quoteWhatsApp, type QuoteLine } from '../lib/supplier-quotes';
+
+interface Props { code: string; lines: QuoteLine[] }
+const { code, lines } = Astro.props;
+const groups = [...quoteGroups(lines).values()];
+const choices = lines.flatMap((line, index) => line.suppliers.length > 1 ? [{ ...line, index }] : []);
+const unassigned = lines.filter(line => !line.suppliers.length);
+---
+<details class="admin-editor order-quotes" data-supplier-quotes={code} data-quote-lines={JSON.stringify(lines)}>
+  <summary><MessagesSquare size={17} aria-hidden="true" /> Cotizar con proveedores</summary>
+  <div class="admin-editor-form order-quotes-content">
+    {choices.length > 0 && <fieldset class="order-quote-choices">
+      <legend>Elige un proveedor por perfume</legend>
+      {choices.map(({ label, suppliers, index }) => <label class="field">
+        {label}
+        <select data-quote-choice={index}>
+          <option value="">Elige un proveedor</option>
+          {suppliers.map(supplier => <option value={supplier.id}>{supplier.name}</option>)}
+        </select>
+      </label>)}
+    </fieldset>}
+    {groups.length > 0 && <ul class="order-quote-groups" aria-label="Cotizaciones por proveedor">
+      {groups.map(({ supplier, items }) => <li data-quote-group={supplier.id} hidden={!items.length}>
+        <div>
+          <h4>{supplier.name}</h4>
+          <ul data-quote-items>{items.map(item => <li>{item}</li>)}</ul>
+        </div>
+        <a class="button secondary" data-quote-whatsapp href={quoteWhatsApp(supplier, items)} target="_blank" rel="noreferrer"
+          aria-label={`Cotizar con ${supplier.name} por WhatsApp`}>Cotizar por WhatsApp <ArrowUpRight size={15} aria-hidden="true" /></a>
+      </li>)}
+    </ul>}
+    {unassigned.length > 0 && <div class="order-quote-unassigned">
+      <h4>Perfumes sin proveedor asignado</h4>
+      <ul>{unassigned.map(line => <li>
+        {line.label}
+        {line.productUrl && <a class="inline-link" href={line.productUrl}>Asignar proveedor <ArrowUpRight size={14} aria-hidden="true" /></a>}
+      </li>)}</ul>
+    </div>}
+  </div>
+</details>
+
+<style>
+  .order-quotes-content { max-width: 670px; }
+  .order-quote-choices { display: grid; gap: 9px; min-width: 0; border: 0; padding: 0; margin: 0; }
+  .order-quote-choices legend, h4 { margin-bottom: 5px; color: var(--purple-deep); font-size: .875rem; font-weight: 750; }
+  .order-quote-choices select { width: 100%; }
+  .order-quote-groups, .order-quote-groups ul, .order-quote-unassigned ul { padding: 0; margin: 0; list-style: none; }
+  .order-quote-groups { display: grid; gap: 10px; }
+  .order-quote-groups:not(:has(> li:not([hidden]))) { display: none; }
+  .order-quote-groups > li:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 10px 18px; }
+  .order-quote-groups > li:not([hidden]) ~ li:not([hidden]) { border-top: 1px solid var(--line); padding-top: 10px; }
+  .order-quote-groups h4, .order-quote-choices label, .order-quote-unassigned li { overflow-wrap: anywhere; }
+  .order-quote-groups ul, .order-quote-unassigned li { font-size: .875rem; }
+  .order-quote-groups a { max-width: 100%; }
+  .order-quote-groups a svg { flex: none; }
+  .order-quote-unassigned .inline-link { display: inline-flex; margin-left: 6px; }
+</style>
