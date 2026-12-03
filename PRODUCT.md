@@ -14,11 +14,11 @@ web
 
 ## Product Purpose
 
-FraganUS is a Spanish-language store for Peru focused on imported Arabic perfumes. It helps shoppers find a bottle that suits them or locate one they already want, place and pay for an order, and track it through packing and dispatch.
+Fraganus is a Spanish-language store for Peru focused on imported Arabic perfumes. It helps shoppers find a bottle that suits them or locate one they already want, place and pay for an order, and track it through packing and dispatch.
 
 ## Positioning
 
-FraganUS organizes its Arabic perfume catalog around the conditions in which shoppers in Peru will use it. Recommendations cover warm and cool climates, everyday wear and evening events. Shoppers who know what they want can search by fragrance name, brand, or scent note.
+Fraganus organizes its Arabic perfume catalog around the conditions in which shoppers in Peru will use it. Recommendations cover warm and cool climates, everyday wear and evening events. Shoppers who know what they want can search by fragrance name, brand, or scent note.
 
 ## Operating Context
 
@@ -30,14 +30,14 @@ FraganUS organizes its Arabic perfume catalog around the conditions in which sho
 ## Capabilities and Constraints
 
 - Receipts support JPG, PNG, and WebP up to 8 MB and are stored privately.
-- FraganUS uses WhatsApp for order questions and updates. Shoppers can opt in to offers and pending bag reminders.
+- Fraganus uses WhatsApp for order questions and updates. Shoppers can opt in to offers and pending bag reminders.
 - The public store uses live product inventory. The local checkout supports test orders and test receipts.
 
 ## Brand Commitments
 
-Use the name FraganUS and Peruvian Spanish for shopper-facing copy. Use soles (PEN) for prices and familiar terms such as “bolsa,” “flete,” and “comprobante.”
+Use the name Fraganus and Peruvian Spanish for shopper-facing copy. Use soles (PEN) for prices and familiar terms such as “bolsa,” “flete,” and “comprobante.”
 
-Use the octagonal gem with a centered F as the FraganUS symbol. In the full wordmark, fill the letters US with the United States flag.
+Use the octagonal gem with a centered F as the Fraganus symbol. Set the header wordmark in purple DM Sans at weight 800.
 
 ## Evidence on Hand
 

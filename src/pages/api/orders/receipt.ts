@@ -3,8 +3,9 @@ import { checkoutMode, isSameOrigin, json, validCode } from '../../../lib/http';
 import { canSubmitReceipt, expireReservations, hasReceipt, type OrderRow } from '../../../lib/orders';
 import { imageFormat, readImageForm } from '../../../lib/images';
 import { storeEnv } from '../../../lib/runtime';
+import { sendReceiptNotification } from '../../../lib/telegram';
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, locals }) => {
   if (!isSameOrigin(request)) return json({ error: 'Solicitud no válida.' }, 403);
   const env = storeEnv;
   const db = env.DB;
@@ -20,8 +21,9 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ error: 'Revisa los datos de tu pedido.' }, 400);
   }
 
+  const isDemo = mode === 'demo' ? 1 : 0;
   const findOrder = () => db.prepare('SELECT * FROM orders WHERE order_code = ? AND is_demo = ?')
-    .bind(code, mode === 'demo' ? 1 : 0).first<OrderRow>();
+    .bind(code, isDemo).first<OrderRow>();
   const order = await expireReservations(db).then(findOrder).catch(() => undefined);
   if (order === undefined) return json({ error: 'No pudimos consultar tu pedido. Intenta de nuevo.' }, 503);
   if (!order) return json({ error: 'No encontramos tu pedido.' }, 404);
@@ -39,18 +41,26 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ error: 'No pudimos guardar el comprobante. Intenta de nuevo.' }, 503);
   }
 
+  let committed = false;
   try {
     const update = await db.prepare(`UPDATE orders SET payment_method = ?, receipt_r2_key = ?, status = 'PENDING_VERIFICATION'
-      WHERE order_code = ? AND status IN ('AWAITING_PAYMENT', 'EXPIRED')`).bind(payment, key, code).run();
-    if (update.meta.changes) return json({ code }, 201);
+      WHERE order_code = ? AND is_demo = ? AND status IN ('AWAITING_PAYMENT', 'EXPIRED')`).bind(payment, key, code, isDemo).run();
+    committed = update.meta.changes > 0;
   } catch (error) {
     console.error('No se pudo confirmar la escritura del comprobante.', error);
   }
 
-  const saved = await findOrder().catch(() => undefined);
-  // Keep the receipt if the database cannot confirm the outcome.
-  if (saved !== undefined && saved?.receipt_r2_key !== key) await bucket.delete(key).catch(() => undefined);
-  if (saved && hasReceipt(saved)) return json({ code });
-  if (saved && !canSubmitReceipt(saved, mode)) return json({ error: 'Tu pedido cambió de estado. Actualiza el enlace del pedido.' }, 409);
-  return json({ error: 'No pudimos confirmar el comprobante. Intenta de nuevo con la misma imagen.' }, 503);
+  if (!committed) {
+    const saved = await findOrder().catch(() => undefined);
+    // The unique file key identifies which request completed the transition.
+    if (saved?.receipt_r2_key !== key) {
+      if (saved !== undefined) await bucket.delete(key).catch(() => undefined);
+      if (saved && hasReceipt(saved)) return json({ code });
+      if (saved && !canSubmitReceipt(saved, mode)) return json({ error: 'Tu pedido cambió de estado. Actualiza el enlace del pedido.' }, 409);
+      return json({ error: 'No pudimos confirmar el comprobante. Intenta de nuevo con la misma imagen.' }, 503);
+    }
+  }
+
+  if (mode === 'live') locals.cfContext.waitUntil(sendReceiptNotification(env, order, payment, request.url));
+  return json({ code }, committed ? 201 : 200);
 };

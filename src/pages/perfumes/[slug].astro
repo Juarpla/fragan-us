@@ -37,7 +37,6 @@ const shareImage = product && product.image_url !== productPhotoPlaceholder && n
   {product && <Fragment slot="head">
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="FraganUS" />
     <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={shareDescription} />
     <meta property="og:url" content={shareUrl} />
@@ -67,7 +66,6 @@ const shareImage = product && product.image_url !== productPhotoPlaceholder && n
         </div>
         <div class="share-status" role="status" data-share-status></div>
         <input class="share-url" type="url" aria-label="Enlace del perfume" data-share-url readonly hidden />
-        <a class="reviews-web" href={reviewsHref} target="_blank" rel="noopener noreferrer" hidden>Abrir búsqueda en el navegador</a>
         <div class="detail-tags">{[...product.climate, ...product.occasions].map(key => {
           const label = climateLabel[key] ?? occasionLabel[key];
           return label && <a href={catalogHref([key])}>{label}</a>;
@@ -125,20 +123,12 @@ const shareImage = product && product.image_url !== productPhotoPlaceholder && n
   }
 
   const appLink = document.querySelector<HTMLAnchorElement>('[data-tiktok-search]');
-  const webLink = document.querySelector<HTMLAnchorElement>('.reviews-web');
   const query = appLink?.dataset.tiktokSearch;
-  const { userAgent, maxTouchPoints } = navigator;
-  const isAndroid = /Android/i.test(userAgent);
-  const isAppleMobile = /iPhone|iPad|iPod/i.test(userAgent)
-    || (/Macintosh/i.test(userAgent) && maxTouchPoints > 1);
-
-  if (appLink && webLink && query && (isAndroid || isAppleMobile)) {
+  if (appLink && query && /Android/i.test(navigator.userAgent)) {
     const searchRoute = `search?keyword=${encodeURIComponent(query)}`;
-    appLink.href = isAndroid
-      ? `intent://${searchRoute}#Intent;scheme=snssdk1233;package=com.zhiliaoapp.musically;S.browser_fallback_url=${encodeURIComponent(webLink.href)};end`
-      : `snssdk1233://${searchRoute}`;
+    const fallback = encodeURIComponent(appLink.href);
+    appLink.href = `intent://${searchRoute}#Intent;scheme=snssdk1233;package=com.zhiliaoapp.musically;S.browser_fallback_url=${fallback};end`;
     appLink.removeAttribute('target');
-    webLink.hidden = false;
   }
 </script>
 
@@ -178,16 +168,4 @@ const shareImage = product && product.image_url !== productPhotoPlaceholder && n
     font: inherit;
   }
 
-  .reviews-web {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--purple-deep);
-    font-size: .8rem;
-    font-weight: 650;
-    text-decoration: underline;
-    text-underline-offset: .2em;
-  }
-
-  .reviews-web:not([hidden]) + .detail-tags { margin-top: 8px; }
 </style>

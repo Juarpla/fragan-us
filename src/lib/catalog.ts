@@ -25,7 +25,7 @@ export const sampleCatalog: Product[] = [
   {
     slug: 'khamrah', name: 'Khamrah', brand: 'Lattafa', price_cents: 15900, stock: 12,
     image_url: '/perfumes/khamrah.webp', volume: 100, concentration: 'EDP', audience: 'Unisex',
-    family: 'Dulce · Especiado', tone: 'sand', badge: 'Selección FraganUS',
+    family: 'Dulce · Especiado', tone: 'sand', badge: 'Selección Fraganus',
     collections: ['arabes'], climate: ['fresco'], occasions: ['noche', 'regalo'],
     notes: { opening: 'Canela, nuez moscada y bergamota', heart: 'Dátiles, praliné y nardo', base: 'Vainilla, haba tonka y madera de ámbar' },
     description: 'Canela y dátiles sobre un fondo de vainilla y ámbar. Una fragancia envolvente para noches frescas y ocasiones especiales.', position: 1,

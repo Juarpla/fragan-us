@@ -8,7 +8,7 @@ interface Props {
   message?: string;
 }
 
-const { placement, label, message = 'Hola, quisiera hacer una consulta sobre FraganUS.' } = Astro.props;
+const { placement, label, message = 'Hola, quisiera hacer una consulta sobre Fraganus.' } = Astro.props;
 const contact = storeEnv.SUPPORT_WHATSAPP;
 const href = contact && /^51\d{9}$/.test(contact)
   ? `https://wa.me/${contact}?${new URLSearchParams({ text: message })}` : undefined;

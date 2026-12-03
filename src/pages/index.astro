@@ -7,7 +7,7 @@ import HomeSupport from '../components/HomeSupport.astro';
 import { catalogHref, catalogSelection } from '../lib/catalog-filters';
 import { getCatalog } from '../lib/db';
 import { selectFeaturedProducts } from '../lib/featured-products';
-import { storeEnv } from '../lib/runtime';
+import { publicStoreOrigin, storeEnv } from '../lib/runtime';
 
 const { query, filters, page } = catalogSelection(Astro.url.searchParams);
 if (query || filters.length || page > 1) return Astro.redirect(catalogHref(filters, query, page), 302);
@@ -22,16 +22,24 @@ const highlights = new Map([
 ]);
 const featured = selectFeaturedProducts(products);
 const heroPhrases = ['parte de ti.', 'tu nota final.', 'tu sello único.', 'tu firma.', 'tu ritual.', 'pura actitud.', 'una huella.'];
+const description = 'Descubre perfumes de calidad, árabes, de diseñador y a buen precio, con envíos a todo el Perú.';
+const homeUrl = new URL('/', publicStoreOrigin(Astro.url)).href;
+const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Fraganus', url: homeUrl };
 ---
-<Base>
+<Base description={description}>
+  <Fragment slot="head">
+    <link rel="canonical" href={homeUrl} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(website)}></script>
+  </Fragment>
   <section class="hero container" aria-labelledby="hero-title">
     <div class="hero-copy">
       <h1 id="hero-title">El perfume es <span class="sr-only">{heroPhrases[0]}</span>
         <em class="hero-phrase" aria-hidden="true">
-          {heroPhrases.map((phrase, index) => <span data-current={index === 0 || undefined}>{phrase}</span>)}
+          {heroPhrases.map(phrase => <span data-hero-phrase hidden>{phrase}</span>)}
+          <span class="hero-phrase-display"><span data-hero-written>{heroPhrases[0]}</span></span>
         </em>
       </h1>
-      <p>Descubre perfumes importados que van con tu estilo, tu clima y tus planes.</p>
+      <p>{description}</p>
       <div class="hero-actions">
         <a class="button primary" href={catalogHref()}>Explorar perfumes <ArrowRight size={19} aria-hidden="true" /></a>
         <a class="button secondary" href="/perfumes#climas">Elegir por clima <ArrowDown size={17} aria-hidden="true" /></a>
@@ -47,23 +55,19 @@ const heroPhrases = ['parte de ti.', 'tu nota final.', 'tu sello único.', 'tu f
   </div>
 
   <section class="container catalog-section home-featured" id="catalogo" aria-labelledby="catalog-title">
-    <div class="section-heading">
-      <h2 id="catalog-title">Perfumes destacados</h2>
-      <a class="inline-link" href="/perfumes">Ver todos los perfumes <ArrowRight size={17} aria-hidden="true" /></a>
-    </div>
+    <h2 id="catalog-title">Perfumes destacados</h2>
     {featured.length > 0 ? <div class="product-grid">{featured.map(product => <ProductCard product={product} highlight={highlights.get(product.slug)} />)}</div> :
       <p class="muted">{products.length ? 'Por ahora no hay perfumes disponibles.' : 'Aún no hay perfumes en el catálogo.'}</p>}
+    <a class="inline-link" href="/perfumes">Ver todos los perfumes <ArrowRight size={17} aria-hidden="true" /></a>
   </section>
 
   <section class="container home-shipping" id="envios" aria-labelledby="home-shipping-title">
-    <div>
-      <h2 id="home-shipping-title">Envíos a todo el Perú</h2>
-      <a class="inline-link" href="/envios">Cómo funcionan los envíos <ArrowRight size={16} aria-hidden="true" /></a>
-    </div>
+    <h2 id="home-shipping-title">Envíos a todo el Perú</h2>
     <div class="home-shipping-details">
       <div><Truck size={22} aria-hidden="true" /><h3>Envío por agencia</h3><p>Por ahora enviamos preferentemente por Shalom. Elige tu agencia al finalizar la compra.</p></div>
       <div><MapPin size={22} aria-hidden="true" /><h3>Flete por separado</h3><p>El transportista cobra el flete cuando recoges tu pedido.</p></div>
     </div>
+    <a class="inline-link" href="/envios">Cómo funcionan los envíos <ArrowRight size={16} aria-hidden="true" /></a>
   </section>
   <HomeSupport />
 </Base>

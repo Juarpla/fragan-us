@@ -41,13 +41,13 @@ const clock = [Math.floor(seconds / 60), seconds % 60].map(part => String(part).
         <div class="payment-content">
           {payable && phone && <div class="payment-destination" data-payment-destination>
             {showQR && qrHref && <a class="payment-qr" href={qrHref} target="_blank" rel="noopener noreferrer" aria-label="Abrir el QR de Yape en tamaño completo">
-              <img src={qrHref} alt="Código QR de Yape para pagar a FraganUS" width="240" />
+              <img src={qrHref} alt="Código QR de Yape para pagar a Fraganus" width="240" />
             </a>}
             <div class="payment-method-actions">
-              {showQR && qrHref && <a class="button secondary payment-download" href={`${qrHref}&download=1`} download><Download size={16} aria-hidden="true" /> Descargar QR</a>}
+              {showQR && qrHref && <a class="button secondary payment-download" href={`${qrHref}&download=1`} download data-download-qr><Download size={16} aria-hidden="true" /> <span>Descargar QR</span></a>}
               <button class="button secondary" type="button" data-copy={phone}><Copy size={16} aria-hidden="true" /> Copiar celular de pago</button>
             </div>
-            <span role="status" data-copy-status></span>
+            <span role="status" data-payment-status></span>
           </div>}
           <form class="payment-receipt" method="post" action="/api/orders/receipt" enctype="multipart/form-data" data-receipt-form>
             <input type="hidden" name="code" value={order.order_code} />
@@ -62,7 +62,8 @@ const clock = [Math.floor(seconds / 60), seconds % 60].map(part => String(part).
             </div>
             <div class="payment-progress" data-receipt-progress hidden>
               <p class="muted" role="status"></p>
-              <progress aria-label="Progreso del envío" max="1"></progress>
+              <progress class="sr-only" aria-label="Progreso del envío" max="1"></progress>
+              <span class="payment-progress-track" data-progress-track aria-hidden="true"><span class="payment-progress-fill"></span></span>
             </div>
             <button type="submit" class="button primary" data-send-receipt disabled><span data-receipt-label>Enviar comprobante</span> <ArrowRight size={17} aria-hidden="true" /></button>
             <p class="error-message" role="alert" data-receipt-error></p>
@@ -85,14 +86,42 @@ const clock = [Math.floor(seconds / 60), seconds % 60].map(part => String(part).
   const deadline = document.querySelector<HTMLElement>('[data-payment-deadline]');
   if (deadline) setupReservationTimer(deadline);
 
+  const paymentStatus = document.querySelector<HTMLElement>('[data-payment-status]');
+  const download = document.querySelector<HTMLAnchorElement>('[data-download-qr]');
+  const downloadLabel = download?.querySelector('span');
+  if (download && downloadLabel && paymentStatus) download.addEventListener('click', async event => {
+    event.preventDefault();
+    if (download.getAttribute('aria-disabled') === 'true') return;
+    download.setAttribute('aria-disabled', 'true');
+    downloadLabel.textContent = 'Descargando ...';
+    paymentStatus.textContent = '';
+    try {
+      const response = await fetch(download.href, { signal: AbortSignal.timeout(30_000) });
+      if (!response.ok) throw new Error('QR no disponible');
+      const file = await response.blob();
+      const objectUrl = URL.createObjectURL(file);
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = response.headers.get('Content-Disposition')?.match(/filename="([^"]+)"/)?.[1] ?? 'fraganus-qr-pago';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
+    } catch {
+      showTemporaryStatus(paymentStatus, 'No pudimos descargar el QR. Intenta de nuevo.');
+    } finally {
+      downloadLabel.textContent = 'Descargar QR';
+      download.removeAttribute('aria-disabled');
+    }
+  });
+
   const copy = document.querySelector<HTMLButtonElement>('[data-copy]');
-  copy?.addEventListener('click', async () => {
-    const copyStatus = document.querySelector<HTMLElement>('[data-copy-status]')!;
+  if (copy && paymentStatus) copy.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(copy.dataset.copy!);
-      showTemporaryStatus(copyStatus, 'Número copiado.');
+      showTemporaryStatus(paymentStatus, 'Número copiado.');
     } catch {
-      showTemporaryStatus(copyStatus, 'No pudimos copiar el número. Revisa el acceso al portapapeles.');
+      showTemporaryStatus(paymentStatus, 'No pudimos copiar el número. Revisa el acceso al portapapeles.');
     }
   });
 

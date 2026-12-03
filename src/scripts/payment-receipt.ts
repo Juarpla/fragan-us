@@ -1,19 +1,15 @@
 import { imageFormat } from '../lib/images';
 
-function uploadReceipt(body: FormData, progress: HTMLProgressElement, status: HTMLElement) {
+function uploadReceipt(body: FormData, onProgress: (value: number) => void, onSent: () => void) {
   return new Promise<{ code?: string; error?: string }>((resolve, reject) => {
     const request = new XMLHttpRequest();
     request.open('POST', '/api/orders/receipt');
     request.responseType = 'json';
     request.timeout = 60000;
     request.upload.addEventListener('progress', event => {
-      if (!event.lengthComputable) return;
-      progress.value = event.loaded / event.total;
+      if (event.lengthComputable && event.total > 0) onProgress(event.loaded / event.total);
     });
-    request.upload.addEventListener('load', () => {
-      progress.removeAttribute('value');
-      status.textContent = 'Guardando el comprobante…';
-    });
+    request.upload.addEventListener('load', onSent);
     request.onload = () => resolve(request.response ?? {});
     request.onerror = request.ontimeout = () => reject(new Error('No pudimos enviar el comprobante. Vuelve a intentarlo.'));
     request.send(body);
@@ -30,9 +26,20 @@ export function setupPaymentReceipt(form: HTMLFormElement) {
   const filename = preview.querySelector<HTMLElement>('[data-file-name]')!;
   const upload = form.querySelector<HTMLElement>('[data-receipt-progress]')!;
   const progress = upload.querySelector('progress')!;
+  const track = upload.querySelector<HTMLElement>('[data-progress-track]')!;
   const status = upload.querySelector<HTMLElement>('[role=status]')!;
   const chooseLabel = form.querySelector<HTMLElement>('[data-upload-label]')!;
   let blob: string | undefined;
+
+  const setProgress = (value?: number) => {
+    track.toggleAttribute('data-indeterminate', value === undefined);
+    if (value === undefined) {
+      progress.removeAttribute('value');
+    } else {
+      progress.value = value;
+      track.style.setProperty('--receipt-progress', String(value));
+    }
+  };
 
   const resetPreview = () => {
     if (blob) URL.revokeObjectURL(blob);
@@ -83,10 +90,13 @@ export function setupPaymentReceipt(form: HTMLFormElement) {
     label.textContent = 'Enviando comprobante…';
     error.textContent = '';
     status.textContent = 'Subiendo comprobante…';
-    progress.value = 0;
+    setProgress();
     upload.hidden = false;
     try {
-      const result = await uploadReceipt(formData, progress, status);
+      const result = await uploadReceipt(formData, setProgress, () => {
+        setProgress();
+        status.textContent = 'Guardando el comprobante…';
+      });
       if (!result.code) throw new Error(result.error ?? 'No pudimos registrar el comprobante. Intenta de nuevo.');
       location.assign(`/gracias/${result.code}`);
       return;

@@ -42,7 +42,7 @@ async function draftRevision(guide, key) {
       {
         role: 'system',
         content: [
-          'Editas una guía de perfumes para FraganUS en español del Perú.',
+          'Editas una guía de perfumes para Fraganus en español del Perú.',
           'Devuelve solo un objeto JSON con description, coverAlt e imagePrompt, sin Markdown.',
           'Reescribe la entradilla en 75 a 300 caracteres. Adelanta lo que el lector verá y usa solo datos del artículo.',
           'Conserva los periodos, categorías y alcances de las fuentes. Evita nuevas cifras, fechas, rankings y afirmaciones de venta.',
@@ -78,7 +78,7 @@ async function draftConcept(topic, key) {
       {
         role: 'system',
         content: [
-          'Eres director editorial de reportajes de perfumería de FraganUS en español del Perú.',
+          'Eres director editorial de reportajes de perfumería de Fraganus en español del Perú.',
           'Lee el encargo y las referencias siguientes. Devuelve solo un briefing en Markdown para que otro redactor o modelo implemente una guía.',
           'Incluye tres decisiones de puesta en escena, la opción elegida y su justificación, y de cuatro a seis escenas ordenadas con propósito, composición y movimiento.',
           'Incluye croquis de texto de escritorio y móvil, brief generativo de portada, datos y fuentes por verificar, y un ejemplo Astro o SVG breve del momento visual principal.',

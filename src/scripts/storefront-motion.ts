@@ -2,24 +2,43 @@ const selector = '.hero-phrase, .shipping-map-grid, .button.primary, .button.wha
 
 if ('IntersectionObserver' in window) {
   const hero = document.querySelector<HTMLElement>('.hero-phrase');
-  const phrases = [...(hero?.querySelectorAll('span') ?? [])];
+  const written = hero?.querySelector<HTMLElement>('[data-hero-written]');
+  const phrases = [...(hero?.querySelectorAll('[data-hero-phrase]') ?? [])]
+    .map(option => Array.from(option.textContent ?? ''));
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
+  let length = phrases[0]?.length ?? 0;
+  let phase: 'hold' | 'erase' | 'write' = 'hold';
   let phraseTimer: number | undefined;
 
   const canRotatePhrases = () => hero?.hasAttribute('data-motion-active') && !document.hidden && !motion.matches;
 
   function schedulePhrase() {
     window.clearTimeout(phraseTimer);
-    if (phrases.length < 2 || !hero || !canRotatePhrases()) return;
+    if (phrases.length < 2 || !hero || !written || !canRotatePhrases()) return;
+    const delay = phase === 'hold' ? 5000 : phase === 'erase' ? 42 : 80;
     phraseTimer = window.setTimeout(() => {
       if (!canRotatePhrases()) return;
-      hero.setAttribute('data-rotating', '');
-      phrases[current].removeAttribute('data-current');
-      current = (current + 1) % phrases.length;
-      phrases[current].setAttribute('data-current', '');
+      if (phase === 'hold') {
+        phase = 'erase';
+        hero.setAttribute('data-typing', '');
+      }
+      if (phase === 'erase') {
+        length--;
+        if (length === 0) {
+          current = (current + 1) % phrases.length;
+          phase = 'write';
+        }
+      } else {
+        length++;
+        if (length === phrases[current].length) {
+          phase = 'hold';
+          hero.removeAttribute('data-typing');
+        }
+      }
+      written.textContent = phrases[current].slice(0, length).join('');
       schedulePhrase();
-    }, 5000);
+    }, delay);
   }
 
   const observer = new IntersectionObserver(entries => {
@@ -50,12 +69,13 @@ if ('IntersectionObserver' in window) {
     schedulePhrase();
   };
   document.addEventListener('visibilitychange', sync);
-  if (hero) motion.addEventListener('change', () => {
+  if (hero && written && phrases.length) motion.addEventListener('change', () => {
     if (motion.matches) {
-      hero.removeAttribute('data-rotating');
-      phrases[current].removeAttribute('data-current');
       current = 0;
-      phrases[current].setAttribute('data-current', '');
+      length = phrases[0].length;
+      phase = 'hold';
+      written.textContent = phrases[0].join('');
+      hero.removeAttribute('data-typing');
     }
     schedulePhrase();
   });

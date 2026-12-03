@@ -41,7 +41,7 @@ function isAdmin(request: Request, env?: StoreEnv) {
 
 const adminChallenge = () => new Response('Acceso restringido.', {
   status: 401,
-  headers: { 'WWW-Authenticate': 'Basic realm="FraganUS", charset="UTF-8"', 'Cache-Control': 'no-store' },
+  headers: { 'WWW-Authenticate': 'Basic realm="Fraganus", charset="UTF-8"', 'Cache-Control': 'no-store' },
 });
 
 export async function guardAdmin(request: Request, env: StoreEnv) {

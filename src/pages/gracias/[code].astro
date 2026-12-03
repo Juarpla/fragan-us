@@ -1,12 +1,12 @@
 ---
-import { ArrowRight, Copy, Download, KeyRound, Link2, RefreshCw } from '@lucide/astro';
+import { ArrowRight, Copy, Download, KeyRound, Link2, RefreshCw, Share2 } from '@lucide/astro';
 import OrderTimeline from '../../components/OrderTimeline.astro';
 import WhatsAppSupport from '../../components/WhatsAppSupport.astro';
 import Base from '../../layouts/Base.astro';
 import { money } from '../../lib/catalog';
 import { checkoutMode, validCode } from '../../lib/http';
 import { canSubmitReceipt, expireReservations, isPayable, orderItems, type OrderRow } from '../../lib/orders';
-import { storeEnv } from '../../lib/runtime';
+import { publicStoreOrigin, storeEnv } from '../../lib/runtime';
 
 const code = Astro.params.code;
 type OrderStatus = Pick<OrderRow, 'order_code' | 'items_json' | 'total_cents' | 'status' | 'is_demo' | 'created_at' | 'preparation_started_at' |
@@ -40,6 +40,7 @@ if (db && legacySlugs.length) {
 const mode = checkoutMode(storeEnv);
 const payable = order && isPayable(order, mode);
 const submitReceipt = order && canSubmitReceipt(order, mode);
+const trackingUrl = order ? new URL(`/gracias/${order.order_code}`, publicStoreOrigin(Astro.url)).href : '';
 
 ---
 <Base title="Estado del pedido" minimal privatePage>
@@ -77,51 +78,46 @@ const submitReceipt = order && canSubmitReceipt(order, mode);
             </div>
           </section>
         )}
-        <div class="order-share" data-order-share>
+        <div class="order-share" data-copy-region>
           <p class="muted">Guarda el enlace para consultar el estado de tu pedido.</p>
           <div class="order-share-actions">
-            <button class="button secondary" type="button" data-share-code={order.order_code}><Copy size={16} aria-hidden="true" /> Copiar código</button>
-            <button class="button secondary" type="button" data-share-link={`/gracias/${order.order_code}`}><Link2 size={16} aria-hidden="true" /> Copiar enlace</button>
+            <button class="button secondary" type="button" data-copy-value={order.order_code} data-copy-success="Código copiado."><Copy size={16} aria-hidden="true" /> Copiar código</button>
+            <button class="button secondary" type="button" data-copy-value={trackingUrl} data-copy-success="Enlace copiado."><Link2 size={16} aria-hidden="true" /> Copiar enlace</button>
+            <button class="button secondary order-share-link" type="button" data-order-share-link={trackingUrl}><Share2 size={16} aria-hidden="true" /> Compartir enlace</button>
           </div>
-          <p class="muted order-copy-status" data-order-copy-status role="status"></p>
-          <input data-order-copy-value aria-label="Texto para copiar" readonly hidden />
+          <p class="muted order-copy-status" data-copy-message role="status"></p>
+          <input data-copy-fallback aria-label="Texto para copiar" readonly hidden />
         </div>
       </div>
       <div class="checkout-actions">
         {submitReceipt && <a class="button primary" href={`/pago/${order.order_code}`}>{payable ? 'Continuar al pago' : 'Enviar comprobante'} <ArrowRight size={17} aria-hidden="true" /></a>}
         {!payable && <a class={`button ${submitReceipt ? 'secondary' : 'primary'}`} href="/perfumes">Volver a la tienda <ArrowRight size={17} aria-hidden="true" /></a>}
         <a class="button secondary" href={`/gracias/${order.order_code}`}>Actualizar estado <RefreshCw size={16} aria-hidden="true" /></a>
-        <WhatsAppSupport label="Soporte por WhatsApp" message="Hola, necesito ayuda con mi pedido de FraganUS." />
+        <WhatsAppSupport label="Soporte por WhatsApp" message="Hola, necesito ayuda con mi pedido de Fraganus." />
       </div>
     </div> : <div><h1 class="inner-title">Pedido no encontrado</h1><p class="inner-copy">Revisa el código del enlace de confirmación.</p><a class="button primary" href="/">Ir a la tienda <ArrowRight size={17} aria-hidden="true" /></a></div>}
   </section>
 </Base>
 
 <script>
-  import '../../scripts/clipboard-value';
-  import { showTemporaryStatus } from '../../scripts/temporary-status';
+  import { copyValue } from '../../scripts/clipboard-value';
 
-  const share = document.querySelector('[data-order-share]');
-  const status = share?.querySelector<HTMLElement>('[data-order-copy-status]');
-  const fallback = share?.querySelector<HTMLInputElement>('[data-order-copy-value]');
-
-  share?.querySelectorAll<HTMLButtonElement>('button').forEach(button => {
-    button.addEventListener('click', async () => {
-      if (!status || !fallback) return;
-      const code = button.dataset.shareCode;
-      const value = code ?? new URL(button.dataset.shareLink!, location.origin).href;
-      fallback.hidden = true;
-      status.textContent = '';
+  const button = document.querySelector<HTMLButtonElement>('[data-order-share-link]');
+  button?.addEventListener('click', async () => {
+    const url = button.dataset.orderShareLink;
+    if (!url) return;
+    const data = { title: 'Estado del pedido en Fraganus', url };
+    if (typeof navigator.share === 'function' && navigator.canShare?.(data) !== false) {
       try {
-        await navigator.clipboard.writeText(value);
-        showTemporaryStatus(status, code ? 'Código copiado.' : 'Enlace copiado.');
-      } catch {
-        showTemporaryStatus(status, 'Selecciona y copia el texto.');
-        fallback.value = value;
-        fallback.hidden = false;
-        fallback.focus();
-        fallback.select();
+        await navigator.share(data);
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
       }
-    });
+    }
+    const region = button.closest('[data-copy-region]');
+    const status = region?.querySelector<HTMLElement>('[data-copy-message]');
+    const fallback = region?.querySelector<HTMLInputElement>('[data-copy-fallback]');
+    if (status && fallback) await copyValue(url, status, fallback, 'Enlace copiado. Pégalo donde quieras compartirlo.');
   });
 </script>

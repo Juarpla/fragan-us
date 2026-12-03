@@ -1,4 +1,4 @@
-# Dirección creativa de Guías FraganUS
+# Dirección creativa de Guías Fraganus
 
 Cada guía es un reportaje con una puesta en escena propia. Comparte con la tienda la tipografía, el lenguaje en español del Perú y una forma clara de navegar. Diseña el movimiento a partir de la pregunta que contesta el artículo. Entrega el texto como datos y la puesta en escena como un componente Astro exclusivo del artículo.
 
@@ -12,7 +12,7 @@ Al preparar una guía nueva o una revisión editorial de una publicada, aplica [
 
 La navegación lateral permite saltar a Finance sin recorrer las categorías anteriores. La sección primero presenta una escena a gran escala. Monedas, teléfono y una figura de estilo renacentista introducen el tema visualmente. Después, una demostración animada muestra cómo se solicitan fondos y se retiran. Los demás casos alternan demostraciones y fichas más breves. La escala le dice al lector dónde detenerse y las anclas le permiten buscar otra parte sin perderse.
 
-**Traslado a FraganUS.** Abre con una acción o evidencia que defina el tema. En «Del azahar al neroli», una rama se divide en dos rutas de extracción. Cada ruta recibe una ilustración que cambia al leer su explicación. Después, una comparación breve permite identificar qué es un extracto y cómo se distingue su perfil. El texto y las fuentes acompañan a cada recorrido. Pon enlaces de salto si el lector podría llegar buscando solo una de las dos rutas.
+**Traslado a Fraganus.** Abre con una acción o evidencia que defina el tema. En «Del azahar al neroli», una rama se divide en dos rutas de extracción. Cada ruta recibe una ilustración que cambia al leer su explicación. Después, una comparación breve permite identificar qué es un extracto y cómo se distingue su perfil. El texto y las fuentes acompañan a cada recorrido. Pon enlaces de salto si el lector podría llegar buscando solo una de las dos rutas.
 
 ### Bidwells · Driving Innovation at Speed
 
@@ -20,9 +20,9 @@ La navegación lateral permite saltar a Finance sin recorrer las categorías ant
 
 El reportaje cuenta cómo se traslada la innovación del automovilismo a otras industrias. La portada y la salida de la primera escena usan marcas de pista vistas desde arriba. Al abandonar la escena oscura aparece una superficie clara, con foto y una barra discreta que indica avance y da acceso al informe. El equipo de producción dejó que cifras y visualizaciones aparecieran con el avance de la lectura. El motivo de pista sostiene el ritmo mientras cambia la escala, de la industria a sus aplicaciones.
 
-**Traslado a FraganUS.** Para «La vida de un perfume en la piel», conserva una misma tira olfativa mientras cambian sus anotaciones al entrar en salida, corazón y fondo. Alterna escenas breves con una pausa para explicar cómo se hizo la prueba. Si usas horas, preséntalas como observaciones de esa prueba y conserva las etiquetas a la vista. En pantallas pequeñas, coloca cada anotación junto al párrafo que le corresponde.
+**Traslado a Fraganus.** Para «La vida de un perfume en la piel», conserva una misma tira olfativa mientras cambian sus anotaciones al entrar en salida, corazón y fondo. Alterna escenas breves con una pausa para explicar cómo se hizo la prueba. Si usas horas, preséntalas como observaciones de esa prueba y conserva las etiquetas a la vista. En pantallas pequeñas, coloca cada anotación junto al párrafo que le corresponde.
 
-Las referencias sirven para estudiar escala, secuencia, navegación y relación entre texto y evidencia. Usa fotografía propia o generada para FraganUS y dibuja los SVG específicos de la guía. Trabaja con los colores y la tipografía ya instalados.
+Las referencias sirven para estudiar escala, secuencia, navegación y relación entre texto y evidencia. Usa fotografía propia o generada para Fraganus y dibuja los SVG específicos de la guía. Trabaja con los colores y la tipografía ya instalados.
 
 ## Encargo para un modelo de redacción o diseño
 
