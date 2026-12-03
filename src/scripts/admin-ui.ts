@@ -96,3 +96,29 @@ if (feedback) {
   label.textContent = feedback;
   sessionStorage.removeItem('fraganus:admin-feedback');
 }
+
+function openSupplierEditor() {
+  const editor = document.getElementById(location.hash.slice(1));
+  if (editor instanceof HTMLDetailsElement && editor.hasAttribute('data-supplier-editor')) {
+    editor.open = true;
+  }
+}
+
+openSupplierEditor();
+window.addEventListener('hashchange', openSupplierEditor);
+
+document.querySelectorAll<HTMLFormElement>('[data-supplier-message]').forEach(form => {
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const message = form.querySelector<HTMLElement>('[role=alert]')!;
+    if (button.disabled) return;
+    const saved = await save(button, message, form.action, { method: 'POST', body: new FormData(form) });
+    if (!saved) return;
+    sessionStorage.setItem('fraganus:admin-feedback', form.dataset.supplierMessage ?? 'Cambio guardado.');
+    const destination = new URL(location.href);
+    destination.hash = form.dataset.supplierAnchor ?? '';
+    history.replaceState(history.state, '', destination);
+    location.reload();
+  });
+});

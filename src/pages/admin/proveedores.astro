@@ -1,0 +1,64 @@
+---
+import { ArrowUpRight, Pencil, Phone, Plus } from '@lucide/astro';
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import AdminCatalogNav from '../../components/AdminCatalogNav.astro';
+import AdminSupplierForm from '../../components/AdminSupplierForm.astro';
+import { type Supplier } from '../../lib/admin-suppliers';
+import { guardAdmin } from '../../lib/http';
+import { storeEnv } from '../../lib/runtime';
+
+const denied = await guardAdmin(Astro.request, storeEnv);
+if (denied) return denied;
+Astro.response.headers.set('Cache-Control', 'private, no-store');
+Astro.response.headers.set('Referrer-Policy', 'no-referrer');
+
+const db = storeEnv.DB;
+if (!db) return new Response('Base de datos no disponible.', { status: 503 });
+const { results: suppliers } = await db.prepare(`SELECT suppliers.*, COUNT(products.slug) AS product_count
+  FROM suppliers LEFT JOIN product_suppliers ON product_suppliers.supplier_id = suppliers.id
+  LEFT JOIN products ON products.slug = product_suppliers.product_slug AND products.deleted_at IS NULL
+  GROUP BY suppliers.id ORDER BY suppliers.name COLLATE NOCASE, suppliers.id`).all<Supplier & { product_count: number }>();
+---
+<AdminLayout title="Proveedores" current="catalogo">
+  <div class="admin-layout">
+    <AdminCatalogNav current="suppliers" />
+    <section class="panel admin-section" aria-labelledby="supplier-title">
+      <h2 id="supplier-title">Proveedores</h2>
+      <details class="admin-editor supplier-create" id="nuevo-proveedor" open={suppliers.length === 0} data-supplier-editor>
+        <summary><Plus size={18} aria-hidden="true" /> Agregar proveedor</summary>
+        <AdminSupplierForm anchor="supplier-title" />
+      </details>
+      {suppliers.length ? <ul class="supplier-directory" aria-label="Proveedores registrados">
+        {suppliers.map(supplier => <li id={`proveedor-${supplier.id}`}>
+          <div class="supplier-record">
+            <div>
+              <h3>{supplier.name}</h3>
+              <p class="muted">{supplier.product_count} {supplier.product_count === 1 ? 'perfume asignado' : 'perfumes asignados'}</p>
+            </div>
+            <div class="supplier-contacts">
+              <a class="inline-link" href={`tel:${supplier.phone}`}><Phone size={15} aria-hidden="true" />{supplier.phone.replace(/^(\+51)(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4')}</a>
+              {supplier.tiktok_url && <a class="inline-link" href={supplier.tiktok_url} target="_blank" rel="noopener noreferrer">TikTok <ArrowUpRight size={14} aria-hidden="true" /></a>}
+              {supplier.social_url && <a class="inline-link" href={supplier.social_url} target="_blank" rel="noopener noreferrer">Otra red social <ArrowUpRight size={14} aria-hidden="true" /></a>}
+            </div>
+          </div>
+          <details class="admin-editor supplier-edit" id={`editar-${supplier.id}`} data-supplier-editor>
+            <summary><Pencil size={15} aria-hidden="true" /> Editar datos</summary>
+            <AdminSupplierForm {supplier} anchor={`proveedor-${supplier.id}`} />
+          </details>
+        </li>)}
+      </ul> : <p class="admin-empty">Registra un proveedor para asignarlo a los perfumes del inventario.</p>}
+    </section>
+  </div>
+</AdminLayout>
+
+<style>
+  .supplier-create { margin: 14px 0; }
+  .supplier-directory { padding: 0; margin: 15px 0 0; list-style: none; }
+  .supplier-directory li { padding-block: 13px; border-top: 1px solid var(--line); }
+  .supplier-directory li, #supplier-title, .supplier-create, .supplier-edit { scroll-margin-top: calc(var(--admin-bar-height) + 16px); }
+  .supplier-record { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 22px; }
+  .supplier-record h3 { font-weight: 750; overflow-wrap: anywhere; }
+  .supplier-contacts { display: flex; flex-wrap: wrap; column-gap: 16px; align-items: center; }
+  .supplier-contacts a { min-height: 44px; }
+  .supplier-edit { margin-top: 7px; }
+</style>

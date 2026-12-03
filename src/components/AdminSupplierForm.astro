@@ -1,0 +1,29 @@
+---
+import type { Supplier } from '../lib/admin-suppliers';
+
+interface Props { supplier?: Supplier; anchor: string }
+const { supplier, anchor } = Astro.props;
+---
+<form class="admin-editor-form supplier-form" method="post" action="/api/admin/suppliers"
+  data-supplier-message={supplier ? 'Datos del proveedor actualizados.' : 'Proveedor registrado.'} data-supplier-anchor={anchor}>
+  <input type="hidden" name="intent" value={supplier ? 'update' : 'create'} />
+  <input type="hidden" name="id" value={supplier?.id ?? crypto.randomUUID()} />
+  {supplier && <input type="hidden" name="version" value={supplier.version} />}
+  <div class="fields">
+    <label class="field">Nombre <input name="name" value={supplier?.name} minlength="2" maxlength="100" required /></label>
+    <label class="field">Celular <input name="phone" type="tel" value={supplier?.phone} maxlength="30" placeholder="Ej. +51 9XX XXX XXX" required /></label>
+    <label class="field">TikTok (opcional) <input name="tiktok" value={supplier?.tiktok_url} maxlength="400" placeholder="@usuario o enlace" /></label>
+    <label class="field">Otra red social (opcional) <input name="social" value={supplier?.social_url} maxlength="400" placeholder="Enlace al perfil" /></label>
+  </div>
+  <button class="button primary" type="submit">{supplier ? 'Guardar datos' : 'Registrar proveedor'}</button>
+  <p class="error-message" role="alert"></p>
+</form>
+
+<style>
+  .supplier-form { max-width: 660px; }
+  .supplier-form .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .supplier-form input { min-width: 0; width: 100%; }
+  @media (max-width: 640px) {
+    .supplier-form .fields { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

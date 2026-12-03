@@ -1,8 +1,11 @@
 ---
-import { ArrowLeft, Box, Plus } from '@lucide/astro';
+import { ArrowLeft } from '@lucide/astro';
+import AdminCatalogNav from '../../../components/AdminCatalogNav.astro';
 import AdminProductDelete from '../../../components/AdminProductDelete.astro';
 import AdminProductForm from '../../../components/AdminProductForm.astro';
+import AdminProductSuppliers from '../../../components/AdminProductSuppliers.astro';
 import AdminLayout from '../../../layouts/AdminLayout.astro';
+import { productSupplierIds, supplierChoices } from '../../../lib/admin-suppliers';
 import type { Product } from '../../../lib/catalog';
 import { guardAdmin } from '../../../lib/http';
 import { expireReservations } from '../../../lib/orders';
@@ -21,20 +24,25 @@ const record = await db.prepare('SELECT * FROM products WHERE slug = ? AND delet
 const product = record && {
   ...record, climate: JSON.parse(record.climate), occasions: JSON.parse(record.occasions), notes: JSON.parse(record.notes),
 };
+const supplierData = product && await Promise.all([supplierChoices(db), productSupplierIds(db, product.slug)]);
 if (!product) Astro.response.status = 404;
 const inventoryPage = `/admin/catalogo${Astro.url.search}`;
 const returnToInventory = `${inventoryPage}#stock`;
 ---
 <AdminLayout title="Editar perfume" current="catalogo">
   <div class="admin-layout">
-    <nav class="admin-section-nav" aria-label="Acciones del catálogo">
-      <a href={returnToInventory}><Box size={18} aria-hidden="true" /> Inventario</a>
-      <a href={`${inventoryPage}#create-product`}><Plus size={18} aria-hidden="true" /> Agregar perfume</a>
-    </nav>
+    <AdminCatalogNav current="product" {inventoryPage} />
     <section class="panel admin-section" aria-labelledby="product-editor-title" data-inventory-return={returnToInventory}>
       <a class="inline-link admin-back-link" href={returnToInventory}><ArrowLeft size={16} aria-hidden="true" /> Volver al catálogo</a>
       <h2 id="product-editor-title">{product ? `Editar ${product.name}` : 'No se encontró el perfume'}</h2>
-      {product && <><AdminProductForm product={product} /><AdminProductDelete product={product} /></>}
+      {product && supplierData && <>
+        <AdminProductForm product={product} />
+        <div class="product-supplier-actions"><AdminProductSuppliers slug={product.slug} name={product.name} suppliers={supplierData[0].results} assigned={supplierData[1].get(product.slug)} /></div>
+        <AdminProductDelete product={product} />
+      </>}
     </section>
   </div>
 </AdminLayout>
+<style>
+  .product-supplier-actions { margin-block: 16px; }
+</style>

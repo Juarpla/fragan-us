@@ -1,0 +1,13 @@
+---
+import { Box, Plus, Truck } from '@lucide/astro';
+import { suppliersPath } from '../lib/admin-suppliers';
+
+interface Props { current: 'inventory' | 'suppliers' | 'product'; inventoryPage?: string }
+const { current, inventoryPage = '/admin/catalogo' } = Astro.props;
+const inventory = current === 'inventory' ? '' : inventoryPage;
+---
+<nav class="admin-section-nav" aria-label="Acciones del catálogo">
+  <a href={`${inventory}#stock`} aria-current={current === 'inventory' ? 'page' : undefined}><Box size={18} aria-hidden="true" /> Inventario</a>
+  <a href={suppliersPath} aria-current={current === 'suppliers' ? 'page' : undefined}><Truck size={18} aria-hidden="true" /> Proveedores</a>
+  <a href={`${inventory}#create-product`} data-open-product={current === 'inventory' ? '' : undefined}><Plus size={18} aria-hidden="true" /> Agregar perfume</a>
+</nav>

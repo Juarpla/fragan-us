@@ -2,9 +2,12 @@
 import AdminLayout from '../../layouts/AdminLayout.astro';
 import { guardAdmin } from '../../lib/http';
 import { storeEnv } from '../../lib/runtime';
-import { ArrowUpRight, Box, Plus, Search, Sparkles } from '@lucide/astro';
+import { ArrowUpRight, Search, Sparkles } from '@lucide/astro';
+import AdminCatalogNav from '../../components/AdminCatalogNav.astro';
 import AdminProductForm from '../../components/AdminProductForm.astro';
 import AdminProductDelete from '../../components/AdminProductDelete.astro';
+import AdminProductSuppliers from '../../components/AdminProductSuppliers.astro';
+import { productSupplierIds, supplierChoices } from '../../lib/admin-suppliers';
 import { productPhotoPlaceholder, type Product } from '../../lib/catalog';
 import { searchableText } from '../../lib/catalog-filters';
 import { expireReservations } from '../../lib/orders';
@@ -17,8 +20,12 @@ const db = storeEnv.DB;
 if (!db) return new Response('Base de datos no disponible.', { status: 503 });
 type StockRow = Pick<Product, 'slug' | 'name' | 'brand' | 'stock' | 'price_cents' | 'inspiration_name' | 'inspiration_image_url' | 'image_url' | 'tone'> & { active: number; edit_version: number };
 await expireReservations(db);
-const { results: inventory } = await db.prepare(`SELECT slug, name, brand, stock, active, price_cents, inspiration_name, inspiration_image_url, image_url, tone, edit_version
-  FROM products WHERE deleted_at IS NULL ORDER BY active DESC, position, name`).all<StockRow>();
+const [{ results: inventory }, { results: suppliers }, assignments] = await Promise.all([
+  db.prepare(`SELECT slug, name, brand, stock, active, price_cents, inspiration_name, inspiration_image_url, image_url, tone, edit_version
+    FROM products WHERE deleted_at IS NULL ORDER BY active DESC, position, name`).all<StockRow>(),
+  supplierChoices(db),
+  productSupplierIds(db),
+]);
 
 const params = Astro.url.searchParams;
 const query = (params.get('q') ?? '').trim().slice(0, 80);
@@ -56,10 +63,7 @@ const inventorySearch = applied.size ? `?${applied}` : '';
 ---
 <AdminLayout title="Catálogo y stock" current="catalogo">
   <div class="admin-layout">
-    <nav class="admin-section-nav" aria-label="Acciones del catálogo">
-      <a href="#stock"><Box size={18} aria-hidden="true" /> Inventario</a>
-      <a href="#create-product" data-open-product><Plus size={18} aria-hidden="true" /> Agregar perfume</a>
-    </nav>
+    <AdminCatalogNav current="inventory" />
     <section class="panel admin-section" aria-labelledby="stock" data-inventory-return={`${inventoryPath}${inventorySearch}#stock`}>
       <h2 id="stock">Catálogo y stock</h2>
       <AdminProductForm />
@@ -96,6 +100,7 @@ const inventorySearch = applied.size ? `?${applied}` : '';
             <p class="error-message" role="alert"></p>
           </form>
           <div class="inventory-item-actions">
+            <AdminProductSuppliers slug={product.slug} name={product.name} {suppliers} assigned={assignments.get(product.slug)} />
             <details class="admin-editor admin-inspiration">
               <summary><Sparkles size={17} aria-hidden="true" /> {product.inspiration_name ? `Inspiración: ${product.inspiration_name}` : 'Agregar inspiración'}</summary>
               <form class="admin-editor-form" data-inspiration-form action="/api/admin/inspiration" method="post" enctype="multipart/form-data">

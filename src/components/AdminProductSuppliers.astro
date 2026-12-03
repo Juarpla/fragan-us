@@ -1,0 +1,59 @@
+---
+import { Truck, X } from '@lucide/astro';
+import { suppliersPath, type SupplierChoice } from '../lib/admin-suppliers';
+
+interface Props { slug: string; name: string; suppliers: SupplierChoice[]; assigned?: Set<string> }
+const { slug, name, suppliers, assigned } = Astro.props;
+const current = suppliers.filter(supplier => assigned?.has(supplier.id));
+const available = suppliers.filter(supplier => !assigned?.has(supplier.id));
+const detailsId = `proveedores-${slug}`;
+---
+<details id={detailsId} class="admin-editor admin-product-suppliers" data-supplier-editor>
+  <summary aria-label={`Proveedores de ${name}: ${current.map(supplier => supplier.name).join(', ') || 'Sin asignar'}`}>
+    <Truck size={17} aria-hidden="true" />
+    <span>Proveedores <span class="supplier-summary">· {current.map(supplier => supplier.name).join(', ') || 'Sin asignar'}</span></span>
+  </summary>
+  <div class="supplier-assignment">
+    {current.length > 0 && <ul aria-label="Proveedores asignados">
+      {current.map(supplier => <li>
+        <a class="inline-link" href={`${suppliersPath}#proveedor-${supplier.id}`}>{supplier.name}</a>
+        <form method="post" action="/api/admin/suppliers" data-supplier-message="Proveedor desvinculado." data-supplier-anchor={detailsId}>
+          <input type="hidden" name="intent" value="detach" />
+          <input type="hidden" name="slug" value={slug} />
+          <input type="hidden" name="supplier" value={supplier.id} />
+          <button type="submit" class="button secondary" aria-label={`Quitar a ${supplier.name} de ${name}`}><X size={15} aria-hidden="true" /> Quitar</button>
+          <p class="error-message" role="alert"></p>
+        </form>
+      </li>)}
+    </ul>}
+    {available.length > 0 ? <form method="post" action="/api/admin/suppliers" class="supplier-link-form" data-supplier-message="Proveedor asignado." data-supplier-anchor={detailsId}>
+      <input type="hidden" name="intent" value="attach" />
+      <input type="hidden" name="slug" value={slug} />
+      <div class="field">
+        <label for={`elegir-${slug}`}>Proveedor</label>
+        <select id={`elegir-${slug}`} name="supplier" required>
+          <option value="">Selecciona un proveedor</option>
+          {available.map(supplier => <option value={supplier.id}>{supplier.name}</option>)}
+        </select>
+      </div>
+      <button type="submit" class="button primary">Asignar proveedor</button>
+      <p class="error-message" role="alert"></p>
+    </form> : <a class="inline-link" href={`${suppliersPath}#nuevo-proveedor`}>Registrar proveedor</a>}
+  </div>
+</details>
+
+<style>
+  .admin-product-suppliers { scroll-margin-top: calc(var(--admin-bar-height) + 16px); }
+  .admin-product-suppliers summary { width: fit-content; line-height: 1.35; overflow-wrap: anywhere; background: #f7f2fa; }
+  .supplier-summary { font-weight: 550; }
+  .supplier-assignment { display: grid; gap: 12px; max-width: 620px; border: 1px solid var(--line); background: #fbf8fc; border-radius: 12px; padding: 13px; }
+  .supplier-assignment ul { display: grid; gap: 7px; padding: 0; margin: 0; list-style: none; }
+  .supplier-assignment li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px; }
+  .supplier-assignment li a { overflow-wrap: anywhere; }
+  .supplier-assignment li .button { min-height: 44px; padding-inline: 10px; }
+  .supplier-link-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+  .supplier-link-form .field { flex: 1 1 180px; min-width: 0; }
+  .supplier-link-form select { width: 100%; }
+  .supplier-link-form .error-message { flex: 0 0 100%; }
+  .error-message:empty { display: none; }
+</style>
