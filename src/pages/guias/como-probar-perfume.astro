@@ -1,0 +1,40 @@
+---
+import GuideArticle from '../../components/guides/GuideArticle.astro';
+import EditorialCover from '../../components/guides/EditorialCover.astro';
+import EditorialChapter from '../../components/guides/EditorialChapter.astro';
+import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
+import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
+import RelatedReading from '../../components/guides/RelatedReading.astro';
+import { getGuideStory } from '../../lib/guides';
+import { storeEnv } from '../../lib/runtime';
+import '../../styles/editorial-guides.css';
+
+const { guide, next } = await getGuideStory(storeEnv.DB, 'como-probar-perfume');
+const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
+---
+<GuideArticle {guide}>
+  {guide && <div class="editorial-story" style="--story-accent: #59455d; --story-paper: #f0e8ef; --story-dark: #342437;">
+    <EditorialCover {guide} layout="folio" action="Abrir el cuaderno de prueba" />
+    <div class="editorial-journey">
+      <div class="editorial-pair">
+          <EditorialChapter chapter={chapters[0]} {sources} layout="column" />
+          <EditorialChapter chapter={chapters[1]} {sources} layout="column" />
+        </div>
+          <EditorialChapter chapter={chapters[2]} {sources} layout="image-right">
+            <EditorialDiagram title="Una hoja para observar el perfume en momentos distintos" labels={["Muestra","Momento","Impresión"]} variant="paper">
+            <path d="M105 45h267v195H105zM124 79h226m-226 33h226m-226 33h226m-226 33h226m-226 33h226M196 79v132m61-132v132" />
+            <path data-draw-line pathLength="1" d="m142 96 7 8 13-18m-18 76 7 8 13-17m-22 43h18m-20-66h20" />
+          </EditorialDiagram>
+          </EditorialChapter>
+          <EditorialChapter chapter={chapters[3]} {sources} layout="wide">
+            <ul class="editorial-choices" aria-label="Lista de verificación">
+            <li><label><input type="checkbox" /><span>Puedo identificar las muestras y la versión exacta.</span></label></li>
+            <li><label><input type="checkbox" /><span>Anoté la primera impresión y una observación posterior.</span></label></li>
+            <li><label><input type="checkbox" /><span>El formato elegido encaja con la frecuencia con que lo usaré.</span></label></li>
+          </ul>
+          </EditorialChapter>
+    </div>
+    {next && <RelatedReading reading={next} />}
+    <DrawOnScroll />
+  </div>}
+</GuideArticle>

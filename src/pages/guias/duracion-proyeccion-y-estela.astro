@@ -1,0 +1,42 @@
+---
+import GuideArticle from '../../components/guides/GuideArticle.astro';
+import EditorialCover from '../../components/guides/EditorialCover.astro';
+import EditorialChapter from '../../components/guides/EditorialChapter.astro';
+import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
+import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
+import RelatedReading from '../../components/guides/RelatedReading.astro';
+import { getGuideStory } from '../../lib/guides';
+import { storeEnv } from '../../lib/runtime';
+import '../../styles/editorial-guides.css';
+
+const { guide, next } = await getGuideStory(storeEnv.DB, 'duracion-proyeccion-y-estela');
+const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
+---
+<GuideArticle {guide}>
+  {guide && <div class="editorial-story" style="--story-accent: #534175; --story-paper: #eae6f6; --story-dark: #2f2248;">
+    <EditorialCover {guide} layout="banner" action="Distinguir los tres efectos" />
+    <div class="editorial-journey">
+      <EditorialChapter chapter={chapters[0]} {sources} layout="image-right">
+            <EditorialDiagram title="Persistencia en un punto que se vuelve a observar" labels={["Mismo lugar","Distinto momento"]} variant="paper">
+            <circle cx="181" cy="131" r="44"/><path d="M181 100v33l22 10M83 219h314m-201 0v11m82-11v11m83-11v11"/>
+            <path data-draw-line pathLength="1" d="M113 219h284m-12-11 12 11-12 11" /><circle cx="113" cy="219" r="6"/>
+          </EditorialDiagram>
+          </EditorialChapter>
+          <EditorialChapter chapter={chapters[1]} {sources} layout="image-left">
+            <EditorialDiagram title="Distancia desde el punto de aplicación" labels={["Punto de aplicación","Distancia de observación"]} variant="paper">
+            <circle cx="186" cy="144" r="21"/><circle cx="186" cy="144" r="54" stroke-dasharray="5 10"/><circle cx="186" cy="144" r="100" stroke-dasharray="5 10"/>
+            <path data-draw-line pathLength="1" d="M186 144h187m-12-11 12 11-12 11" /><circle cx="376" cy="144" r="10" />
+          </EditorialDiagram>
+          </EditorialChapter>
+          <EditorialChapter chapter={chapters[2]} {sources} layout="image-right">
+            <EditorialDiagram title="Recorrido y observación después del paso" labels={["Desplazamiento","Punto de observación"]} variant="dark">
+            <path d="M74 98c59-31 111-38 159-13 51 25 87 37 165 0M74 185c59-31 111-40 159-15 51 25 87 37 165 0" opacity=".7"/>
+            <path data-draw-line pathLength="1" d="M72 145c63-32 120-44 176-11 43 25 84 23 149-3m-17-5 17 5-6 15" /><circle cx="240" cy="177" r="12"/>
+          </EditorialDiagram>
+          </EditorialChapter>
+          <EditorialChapter chapter={chapters[3]} {sources} layout="band" />
+    </div>
+    {next && <RelatedReading reading={next} />}
+    <DrawOnScroll />
+  </div>}
+</GuideArticle>

@@ -1,0 +1,33 @@
+---
+import GuideArticle from '../../components/guides/GuideArticle.astro';
+import EditorialCover from '../../components/guides/EditorialCover.astro';
+import EditorialChapter from '../../components/guides/EditorialChapter.astro';
+import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
+import EditorialRail from '../../components/guides/EditorialRail.astro';
+import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
+import RelatedReading from '../../components/guides/RelatedReading.astro';
+import { getGuideStory } from '../../lib/guides';
+import { storeEnv } from '../../lib/runtime';
+import '../../styles/editorial-guides.css';
+
+const { guide, next } = await getGuideStory(storeEnv.DB, 'ruta-del-oud');
+const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
+---
+<GuideArticle {guide}>
+  {guide && <div class="editorial-story" style="--story-accent: #744632; --story-paper: #f1e5d8; --story-dark: #2c1a1c;">
+    <EditorialCover {guide} layout="split" action="Seguir la veta" />
+    <div class="editorial-journey">
+      <EditorialRail {chapters} label="Etapas de la ruta del oud">
+          <Fragment slot="figure"><EditorialDiagram title="Capas del tronco y transformación de la madera" labels={["Corteza","Madera clara","Veta resinosa","Extracto"]} variant="paper">
+            <path data-emphasis="1" class="has-fill" d="M213 30c-70 3-130 52-132 111-1 63 44 108 119 112 71 5 127-45 131-109 5-67-53-118-118-114Z" />
+            <path data-emphasis="2" d="M211 49c-55 0-106 33-111 88-4 53 37 98 98 101 55 3 111-36 114-96 3-59-47-95-101-93Zm-1 24c-43 0-80 28-84 67-5 40 28 75 75 77 43 2 85-29 86-77 3-45-35-67-77-67Z" />
+            <path data-emphasis="3" data-draw-line pathLength="1" d="M166 170c-15-22 23-34 27-61 22 16 13 23 10 36 37-16 33 35 16 43-18 8-47 7-53-18Zm-45 58c6-28 26-59 52-72m101-89c-8 36-38 68-61 87" />
+            <path data-emphasis="4" d="M395 91c-12 21-35 45-35 70a35 35 0 0 0 70 0c0-25-23-49-35-70ZM272 164h67m-10-10 10 10-10 10" />
+          </EditorialDiagram></Fragment>
+          {chapters.map(chapter => <EditorialChapter {chapter} {sources} />)}
+        </EditorialRail>
+    </div>
+    {next && <RelatedReading reading={next} />}
+    <DrawOnScroll />
+  </div>}
+</GuideArticle>

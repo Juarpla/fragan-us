@@ -1,0 +1,39 @@
+---
+import GuideArticle from '../../components/guides/GuideArticle.astro';
+import EditorialCover from '../../components/guides/EditorialCover.astro';
+import EditorialChapter from '../../components/guides/EditorialChapter.astro';
+import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
+import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
+import RelatedReading from '../../components/guides/RelatedReading.astro';
+import { getGuideStory } from '../../lib/guides';
+import { storeEnv } from '../../lib/runtime';
+import '../../styles/editorial-guides.css';
+
+const { guide, next } = await getGuideStory(storeEnv.DB, 'edt-edp-extrait');
+const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
+---
+<GuideArticle {guide}>
+  {guide && <div class="editorial-story" style="--story-accent: #56436e; --story-paper: #ece8f5; --story-dark: #2b2241;">
+    <EditorialCover {guide} layout="folio" action="Leer las etiquetas" />
+    <div class="editorial-journey">
+      <EditorialDiagram title="Comparación de etiquetas, sin una escala universal de intensidad" labels={["EDT","EDP","Extrait"]} variant="plain">
+            <path d="M51 218h378M78 197v-60l13-13v-22h39v22l13 13v60zm130 0v-73l13-13V89h39v22l13 13v73zm130 0v-87l13-13V75h39v22l13 13v87z"/>
+            <path data-draw-line pathLength="1" d="M78 161h65m65-12h65m65-16h65M124 235h242" />
+          </EditorialDiagram>
+          <div class="editorial-triptych">
+          <EditorialChapter chapter={chapters[0]} {sources} layout="column" />
+          <EditorialChapter chapter={chapters[1]} {sources} layout="column" />
+          <EditorialChapter chapter={chapters[2]} {sources} layout="column" />
+        </div>
+          <EditorialChapter chapter={chapters[3]} {sources} layout="wide">
+            <div class="editorial-expansions">
+            <details><summary>¿Qué versión estoy viendo?</summary><p>Coteja nombre completo, concentración y volumen en caja, frasco y ficha.</p></details>
+            <details><summary>¿Se publicó un porcentaje?</summary><p>Atribuye un porcentaje a esa presentación solo si la ficha oficial lo declara.</p></details>
+            <details><summary>¿Cómo se siente en uso?</summary><p>Apunta la impresión al aplicar y al volver a oler la muestra.</p></details>
+          </div>
+          </EditorialChapter>
+    </div>
+    {next && <RelatedReading reading={next} />}
+    <DrawOnScroll />
+  </div>}
+</GuideArticle>

@@ -1,0 +1,84 @@
+{
+  "slug": "inspiraciones-reformulaciones-flankers",
+  "title": "Inspiraciones, reformulaciones y flankers",
+  "description": "Explora tres relaciones entre perfumes y aprende qué evidencia buscar cuando dos frascos se parecen, un perfume cambia o aparece una nueva versión.",
+  "cover_key": "inspiraciones-reformulaciones-flankers-v1",
+  "cover_alt": "Tres frascos de perfume emparentados por su diseño y con perfiles distintos.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "Inspiración",
+        "heading": "Inspiración, una relación entre olores",
+        "body": [
+          "Dos perfumes pueden hacerte pensar en un motivo parecido. Quizá ambos abren con fruta oscura y se vuelven especiados, o recuerdan una misma referencia que encontraste en una ficha. La palabra «inspiración» puede expresar una relación que la marca declara, un parecido descrito por una tienda o la comparación personal de alguien que probó los dos. Esas tres afirmaciones tienen alcances distintos. Si buscas una fragancia inspirada en otra, conviene guardar de dónde viene la comparación y qué aspecto en común te interesa encontrar.",
+          "Imagina que compras una muestra por una reseña que menciona un acorde de madera dulce. Al olerla, puedes reconocer esa semejanza y preferir la forma en que una de las dos fragancias se vuelve seca al final. Esa observación es suficiente para una elección de uso. Para afirmar que una casa tomó una fragancia como referencia haría falta una declaración u otra fuente que documente la relación. Si la tienda solo comunica una afinidad olfativa, conserva el dato como una comparación. Te permitirá regresar por la muestra que probaste sin atribuirle una identidad o procedencia que la ficha no confirma.",
+          "Al comparar, deja escrito qué parte de cada perfume te pareció familiar. El dato será especialmente útil si buscas un efecto parecido en una tercera opción."
+        ],
+        "sources": []
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Reformulación",
+        "heading": "Reformulación, qué podría haber cambiado",
+        "body": [
+          "Reformular supone modificar una fórmula. Si alguien dice que su perfume habitual cambió, puedes empezar por confirmar qué versión olió, cuándo la compró y cómo conservó el frasco que usa como recuerdo. Dos presentaciones con nombres muy cercanos pueden confundirse. Incluso si tienes dos botellas de la misma versión, una diferencia percibida invita a investigar en qué condiciones se compararon. Conserva la fecha, las etiquetas y la impresión en dos momentos. Una prueba doméstica ayuda a describir la diferencia y deja abierta la causa.",
+          "IFRA explica que sus estándares se aplican al uso de ingredientes de fragancias en productos terminados. La Comisión Europea documenta requisitos relativos al etiquetado de alérgenos de fragancias en su jurisdicción. Las dos referencias sirven para entender por qué puede cambiar la información comercial o por qué una casa podría revisar fórmulas. Pasar de ese contexto a una afirmación sobre un perfume concreto requiere evidencia de esa versión. Si la casa publicó un cambio, busca cuándo se comunicó y a qué presentación afecta. Si solo tienes una diferencia de olor, puedes documentarla como observación del producto que probaste."
+        ],
+        "sources": [
+          "standards",
+          "eu"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Flanker",
+        "heading": "Flanker, una versión que se puede identificar",
+        "body": [
+          "Un flanker es una extensión con identidad comercial propia dentro de una línea de perfumería. El nombre, la presentación y la descripción de la marca te ayudan a situarlo. Si una línea ofrece distintas concentraciones, conviene revisar la nomenclatura concreta de sus versiones y qué dice la casa sobre ellas. Dior reúne varias expresiones en la línea Sauvage, entre ellas presentaciones con nombres y perfiles propios. Tomar la página de la casa como punto de partida ayuda a verificar a cuál se refería la persona que hizo la recomendación.",
+          "Imagina que alguien te dice «ese de la botella azul» y al buscar encuentras tres referencias. Pide el nombre completo, incluido el texto que sigue al nombre de la línea. Después compara sus descripciones. Una versión puede llevar la atención hacia lo fresco y otra ganar peso en otra dirección. Dependiendo de cómo uses el perfume, tal vez prefieras lo que aparece en una segunda versión a pesar de reconocer un aire familiar. Esa preferencia te ayuda a elegir, y la etiqueta te permite pedir la referencia exacta cuando vuelvas a la tienda."
+        ],
+        "sources": [
+          "dior"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "Evidencia",
+        "heading": "Una pregunta distinta para cada relación",
+        "body": [
+          "El árbol de este recorrido tiene tres ramas porque cada relación se puede investigar por su cuenta. Para una inspiración, pregunta quién declara el vínculo y qué se parece en la prueba. Para un supuesto cambio de fórmula, comprueba que las dos muestras correspondan a la misma versión y busca información directa sobre el cambio. Para un flanker, consulta cómo presenta la casa el nombre y su relación con la línea. Puedes hacer las tres comprobaciones con frasco, caja y fichas a la mano, sin tener que confiar en un recuerdo impreciso del aroma.",
+          "Con una comparación terminada, escribe una frase que solo afirme lo que observaste. Por ejemplo, podrías decir que dos muestras comparten un fondo amaderado en tu prueba, que una edición está identificada por la casa o que todavía buscas confirmación de la fecha de un cambio. Esas frases son útiles al conversar con una tienda, porque permiten separar lo que se puede cotejar de lo que queda pendiente. Si decides comprar, conserva la referencia exacta de la versión que te gustó y vuelve a tus notas cuando una recomendación se apoye en un nombre abreviado.",
+          "Cuando encuentres una reseña antigua, revisa si menciona la concentración, el año de prueba o una imagen clara de la botella. Si describe la línea en general, puede servir para explorar candidatos sin confirmar qué versión estás viendo. Consultar una referencia fechada de la casa te dará otro punto de apoyo para ordenar esas observaciones."
+        ],
+        "sources": [
+          "dior",
+          "standards",
+          "eu"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "dior",
+        "label": "Dior · Presentaciones de Sauvage",
+        "href": "https://www.dior.com/en_us/beauty/fragrance/mens-fragrance/sauvage"
+      },
+      {
+        "id": "standards",
+        "label": "IFRA · Cómo se aplican sus estándares",
+        "href": "https://ifrafragrance.org/understanding-standards"
+      },
+      {
+        "id": "eu",
+        "label": "Comisión Europea · Etiquetado de alérgenos de fragancias",
+        "href": "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-products-specific-topics/fragrance-allergens-labelling_en"
+      }
+    ],
+    "nextGuide": {
+      "slug": "edt-edp-extrait",
+      "description": "Una versión puede conservar el nombre de la línea y cambiar de concentración o composición. Revisa qué información brinda cada etiqueta."
+    }
+  }
+}

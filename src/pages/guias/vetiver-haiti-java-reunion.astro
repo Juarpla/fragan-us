@@ -1,0 +1,33 @@
+---
+import GuideArticle from '../../components/guides/GuideArticle.astro';
+import EditorialCover from '../../components/guides/EditorialCover.astro';
+import EditorialChapter from '../../components/guides/EditorialChapter.astro';
+import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
+import EditorialRail from '../../components/guides/EditorialRail.astro';
+import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
+import RelatedReading from '../../components/guides/RelatedReading.astro';
+import { getGuideStory } from '../../lib/guides';
+import { storeEnv } from '../../lib/runtime';
+import '../../styles/editorial-guides.css';
+
+const { guide, next } = await getGuideStory(storeEnv.DB, 'vetiver-haiti-java-reunion');
+const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
+---
+<GuideArticle {guide}>
+  {guide && <div class="editorial-story" style="--story-accent: #4b5c3d; --story-paper: #e8efde; --story-dark: #253222;">
+    <EditorialCover {guide} layout="banner" action="Bajar hasta las raíces" />
+    <div class="editorial-journey">
+      <EditorialRail {chapters} label="Recorrido de las raíces">
+          <Fragment slot="figure"><EditorialDiagram title="Del suelo al aceite de vetiver" labels={["Raíces","Haití","Java","La Reunión"]} variant="paper">
+            <path d="M32 104h416m-416 7h416"/>
+            <path data-emphasis="1" data-draw-line pathLength="1" d="M241 106c-21-31-39-49-85-58m85 58c-5-52-7-64-26-85m26 85c23-51 41-60 75-73m-75 73c27-31 60-31 88-28M241 106c-16 53-73 54-51 148m48-148c5 71-34 72-24 147m22-147c17 61 30 100 18 147m-9-147c42 40 56 100 41 139m-51-138c-44 44-69 67-72 108m76-108c47 26 75 53 72 112" />
+            <circle data-emphasis="2" cx="112" cy="156" r="13"/><circle data-emphasis="3" cx="363" cy="174" r="13"/><circle data-emphasis="4" cx="348" cy="224" r="13"/>
+            <path d="M125 156h64m110 18h51m-49 50h34" />
+          </EditorialDiagram></Fragment>
+          {chapters.map(chapter => <EditorialChapter {chapter} {sources} />)}
+        </EditorialRail>
+    </div>
+    {next && <RelatedReading reading={next} />}
+    <DrawOnScroll />
+  </div>}
+</GuideArticle>

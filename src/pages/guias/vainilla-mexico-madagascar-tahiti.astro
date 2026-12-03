@@ -1,0 +1,34 @@
+---
+import GuideArticle from '../../components/guides/GuideArticle.astro';
+import EditorialCover from '../../components/guides/EditorialCover.astro';
+import EditorialChapter from '../../components/guides/EditorialChapter.astro';
+import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
+import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
+import RelatedReading from '../../components/guides/RelatedReading.astro';
+import { getGuideStory } from '../../lib/guides';
+import { storeEnv } from '../../lib/runtime';
+import '../../styles/editorial-guides.css';
+
+const { guide, next } = await getGuideStory(storeEnv.DB, 'vainilla-mexico-madagascar-tahiti');
+const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
+---
+<GuideArticle {guide}>
+  {guide && <div class="editorial-story" style="--story-accent: #674134; --story-paper: #f1e5d6; --story-dark: #36232d;">
+    <EditorialCover {guide} layout="reverse" action="Abrir el herbario" />
+    <div class="editorial-journey">
+      <div class="editorial-triptych">
+          <EditorialChapter chapter={chapters[0]} {sources} layout="column" />
+          <EditorialChapter chapter={chapters[1]} {sources} layout="column" />
+          <EditorialChapter chapter={chapters[2]} {sources} layout="column" />
+        </div>
+          <EditorialChapter chapter={chapters[3]} {sources} layout="image-left">
+            <EditorialDiagram title="Del fruto curado a la comparación de muestras" labels={["Vaina","Extracto","Acorde"]} variant="dark">
+            <path data-draw-line pathLength="1" d="M48 198c21-7 55-22 74-46 30-38 59-53 93-49-34 16-50 35-73 62-23 26-58 38-94 33Zm17 18c41-10 54-16 91-34m86-27h36m-9-9 9 9-9 9" />
+            <path d="M296 204v-53l14-23v-24h30v24l14 23v53zM296 171h58m28-36h46v69h-46zm5 14h36m-36 14h36m-36 14h36" />
+          </EditorialDiagram>
+          </EditorialChapter>
+    </div>
+    {next && <RelatedReading reading={next} />}
+    <DrawOnScroll />
+  </div>}
+</GuideArticle>

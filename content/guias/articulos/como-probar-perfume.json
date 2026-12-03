@@ -1,0 +1,85 @@
+{
+  "slug": "como-probar-perfume",
+  "title": "Cómo probar un perfume antes de comprarlo",
+  "description": "Compara pocas muestras, elige qué probar en piel y guarda un registro breve. Decide el tamaño del frasco con observaciones de tu propia rutina.",
+  "cover_key": "como-probar-perfume-v1",
+  "cover_alt": "Cuaderno abierto rodeado de tiras olfativas y viales de muestra.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "Papel",
+        "heading": "Empezar por distinguir las tiras",
+        "body": [
+          "Antes de visitar la tienda, decide qué deseas averiguar. Quizá tienes dos versiones de una misma línea en mente, o buscas una madera que no te resulte pesada. Elige pocas fragancias para empezar y pide una tira distinta por producto. Apunta el nombre completo antes de llevar la tira a la nariz. Si la tienda ya preparó las muestras, pregunta cuándo se aplicaron en la medida en que sea posible. Una que lleva horas en el mostrador significa una prueba diferente de otra recién hecha.",
+          "Describe cada una con una impresión breve en tus propias palabras. Cuando te resulte difícil saber cuál es cuál, deja las tiras separadas y toma una pausa antes de continuar. Si alguna te despierta curiosidad, conserva su ficha para el siguiente paso. Puede interesarte por un matiz que casi no aparece en otra o porque ambas son parecidas y quieres seguir su evolución. Evita descartar la comparación por no encontrar todas las notas que anunció la marca. Lo que percibes en ese momento es precisamente el punto desde el que vas a decidir.",
+          "En una segunda visita puedes cambiar el orden de las tiras y ver si reconoces la misma impresión. Si ya no la notas, registra la diferencia y mantén el nombre completo para volver a pedirla."
+        ],
+        "sources": [
+          "adaptation"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Piel",
+        "heading": "Pasar a piel de forma sencilla",
+        "body": [
+          "Si el producto está destinado a la piel, usa la muestra siguiendo sus indicaciones. Compárala en un área adecuada y con el resto de la rutina lo más parecido posible. Si pruebas dos fragancias, separarlas en días distintos puede facilitar el recuerdo, sobre todo si son intensas o tienen perfiles cercanos. Deja escrito qué usaste antes en la zona y qué otros aromas había en el ambiente. Si sabes que evitas ciertos productos o ingredientes, consulta el etiquetado antes de decidir qué te vas a aplicar.",
+          "La tira sigue siendo una referencia cuando pruebas en piel. Una da una comparación de productos sin que intervenga tu rutina de la misma forma; la otra te deja observar cómo percibes el perfume al llevarlo. La investigación sobre evaporación en piel estudia condiciones y mezclas concretas, y ayuda a explicar por qué importa especificar el método de prueba. Tu tarea aquí consiste en identificar una diferencia que puedas volver a buscar. Si en papel la fragancia te pareció brillante y al usarla te llama la atención el fondo, anota ambas cosas con el momento y soporte correspondientes."
+        ],
+        "sources": [
+          "skin",
+          "adaptation"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Registro",
+        "heading": "Registrar lo que recuerdas al volver",
+        "body": [
+          "En tu cuaderno o teléfono escribe qué sentiste al comienzo, qué impresión apareció después y qué detalle volverías a buscar. Si estás siguiendo una prueba casera, deja una pausa razonable para tu rutina y vuelve a comprobar el perfume. Puedes investigar si lo percibes cerca y si te sigue gustando esa parte del desarrollo. Cuando creas que ya no lo hueles, registra la distancia y el contexto. Los estudios sobre adaptación olfativa muestran que la exposición puede cambiar la percepción, así que tu impresión merece quedar situada en el momento en que la observaste.",
+          "Imagina que el martes probaste una fragancia con salida de fruta y el jueves una con notas de té. Al comparar tus notas, quizá el martes escribiste que el dulzor del fondo te gustó para una salida, y el jueves recordaste que la segunda te habría acompañado mejor al trabajar. Esa información sirve para escoger incluso si te siguen gustando las dos. El cuaderno tiene valor porque conserva las condiciones y el uso que imaginaste. Cuando estés cerca de comprar, te permite recuperar qué versión probaste y pedir otra muestra si necesitas mostrarla o compartirla con alguien.",
+          "Para recordar la comparación al volver a casa, separa las muestras que ya reconoces de las que todavía quieres probar. Copia el nombre que figura en la etiqueta del vial y anota cómo te lo entregaron. Si alguien te dio una tira sin nombre, deja esa limitación en la nota en lugar de corregirla de memoria."
+        ],
+        "sources": [
+          "adaptation",
+          "blends"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "Compra",
+        "heading": "Elegir muestra, tamaño o una segunda visita",
+        "body": [
+          "El formato pequeño o la muestra te pueden dar más de una ocasión de uso, cuando estén disponibles. Si la fragancia te encantó bajo la luz de la tienda y luego cambia al llevarla a un ambiente distinto, puedes regresar a tus observaciones sin haber elegido todavía un frasco grande. Una investigación sobre cómo se perciben mezclas de olor individual y fragancia encontró efectos que dependen de las combinaciones estudiadas. El criterio práctico para tu compra es que la versión que probaste funcione en tu propia situación, e identificarla por su nombre completo.",
+          "Antes de decidir, escribe cuándo te imaginas usando ese perfume y cuántas oportunidades tendrás para hacerlo. Después revisa qué tamaño existe, cuánto cuesta y si puedes volver a encontrar la muestra que te gustó. Si quieres regalarlo, revisa si lo que observaste coincide con algo que esa persona usa. Tu nota inicial y la observación posterior serán suficientes para defender una elección sencilla. Una compra que encaja con la rutina puede comenzar con un solo frasco pequeño, o con una visita adicional para confirmar la impresión que te hizo volver a buscarlo."
+        ],
+        "sources": [
+          "blends"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "skin",
+        "label": "International Journal of Cosmetic Science · Evaporación de fragancias en la piel",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/40524649/"
+      },
+      {
+        "id": "adaptation",
+        "label": "European Archives of Oto-Rhino-Laryngology · Adaptación olfativa",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/34921612/"
+      },
+      {
+        "id": "blends",
+        "label": "Lenochová y colaboradores · Percepción de olor corporal y perfume",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/22470479/"
+      }
+    ],
+    "nextGuide": {
+      "slug": "como-guardar-perfume",
+      "description": "Después de elegir un formato, decide dónde guardarlo y qué llevar de viaje. El siguiente recorrido va del tocador a la maleta."
+    }
+  }
+}

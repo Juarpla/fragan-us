@@ -1,0 +1,80 @@
+{
+  "slug": "vida-de-un-perfume-en-la-piel",
+  "title": "La vida de un perfume en la piel",
+  "description": "Sigue una fragancia desde la primera impresión hasta el fondo. Prueba en papel y en piel y aprende a registrar diferencias que puedas reconocer otro día.",
+  "cover_key": "vida-de-un-perfume-en-la-piel-v1",
+  "cover_alt": "Mano que sostiene una tira olfativa sobre un fondo lila.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "Salida",
+        "heading": "Salida, la primera impresión",
+        "body": [
+          "Al oler una tira recién aplicada, puede llegarte una impresión cítrica, verde, dulce o simplemente intensa. Anótala con las palabras que usarías si no conocieras la ficha. La salida es una manera práctica de hablar de lo que destaca al comienzo del recorrido. En una composición pueden participar muchas sustancias y sus efectos se superponen. Si reconoces una chispa de limón, por ejemplo, eso describe cómo te llega el conjunto en ese momento. La misma sensación puede venir de combinaciones que no se distinguen con una primera olida.",
+          "Pon una etiqueta con el nombre y el momento de aplicación, y deja la tira apartada de las demás. Mientras tanto, piensa qué quieres observar cuando regreses. Quizá te interese saber si el dulzor que apareció al principio sigue ocupando el centro, o si una astringencia que te llamó la atención se vuelve más discreta. Conservar la primera frase escrita te permite descubrir un cambio que de memoria te pasaría desapercibido. Lo que al comienzo te pareció casi igual en dos muestras puede separarse después, cuando baja la impresión más llamativa y cada una deja ver otra faceta.",
+          "Si pasas a piel, usa una muestra apta para ese fin y sigue las indicaciones del producto. La tira te ayuda a comparar con calma y la piel aporta la experiencia de uso que buscas para esa decisión."
+        ],
+        "sources": [
+          "skin"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Corazón",
+        "heading": "Corazón, reconocer un cambio de énfasis",
+        "body": [
+          "Piensa en una fragancia hipotética con una impresión inicial de pera y un acorde floral que se vuelve reconocible al rato. La pera quizá siga allí, pero tu atención se mueve hacia la textura del floral. Es lo que muchas descripciones llaman corazón. En otros perfumes la transición puede ser más discreta. Si tu primera impresión fue una mezcla equilibrada, puedes seguir percibiéndola así y encontrar solo un cambio en la intensidad. La clase de observación que buscas es cuál es el efecto que domina ahora y en qué se diferencia del que anotaste antes.",
+          "Un estudio de evaporación en piel siguió una mezcla y un conjunto de compuestos en condiciones de observación específicas. Da contexto para decir que puede cambiar qué componentes llegan a estar disponibles en el aire a lo largo del tiempo. Una transición del perfume que usas requiere tu propia observación. Si haces una pausa antes de volver a oler, tendrás también una referencia distinta de la que surge tras varias olidas seguidas. Los estudios sobre adaptación olfativa recuerdan que la percepción puede variar con la exposición, aparte de cualquier cambio en el material."
+        ],
+        "sources": [
+          "skin",
+          "adaptation"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Fondo",
+        "heading": "Fondo, lo que queda disponible",
+        "body": [
+          "Vuelves a la tira y solo reconoces una impresión de madera limpia. En la muñeca encuentras, además, una parte del dulzor que se había atenuado en papel. Ese resultado hipotético te permite escribir dos observaciones distintas para la misma versión. El fondo se usa para hablar de lo que reconoces cuando la fragancia ha evolucionado y las impresiones iniciales ocupan menos espacio. Puedes preferir cómo se desarrolla en piel y conservar la tira como referencia de comparación. Si el papel estuvo junto a otra muestra o pasó varias horas dentro de un bolso perfumado, anótalo.",
+          "El fondo merece la misma atención que la primera impresión antes de una compra. Si buscas un perfume para un día de trabajo, quizá disfrutes más una versión discreta en la segunda parte de la jornada. Si quieres usarlo para una salida corta, acaso te interese que al comienzo ya aparezca lo que más te gusta. En ambos casos te sirve recordar que una nota puede parecer cercana y presente cuando la buscas sin acompañarte todo el tiempo como olor ambiental. Duración y alcance se preguntan de manera distinta.",
+          "Si te queda otra muestra, cambia el orden de la prueba el día que vuelvas a ella. Puedes oler primero el papel y luego la piel, con una pausa entre ambos. Guarda lo que encuentres cada vez, aunque te resulte difícil ponerle un nombre de la lista."
+        ],
+        "sources": [
+          "skin"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "Registro",
+        "heading": "Cómo anotar la experiencia",
+        "body": [
+          "Arma una ficha con versión, soporte, contexto y momentos de prueba. Describe cada vez con una frase pequeña. Puedes escribir que un frutal parece más ácido al inicio, que una flor aparece al volver o que luego queda un rastro de madera. Si hay un momento en que no distingues nada, apunta a qué distancia oliste. En una segunda prueba quizá cambie esa impresión porque la hiciste en otro ambiente o porque reconociste un detalle que al principio había pasado inadvertido.",
+          "Compara esas frases al día siguiente sin mirar primero la publicidad. Si las anotaciones se parecen entre sí, ya tienes una referencia personal. Si hay una diferencia importante entre papel y piel, deja claros ambos soportes cuando pidas opinión o explores otra muestra. Cierra la prueba con una pregunta que puedas contestar: ¿qué parte disfrutaste más y en qué situación la usarías? La respuesta, junto al nombre de la versión, te ayuda a elegir con tus propios recuerdos de uso. Puede servir igual para escoger otra familia olfativa o descartar una botella grande de un perfume que solo te gustó en su primer minuto."
+        ],
+        "sources": [
+          "skin",
+          "adaptation"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "skin",
+        "label": "International Journal of Cosmetic Science · Evaporación de fragancias en la piel",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/40524649/"
+      },
+      {
+        "id": "adaptation",
+        "label": "European Archives of Oto-Rhino-Laryngology · Adaptación olfativa",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/34921612/"
+      }
+    ],
+    "nextGuide": {
+      "slug": "duracion-proyeccion-y-estela",
+      "description": "Que todavía se sienta cerca de la piel dice algo distinto de cuánto se percibe a distancia. Aprende a observar duración, proyección y estela."
+    }
+  }
+}

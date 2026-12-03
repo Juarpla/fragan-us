@@ -1,0 +1,89 @@
+{
+  "slug": "vetiver-haiti-java-reunion",
+  "title": "Vetiver de Haití, Java y La Reunión",
+  "description": "Sigue las raíces del vetiver hasta su aceite y compara lo que documentan tres procedencias. Una guía para hacer mejores preguntas al oler una muestra.",
+  "cover_key": "vetiver-haiti-java-reunion-v1",
+  "cover_alt": "Raíces entrelazadas de vetiver bajo una planta de hojas largas y verdes.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "Raíces",
+        "heading": "Lo que se recoge está bajo el suelo",
+        "body": [
+          "El vetiver es una gramínea y, para el aceite del que hablamos aquí, el material se obtiene de las raíces. Piensa en alguien que camina cerca de la planta y más tarde recibe una tira con aceite preparado para evaluación. La hoja, la raíz y el destilado representan experiencias diferentes. La primera pregunta sensata en una comparación es de qué parte procede el producto. Identificar el material de partida ayuda más que tratar de decidir si todo lo que dice «vetiver» en una etiqueta tiene exactamente el mismo olor.",
+          "La destilación permite obtener un aceite aromático de las raíces. Para el lector, seguir esa etapa sirve para distinguir cómo se presenta una muestra. Una tira perfumada con aceite preparado para evaluación aporta una referencia distinta de una fragancia con varias notas que propone una impresión de vetiver. Si te gustan las maderas secas, puedes acudir a esa referencia para aprender a reconocer matices. Conviene conservar aparte lo que sentiste al olerla y lo que la ficha acredita sobre el material. Una impresión terrosa te dice algo de tu experiencia sin reemplazar la documentación.",
+          "En una mesa de pruebas importa la dilución, lo reciente que es la aplicación y lo que había en el ambiente. Empieza la comparación por fijar esos datos si tienes acceso a ellos.",
+          "Si te interesa la planta, observa en el dibujo dónde termina el follaje y dónde empieza la parte que entra en este recorrido. En una etiqueta de perfume puede aparecer una foto del paisaje completa, aunque el material de interés sea la raíz. Esa separación te deja plantear una pregunta para cuando compares con otra planta: si toda ella comparte un nombre, ¿qué parte y qué procedimiento dieron lugar al ingrediente descrito?"
+        ],
+        "sources": [
+          "vetiver"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Haití",
+        "heading": "Haití, seguir un caso documentado",
+        "body": [
+          "IFF describe una plataforma de abastecimiento de vetiver en Haití con un colaborador local. Su ficha permite estudiar un ejemplo de cadena de suministro y de cómo se identifica un aceite. Evita extrapolar de esa experiencia a todas las comunidades productoras. Puedes leer el texto del proveedor para reconocer qué producto documenta y qué aspectos deja abiertos. Una pregunta práctica para un vendedor sería si el origen que menciona corresponde a la raíz, al lugar donde se destiló o al lugar donde se preparó la dilución disponible.",
+          "Imagina dos muestras con origen haitiano declarado. Podrías preferir la primera porque la percibes más verde y la segunda porque te parece más suave al volver. Si las fechas o las formas de preparación difieren, apunta esa información antes de sacar una conclusión. La posibilidad de reconocer los matices de dos muestras del mismo origen vuelve más realista la comparación con otras procedencias. También sirve al comprar un perfume terminado. Puede gustarte una fragancia donde el vetiver ocupa el centro y otra donde acompaña un cítrico luminoso, incluso si ambas fichas usan el mismo nombre."
+        ],
+        "sources": [
+          "vetiver"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Java",
+        "heading": "Java, comparar con el mismo método",
+        "body": [
+          "Para una muestra comercial de Java, lee cómo la identifica su proveedor y si la ficha indica algún procesamiento adicional. El portal indonesio de promoción de exportaciones recoge una ficha de aceite de vetiver de Java rectificado. Rectificado describe un tratamiento del aceite. Su presencia en la ficha da una pregunta para plantear al comparar esa muestra con una materia que se ofrezca como aceite sin esa etapa. El hallazgo útil para el consumidor es que dos rótulos aparentemente parecidos pueden referirse a preparados distintos.",
+          "Un análisis de aceites de vetiver mediante cromatografía muestra otra forma de estudiar estos materiales. El equipo separa y examina componentes de las muestras. Tu comparación en papel funciona a otra escala: reconoces un efecto tal como se percibe en esas condiciones. Si una muestra recuerda hierba seca y luego deja una impresión amaderada, puedes describir la transición sin atribuirla a una molécula concreta. Anota cuándo se aplicó y cómo se presentó la muestra. Si al volver detectas otro matiz, dale un lugar en tu registro. Resultará útil si quieres volver a buscar un perfume con ese efecto."
+        ],
+        "sources": [
+          "java",
+          "java-export"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "La Reunión",
+        "heading": "La Reunión, el cultivo y el cierre de la prueba",
+        "body": [
+          "La Cámara de Agricultura de La Reunión mantiene información sobre cultivo de vetiver. Ese documento conecta el aceite con una actividad agrícola que puedes recorrer como lector. Al consultar una ficha comercial con «Bourbon» u otra referencia geográfica, pide qué significa para ese producto. Si se trata de un aceite identificado, busca su procedencia declarada y su presentación. Si se trata de un acorde dentro de un perfume, concéntrate en lo que la ficha te dice sobre cómo se compone el perfil. Puede haber preguntas que solo resuelva el proveedor.",
+          "Al cerrar el recorrido, vuelve a las tres tiras, sin mirar su procedencia. Elige la que te resultaría más fácil de reconocer en una segunda visita y escribe por qué. Quizá tus notas mencionen una raíz húmeda, un fondo de madera clara o una sensación seca. Después recupera la etiqueta para recordar de qué muestra se trataba. Así tendrás un modo de explicar lo que te gustó y de ensayar una nueva comparación, incluso cuando un perfume presente el vetiver junto a maderas, cítricos u otros acordes."
+        ],
+        "sources": [
+          "reunion"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "vetiver",
+        "label": "IFF · Aceite de vetiver de Haití",
+        "href": "https://www.iff.com/es/scent/lmr-compendium/vetiver-oil-haiti/"
+      },
+      {
+        "id": "java",
+        "label": "Journal of Chromatography A · Análisis de aceites de vetiver",
+        "href": "https://www.sciencedirect.com/science/article/abs/pii/S0021967313004251"
+      },
+      {
+        "id": "reunion",
+        "label": "Cámara de Agricultura de La Reunión · Cultivo de vetiver",
+        "href": "https://agribio.reunion.chambagri.fr/fiche/culture-du-vetiver/"
+      },
+      {
+        "id": "java-export",
+        "label": "InaExport · Ficha de aceite de vetiver rectificado de Java",
+        "href": "https://inaexport.id/produk/flavours-fragrances/26237/vetiver-oil-java-rectified-vt-002-van-aroma"
+      }
+    ],
+    "nextGuide": {
+      "slug": "ruta-del-oud",
+      "description": "Recorre otra ruta de la madera al perfume. En el oud, la parte aromática se forma en una veta resinosa que requiere su propia trazabilidad."
+    }
+  }
+}

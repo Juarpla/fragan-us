@@ -1,0 +1,85 @@
+{
+  "slug": "vainilla-mexico-madagascar-tahiti",
+  "title": "Vainilla de México, Madagascar y Tahití",
+  "description": "Viaja de la orquídea a la vaina curada y de la muestra al perfume. Distingue especie, lugar, proceso y acorde antes de interpretar una etiqueta.",
+  "cover_key": "vainilla-mexico-madagascar-tahiti-v1",
+  "cover_alt": "Vainas largas y oscuras de vainilla sobre papel de herbario, junto a una flor.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "México",
+        "heading": "México, el punto de partida botánico",
+        "body": [
+          "La primera muestra de este recorrido es una vaina, no un perfume listo para la piel. Kew documenta Vanilla planifolia, una orquídea con historia en México. La referencia botánica ayuda a situar la planta antes de pasar al extracto. El perfume que evoca vainilla puede recordar una vaina abierta, una crema o un mueble de madera dulce. Ninguna de esas asociaciones identifica por sí sola la planta o señala de dónde salió un ingrediente. Escribir qué olemos y qué dice la ficha en líneas distintas permite usar los dos tipos de información.",
+          "También conviene preguntar en qué estado se encuentra la materia. Kew indica que la flor de V. planifolia posee un olor leve distinto del aroma asociado a la vainilla. En el perfume que buscas, lo familiar suele ser la impresión de la vaina curada o un efecto construido para recordarla. Piensa en la distancia entre ver una orquídea y abrir un frasco de vainas en una cocina. En la mesa editorial esas escenas se leen una a continuación de la otra para seguir lo que cambia. Si alguien ofrece un extracto, pide el nombre del material y su procedencia antes de compararlo con otro."
+        ],
+        "sources": [
+          "vanilla"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Madagascar",
+        "heading": "Madagascar, una procedencia dentro de la especie",
+        "body": [
+          "Madagascar aparece con frecuencia junto a Vanilla planifolia en fichas y estudios de vainas. Eso permite plantear una comparación interesante: México y Madagascar pueden compartir especie sin que dos muestras resulten iguales. Las diferencias de cultivo, de lote y de curado son preguntas que merecen su propia respuesta. Si tienes dos productos preparados para oler, anota si comparas el mismo tipo de material. La vaina de un lado y un absoluto del otro ya representan procesos distintos, de modo que el contraste no se puede adjudicar directamente al país.",
+          "Un estudio de compuestos activos en el olor comparó vainas de Madagascar, Comoras y Tahití. Su valor para el lector es mostrar cómo investigadores documentan diferencias en muestras identificadas. Un panel o un análisis instrumental puede ayudar a reconocer facetas que no se ven en el nombre comercial. Evita convertir lo observado en una muestra en el sabor inevitable de un país. Si una vaina de Madagascar te recuerda caramelo tostado, guarda esa descripción con el lote y la fecha. Esa precisión te ayudará si más adelante encuentras una muestra con una impresión distinta."
+        ],
+        "sources": [
+          "aroma",
+          "cured"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Tahití",
+        "heading": "Tahití y la comparación entre vainillas",
+        "body": [
+          "Parte de las vainillas procedentes de Tahití estudiadas en la literatura se identifican como Vanilla × tahitensis. El signo entre los nombres indica su condición híbrida. Para la comparación de la guía, eso significa que junto con el cambio de procedencia puede cambiar la identidad botánica. Si compras a partir de una ficha breve, puedes consultar ambos datos antes de decidir que dos productos son comparables. Una preparación puede estar anunciada por su lugar, por una especie o por la impresión que el fabricante quiso conservar.",
+          "Los estudios de vainillas curadas permiten hablar de diferencias observadas en las muestras que analizaron. En el escritorio, puedes convertir esa idea en una prueba pequeña. Pon dos tiras identificadas en lados opuestos y escribe sensaciones con las mismas preguntas. ¿Qué te recuerda la primera olida? ¿Qué queda luego de una pausa? Puedes encontrar una impresión floral en una y una asociación con postre en otra. El resultado vale para los materiales que probaste. Si lo compartes, decirlo de esa forma ayuda a que otra persona pueda pedir la misma muestra, o entender por qué obtuvo un resultado distinto."
+        ],
+        "sources": [
+          "aroma",
+          "cured"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "En el perfume",
+        "heading": "Vaina, vanillina y acorde",
+        "body": [
+          "La vanillina es una sustancia asociada al olor característico de la vainilla. Las vainas curadas contienen distintos compuestos y los perfumes pueden evocar la nota por caminos diferentes. En una ficha de perfumería, «vainilla» a veces comunica el efecto que se quiere dar al conjunto. Una ficha de ingrediente puede hablar de vanillina, de un extracto o de la especie y el método que corresponden a otra preparación. Si te interesa el origen de un material, pregunta por esa ficha. Si estás eligiendo un perfume, averigua además cómo se integra la nota en la composición.",
+          "Imagina dos fragancias donde aparece la palabra vainilla. Una acompaña a un floral claro y la otra a una mezcla que recuerda café y madera. Las dos pueden interesarte por razones distintas. Prueba una por vez y apunta qué queda cuando el primer impulso de dulzor baja. Es posible que reconozcas la vainilla y prefieras la versión que la deja próxima a la piel, o que el fondo amaderado termine definiendo tu elección. Saldrás con una preferencia concreta y con la capacidad de leer el próximo nombre de procedencia sin confundirlo con la fórmula completa.",
+          "Una última comprobación sirve al buscar vainilla en otra parte de la tienda. Si lo que te atrajo fue un efecto tostado que acompañaba a la madera, apunta qué perfume producía esa sensación en vez de quedarte con el país escrito en el anuncio. Puedes usar la referencia para pedir algo parecido, para buscar otra combinación con menos dulzor o para comparar qué hace el mismo perfumista con esa nota en una colección diferente."
+        ],
+        "sources": [
+          "aroma",
+          "cured"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "vanilla",
+        "label": "Kew · Vanilla planifolia",
+        "href": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A262578-2/general-information"
+      },
+      {
+        "id": "aroma",
+        "label": "Bontempo y colaboradores · Perfiles de vainillas",
+        "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11858005/"
+      },
+      {
+        "id": "cured",
+        "label": "Food Science and Technology Research · Estudio de vainillas curadas",
+        "href": "https://www.jstage.jst.go.jp/article/fstr/22/6/22_811/_html/-char/en"
+      }
+    ],
+    "nextGuide": {
+      "slug": "como-leer-familia-olfativa",
+      "description": "La vainilla puede cambiar de carácter con flores, resinas o maderas. Aprende a leer la familia del perfume y a usar ese dato al buscar."
+    }
+  }
+}

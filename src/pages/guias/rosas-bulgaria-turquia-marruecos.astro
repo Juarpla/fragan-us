@@ -1,0 +1,43 @@
+---
+import GuideArticle from '../../components/guides/GuideArticle.astro';
+import EditorialCover from '../../components/guides/EditorialCover.astro';
+import EditorialChapter from '../../components/guides/EditorialChapter.astro';
+import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
+import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
+import RelatedReading from '../../components/guides/RelatedReading.astro';
+import { getGuideStory } from '../../lib/guides';
+import { storeEnv } from '../../lib/runtime';
+import '../../styles/editorial-guides.css';
+
+const { guide, next } = await getGuideStory(storeEnv.DB, 'rosas-bulgaria-turquia-marruecos');
+const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
+---
+<GuideArticle {guide}>
+  {guide && <div class="editorial-story" style="--story-accent: #78405c; --story-paper: #f5e7ee; --story-dark: #451f33;">
+    <EditorialCover {guide} layout="reverse" action="Comparar las rosas" />
+    <div class="editorial-journey">
+      <EditorialChapter chapter={chapters[0]} {sources} layout="image-right">
+            <dl class="editorial-notes">
+            <div><dt>Materia</dt><dd>Rosa de Damasco</dd></div>
+            <div><dt>Lectura</dt><dd>Pide la forma de extracción y la procedencia de la muestra.</dd></div>
+          </dl>
+          </EditorialChapter>
+          <EditorialChapter chapter={chapters[1]} {sources} layout="text" />
+          <EditorialChapter chapter={chapters[2]} {sources} layout="image-left">
+            <dl class="editorial-notes">
+            <div><dt>Procedencia</dt><dd>Una región describe dónde se cultivó.</dd></div>
+            <div><dt>Muestra</dt><dd>La fecha y el proceso dan contexto para comparar.</dd></div>
+          </dl>
+          </EditorialChapter>
+          <EditorialChapter chapter={chapters[3]} {sources} layout="wide">
+            <EditorialDiagram title="Una flor, dos familias de extractos" labels={["Destilación → aceite","Extracción → absoluto"]} variant="paper">
+            <circle cx="240" cy="87" r="36"/><path d="M216 77c-15-42 68-48 55 13-10 43-59 25-48-1 9-25 38-21 33-5-3 10-19 9-18 2M240 123v33" />
+            <path data-draw-line pathLength="1" d="M240 156c0 34-131 22-131 65m131-65c0 34 131 22 131 65" />
+            <path d="M90 243h38v-22H90zm262 0h38v-22h-38zM60 252h360" />
+          </EditorialDiagram>
+          </EditorialChapter>
+    </div>
+    {next && <RelatedReading reading={next} />}
+    <DrawOnScroll />
+  </div>}
+</GuideArticle>

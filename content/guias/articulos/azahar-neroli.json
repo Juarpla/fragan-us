@@ -1,0 +1,80 @@
+{
+  "slug": "azahar-neroli",
+  "title": "Del azahar al neroli",
+  "description": "Una flor de naranjo amargo puede dar neroli por destilación o absoluto por extracción. Sigue cada ruta y aprende a interpretar el azahar de una ficha.",
+  "cover_key": "azahar-neroli-v1",
+  "cover_alt": "Flor y hojas de naranjo amargo junto a un recipiente de vidrio con líquido verde.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "Una flor",
+        "heading": "Una flor abre dos conversaciones",
+        "body": [
+          "Acercarse a una rama de azahar ayuda a reconocer una idea que vuelve en muchas fichas de perfumes. Al pensar en una flor de naranjo amargo puedes imaginar pétalos claros, el verde de las hojas y el entorno del árbol. Luego, cuando lees «neroli» o «absoluto de azahar» en un compendio de materias primas, aparecen dos productos. IFF lista ambos, con fichas que permiten estudiar las muestras que ofrece. La planta puede ser el comienzo de una historia compartida. El nombre del ingrediente aporta información sobre lo que sucedió después.",
+          "Piensa en dos personas que salen de un jardín y describen la misma rama. Una habla de frescura y otra de una impresión más dulce. Las dos están describiendo lo que notaron, y podrían descubrir aún otras facetas al pasar de la flor a una muestra preparada. El objetivo aquí es seguir el método y luego comparar impresiones, sin exigirle a la nariz que identifique la técnica industrial. Si una fragancia se anuncia como de azahar, puedes seguir disfrutando su carácter aunque la ficha disponible se concentre en describir el acorde y deje abierta la composición.",
+          "La figura bifurca el recorrido justo en la flor. Cada rama lleva el nombre del procedimiento y termina en el material del que se habla."
+        ],
+        "sources": [
+          "neroli",
+          "absolute"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Vapor",
+        "heading": "Vapor y condensación en el neroli",
+        "body": [
+          "El neroli se obtiene por destilación de la flor de naranjo amargo. La ilustración resume el camino hacia el aceite. El vapor participa en el arrastre de componentes y la condensación permite recuperar el destilado. Para un lector que encuentra la palabra en una etiqueta, el dato más importante es qué parte de la planta y qué tipo de material identificó la ficha. Existe además el petitgrain, que suele proceder de hojas y ramitas del naranjo amargo. El parentesco permite comparar los nombres sin tratarlos como intercambiables.",
+          "Pon una tira con un neroli preparado para evaluación junto a otra fragancia donde la ficha mencione una impresión de flor blanca. Quizá una se sienta más aérea y otra más redonda. La diferencia más útil es la que puedes describir en tus propias palabras. Si alguien te recomienda neroli para una mañana, pregunta qué versión olió y si le gustó más al comienzo o después de una pausa. La elección vuelve a situarse en una experiencia de uso. La denominación del aceite ayuda a buscar la muestra, mientras que el nombre del perfume te permite recuperar exactamente la versión que probaste."
+        ],
+        "sources": [
+          "neroli"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Extracción",
+        "heading": "Qué significa absoluto de azahar",
+        "body": [
+          "La otra ruta extrae componentes de la flor con un disolvente y procesa el extracto para obtener un absoluto. El nombre describe una preparación, y la ficha de IFF para su absoluto tunecino menciona facetas verdes, frutales y de miel. Esas palabras hablan del material que describe esa casa. Pueden guiar tu atención sin funcionar como una obligación para todas las muestras. Si eliges comparar, registra quién preparó cada tira y si sabes su concentración. Un contraste de intensidad puede ser más fácil de entender cuando los soportes son similares.",
+          "Al volver a oler, marca dónde percibiste un matiz que al principio pasó desapercibido. Si una muestra te recuerda miel al final y otra mantiene una impresión verde, no necesitas forzar un ganador. Podrías preferir una sensación floral clara para usar en un día de trabajo y otra más frutal para tu tiempo libre. La prueba funciona como exploración de materiales o de perfumes terminados, siempre que distingas qué tienes en cada papel. Si ya conoces la marca del absoluto que probaste, la referencia escrita también te ayuda a encontrarlo en otra ocasión.",
+          "Si todavía tienes a mano la tira del neroli, regresa a ella después del absoluto. El contraste puede hacer que notes un matiz de la primera muestra que antes se perdía. Escribe si la diferencia que te interesa era de intensidad o de carácter. Esa única distinción basta para afinar una búsqueda de otras flores blancas, aunque en la siguiente visita los materiales y las casas sean diferentes."
+        ],
+        "sources": [
+          "absolute"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "Acorde",
+        "heading": "Cómo buscar una fragancia de azahar",
+        "body": [
+          "En las páginas de perfumes, el azahar puede aparecer como una nota destacada o formar parte de un acorde de flores. Las fichas de materias primas contienen otro tipo de datos, como el nombre del ingrediente y la procedencia disponible. Decide cuál de las dos lecturas necesitas. Si quieres reconocer el olor de la flor en una fragancia, puedes pedir descripciones de su perfil y probar varias versiones. Si quieres saber por qué una muestra se llama neroli o absoluto, vuelve a la etiqueta del ingrediente y al método que comunica.",
+          "Prueba el ejercicio con dos fragancias imaginarias. Una habla de flor de naranjo y hojas verdes, la otra combina azahar con un dulzor de resinas. Antes de verlas en papel, escribe qué esperas de cada una. Después compáralo con lo que percibes en dos momentos. Puede que la más dulce te deje una flor nítida al final o que la verde te guste de inmediato pero prefieras otra sensación para toda la tarde. Esa diferencia es una buena razón para recordarlas por nombre completo y para seguir explorando flores blancas con una pregunta más precisa."
+        ],
+        "sources": [
+          "neroli",
+          "absolute"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "neroli",
+        "label": "IFF · Aceite de neroli y absoluto de azahar",
+        "href": "https://www.iff.com/scent/lmr-compendium/page/4/"
+      },
+      {
+        "id": "absolute",
+        "label": "IFF · Absoluto de azahar de Túnez",
+        "href": "https://www.iff.com/es/scent/lmr-compendium/orange-flower-absolute-tunisia/"
+      }
+    ],
+    "nextGuide": {
+      "slug": "rosas-bulgaria-turquia-marruecos",
+      "description": "La rosa de Damasco también puede llegar a la fórmula como aceite o absoluto. Mira cómo cambia la comparación al incorporar el lugar de cultivo."
+    }
+  }
+}

@@ -15,6 +15,74 @@
     },
     "perfumes-peru-v1": {
       "prompt": "Realistic premium editorial photography 3:2 landscape for a perfume market guide about what people buy in Peru. Single original unlabeled deep violet glass bottle and small plain kraft shipping box on a light limestone ledge overlooking Lima's coastline, Costa Verde cliffs, grassy terraces and an overcast muted-blue Pacific. Delicate dry mauve tones in sky, clear real-looking sea and green coast, bright soft daylight, refined FraganUS visual style, bottle in foreground center-right, beautifully composed with breathing room. No people, no images of actual brands, no words or graphics. Photorealistic editorial illustration, not news documentation."
+    },
+    "ruta-del-oud-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Macro editorial de un corte irregular de madera de agar con vetas oscuras, virutas sobre lino y una gota ámbar en vidrio de laboratorio, luz lateral, castaño y ciruela, fotografía realista. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "azahar-neroli-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Rama realista de naranjo amargo con flores blancas y hojas verdes junto a un condensador de vidrio, marfil y verde hoja, estudio botánico sobrio. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "grasse-ciudad-del-perfume-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Paisaje editorial desde un cultivo provenzal de flores, un taller de piedra al fondo y luz oblicua, azul lavanda y caliza, sin falsificar una fotografía documental. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "vainilla-mexico-madagascar-tahiti-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Fotografía de hero macro de seis vainas auténticas de vainilla de cocina, extremadamente largas, estrechas, oscuras como cuero negro y arrugadas, parecidas a lápices finos flexibles; sobre papel de herbario, una flor marfil de orquídea desenfocada. Deben ser las largas vainas curadas típicas de Vanilla planifolia, cada una 15 veces más larga que ancha, no cacao, habas, frutos cortos ni secciones con semillas gigantes. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "rosas-bulgaria-turquia-marruecos-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Retrato macro botánico realista de un ramo pequeño de rosas de Damasco rosadas frescas, capullos y cabezas de flores dobles completas con muchos pétalos apretados, sobre una bandeja de madera, jardín desenfocado, luz de mañana. Género Rosa, pétalos delicados no suculentas, no hojas formadas por pétalos. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "vetiver-haiti-java-reunion-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Sección realista de suelo bajo hierba vetiver mostrando su maraña de raíces profundas, textura de tierra cálida y luz verde arriba, estilo de museo botánico. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "sandalo-y-almizcle-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Bodegón editorial de dos muestras, composición realista. En el centro izquierdo hay un trozo real visible de duramen de sándalo pálido, madera natural de veta fina con astillas marrones, y a la derecha un vial de vidrio y dos tiras blancas de papel olfativo sobre una placa color malva. Sin tela, sin manos. Materiales plenamente reconocibles. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "perfumeria-emiratos-oman-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Bodegón de mesa con quemador árabe apagado, pequeños granos translúcidos de olíbano, aplicador de vidrio y atomizador contemporáneo, marrón y ciruela, sin humo abundante. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "edt-edp-extrait-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Tres frascos de laboratorio originales de escalas distintas sobre papel marfil con sombras limpias y líquido ámbar de intensidad similar, bodegón sobrio sin logos ni marcas. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "vida-de-un-perfume-en-la-piel-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Una tira olfativa de papel largo y una mano adulta con luz natural, fondo suave lila, retrato cercano centrado en el papel, sin texto. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "duracion-proyeccion-y-estela-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Una persona de espaldas cruza un ambiente aireado con cortinas, sombras suaves y un rastro de luz muy sutil, foto editorial, sin flechas ni texto. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "perfumes-costa-sierra-selva-peru-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Collage fotográfico de tres panoramas peruanos en franjas verticales sin bordes, costa árida frente al Pacífico, Andes y bosque tropical, color natural y consistente. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "como-leer-familia-olfativa-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Bodegón original de cáscara de cítrico, pétalo, madera y resina sobre una mesa de perfumista vista de arriba, terracota apagada y lila. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "perfume-oficina-salida-regalo-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Escena editorial de tres objetos sobre una consola, cuaderno de trabajo, llaves y caja de regalo con cinta morada, frasco sin marca, luz de tarde. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "inspiraciones-reformulaciones-flankers-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Fotografía amplia de tres frascos de perfume claramente visibles como botellas de vidrio con tapas, genéricos sin marca, emparentados por un anillo en el cuello pero cada uno de distinto perfil, sobre cartulina de archivo, sombras cruzadas y reflejos color ciruela. Sin personas ni siluetas humanas. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "como-probar-perfume-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Cuaderno abierto sin letras, tiras de papel olfativo ordenadas y dos pequeños viales de prueba, luz lateral realista, papel cálido con sombras lilas. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
+    },
+    "como-guardar-perfume-v1": {
+      "generator": "Agnes Image 2.5 Flash",
+      "prompt": "Mitad izquierda cajón sombreado con frasco protegido, mitad derecha estuche de viaje dentro de equipaje abierto, tonos mica y azul ciruela, sin etiquetas. Imagen horizontal 3:2 generada como ilustración editorial para Fraganus, sin palabras, texto, logos ni interfaz. Composición atractiva con el motivo centrado para el recorte."
     }
   }
 }

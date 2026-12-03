@@ -1,0 +1,79 @@
+{
+  "slug": "duracion-proyeccion-y-estela",
+  "title": "Duración, proyección y estela",
+  "description": "Tres observaciones distintas para una misma aplicación. Aprende qué se queda en la piel, hasta dónde se percibe y qué deja el perfume al pasar.",
+  "cover_key": "duracion-proyeccion-y-estela-v1",
+  "cover_alt": "Persona que se aleja entre cortinas iluminadas en una habitación.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "Duración",
+        "heading": "Duración, volver al mismo punto",
+        "body": [
+          "Aplicas un perfume antes de salir. Más tarde acercas la muñeca y todavía reconoces parte del olor que anotaste al comienzo. Esa segunda observación habla de persistencia cerca del punto de aplicación. Puedes hacer una tercera después para comparar qué cambió. Si al final recuerdas una madera que antes quedaba tapada por una nota brillante, guarda esa diferencia. La duración de la experiencia incluye un desarrollo. Es posible disfrutar el final aunque ya no se perciba con el mismo carácter de la primera impresión.",
+          "Un estudio de evaporación en piel siguió ingredientes de una mezcla aplicada a un grupo de voluntarios. Las observaciones ayudan a entender que distintos componentes pueden tener perfiles de evaporación diferentes y que las características de la piel se pueden investigar. Un horario obtenido allí no se puede trasladar a tu muñeca ni a todos los frascos. Para adquirir una referencia propia, usa el mismo lugar de aplicación en una comparación casera, anota cuándo comienzas y añade cómo estabas oliendo en cada momento. Cambiar la distancia a la vez que cambia el tiempo hace más difícil explicar por qué el perfume se siente diferente.",
+          "Si quieres compartir un resultado con otra persona, indica que se trata de una observación de tu muestra y describe el punto desde el que oliste. Así ella puede decidir si esa experiencia le resulta relevante."
+        ],
+        "sources": [
+          "skin"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Proyección",
+        "heading": "Proyección, observar a otra distancia",
+        "body": [
+          "Sentir un perfume al acercar la muñeca y reconocerlo en una conversación son dos experiencias diferentes. La segunda te interesa cuando piensas usarlo en un encuentro con otras personas. Si alguien acepta ayudarte, pídele que se quede en un sitio y que diga dónde comienza a distinguir el aroma mientras te acercas despacio. Anoten si había una puerta abierta o un ventilador. Pueden repetir en otro momento para ver si el resultado cambia. La actividad es una forma de hablar de distancia y condiciones, sin convertir un departamento en un laboratorio.",
+          "No todos los perfumes que te llaman la atención cerca se convertirán en una presencia clara al conversar. Si una fragancia se percibe lejos al aplicarla y luego baja hasta un alcance cómodo, también es información. Al elegir para una sala compartida puedes preferir una impresión que se note solo en proximidad. En otros lugares acaso agradezcas un carácter que se sienta mientras te mueves. La pregunta de proyección siempre se beneficia de una referencia de situación. «Lo reconocí sentado a tu lado» da más contexto que «proyecta muy bien»."
+        ],
+        "sources": [
+          "skin"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Estela",
+        "heading": "Estela, observar después del paso",
+        "body": [
+          "Piensa en un pasillo. Una persona camina y otra permanece junto a una puerta. Si esta última distingue algo del perfume justo después de que la primera pasa, puede describir el rastro que percibió. Eso suele llamarse estela. Si las dos personas se quedan quietas y quieren saber a qué distancia se reconoce el olor, la pregunta pasa a ser de proyección. Los dos efectos pueden aparecer en la misma escena. La diferencia está en qué observa cada persona y en el movimiento.",
+          "Puedes repetir un paseo corto en un sitio apropiado, con otra persona que ya aceptó ayudar. Pídele que diga si notó el olor antes, durante o después del paso. Conviene dejar tiempo y ventilación entre pruebas. Si caminas repetidamente por el mismo espacio, puede quedar olor de las pasadas anteriores y quien observa puede habituarse a la presencia del estímulo. Tampoco conviene imaginar la estela como una línea dibujada que todos perciben igual. Una puerta abierta, corrientes de aire o perfume previamente aplicado en ese espacio pueden cambiar lo que se detecta en un punto.",
+          "Para un segundo recorrido, puedes hacer la pregunta a otra persona que acepte participar. Describe el lugar y guarda por separado sus palabras. Si alguien reconoce una nota distinta a la que notó la primera persona, ambas observaciones sirven. Al final tendrás un ejemplo en el que se cruzan tiempo, movimiento y percepción individual, sin reducirlos a un solo número."
+        ],
+        "sources": [
+          "adaptation"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "Prueba",
+        "heading": "Un registro para separar las tres",
+        "body": [
+          "Para la primera observación vuelve a tu zona de aplicación y describe lo que queda. Para la segunda, anota si el olor se detectó a distancia en una situación de reposo. Para la tercera, describe si alguien lo reconoció después del paso. Puedes hacerlas en jornadas distintas, con el mismo perfume y una aplicación comparable. El tiempo transcurrido sigue siendo útil en las tres porque el olor evoluciona. También anota quién olió, ya que la persona que usa el perfume pasa más tiempo expuesta que un acompañante que acaba de llegar.",
+          "La adaptación olfativa ofrece una explicación posible cuando tú ya no detectas un aroma que otra persona sí reconoce. La investigación sobre exposición repetida y percepción ayuda a entender por qué la ausencia de impresión para un observador merece contexto. Puedes hacer una pausa en otro ambiente y volver para tomar una observación adicional. Si aun así la señal es distinta, registra qué sentiste y evita completar el resultado de memoria. Esa práctica te deja elegir una fragancia conociendo qué te gusta de su evolución y en qué momento te gustaría que la notaran."
+        ],
+        "sources": [
+          "skin",
+          "adaptation"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "skin",
+        "label": "International Journal of Cosmetic Science · Evaporación de fragancias en la piel",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/40524649/"
+      },
+      {
+        "id": "adaptation",
+        "label": "European Archives of Oto-Rhino-Laryngology · Adaptación olfativa",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/34921612/"
+      }
+    ],
+    "nextGuide": {
+      "slug": "como-probar-perfume",
+      "description": "Usa esas observaciones en una comparación antes de comprar. El cuaderno de prueba te ayuda a separar la impresión inicial de lo que sientes después."
+    }
+  }
+}

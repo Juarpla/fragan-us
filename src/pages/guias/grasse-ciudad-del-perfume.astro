@@ -1,0 +1,38 @@
+---
+import GuideArticle from '../../components/guides/GuideArticle.astro';
+import EditorialCover from '../../components/guides/EditorialCover.astro';
+import EditorialChapter from '../../components/guides/EditorialChapter.astro';
+import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
+import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
+import RelatedReading from '../../components/guides/RelatedReading.astro';
+import { getGuideStory } from '../../lib/guides';
+import { storeEnv } from '../../lib/runtime';
+import '../../styles/editorial-guides.css';
+
+const { guide, next } = await getGuideStory(storeEnv.DB, 'grasse-ciudad-del-perfume');
+const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
+---
+<GuideArticle {guide}>
+  {guide && <div class="editorial-story" style="--story-accent: #534271; --story-paper: #ede7f5; --story-dark: #2c1e42;">
+    <EditorialCover {guide} layout="panorama" action="Recorrer los oficios" />
+    <div class="editorial-journey">
+      <EditorialChapter chapter={chapters[0]} {sources} layout="image-right">
+            <EditorialDiagram title="Tres oficios que sostienen la perfumería de Grasse" labels={["Cultivo","Transformación","Composición"]} variant="plain">
+            <path data-draw-line pathLength="1" d="M46 214h388M115 214c-10-35-28-52-55-57m55 57c8-39 22-58 48-74m-48 74V93m-29 28 29 34 33-42M56 205c25 1 38 3 59 9" />
+            <path d="M207 197v-35a33 33 0 0 1 26-32v-30h14v30a33 33 0 0 1 26 32v35zm-1-20h68m-24-66h42v52m-14 0h28M349 193v-82l17-7 15 7v82zm35 0v-64l20-8 21 9v63M363 103V88m44 34V98" />
+          </EditorialDiagram>
+          </EditorialChapter>
+          <EditorialChapter chapter={chapters[1]} {sources} layout="text" />
+          <EditorialChapter chapter={chapters[2]} {sources} layout="text" />
+          <EditorialChapter chapter={chapters[3]} {sources} layout="wide">
+            <ol class="editorial-timeline" aria-label="Cronología del reconocimiento">
+            <li><strong>2014</strong><p>Los saberes entran en el inventario del patrimonio cultural inmaterial de Francia.</p></li>
+            <li><strong>2018</strong><p>UNESCO inscribe los saberes del perfume de Grasse en su lista representativa.</p></li>
+            <li><strong>La transmisión</strong><p>El reconocimiento abarca cultivo, procesamiento y composición.</p></li>
+          </ol>
+          </EditorialChapter>
+    </div>
+    {next && <RelatedReading reading={next} />}
+    <DrawOnScroll />
+  </div>}
+</GuideArticle>

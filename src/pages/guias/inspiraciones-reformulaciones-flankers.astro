@@ -1,0 +1,35 @@
+---
+import GuideArticle from '../../components/guides/GuideArticle.astro';
+import EditorialCover from '../../components/guides/EditorialCover.astro';
+import EditorialChapter from '../../components/guides/EditorialChapter.astro';
+import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
+import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
+import RelatedReading from '../../components/guides/RelatedReading.astro';
+import { getGuideStory } from '../../lib/guides';
+import { storeEnv } from '../../lib/runtime';
+import '../../styles/editorial-guides.css';
+
+const { guide, next } = await getGuideStory(storeEnv.DB, 'inspiraciones-reformulaciones-flankers');
+const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
+---
+<GuideArticle {guide}>
+  {guide && <div class="editorial-story" style="--story-accent: #634772; --story-paper: #eee5f3; --story-dark: #31203e;">
+    <EditorialCover {guide} layout="banner" action="Abrir el árbol de relaciones" />
+    <div class="editorial-journey">
+      <EditorialDiagram title="Tres relaciones que se pueden investigar por separado" labels={["Referencia olfativa","Cambio de fórmula","Versión de la casa"]} variant="paper">
+            <rect x="180" y="32" width="120" height="44" rx="8"/>
+            <path data-draw-line pathLength="1" d="M240 76v57m0 0H84v56m156-56h156v56m-156-56v56" />
+            <rect x="31" y="189" width="106" height="60" rx="8"/><rect x="187" y="189" width="106" height="60" rx="8"/><rect x="343" y="189" width="106" height="60" rx="8"/>
+            <path d="M61 219h46m110 0h46m110 0h46" />
+          </EditorialDiagram>
+          <div class="editorial-triptych">
+          <EditorialChapter chapter={chapters[0]} {sources} layout="column" />
+          <EditorialChapter chapter={chapters[1]} {sources} layout="column" />
+          <EditorialChapter chapter={chapters[2]} {sources} layout="column" />
+        </div>
+          <EditorialChapter chapter={chapters[3]} {sources} layout="band" />
+    </div>
+    {next && <RelatedReading reading={next} />}
+    <DrawOnScroll />
+  </div>}
+</GuideArticle>

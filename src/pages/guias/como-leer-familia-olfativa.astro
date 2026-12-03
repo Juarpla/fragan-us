@@ -1,0 +1,34 @@
+---
+import GuideArticle from '../../components/guides/GuideArticle.astro';
+import EditorialCover from '../../components/guides/EditorialCover.astro';
+import EditorialChapter from '../../components/guides/EditorialChapter.astro';
+import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
+import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
+import RelatedReading from '../../components/guides/RelatedReading.astro';
+import { getGuideStory } from '../../lib/guides';
+import { storeEnv } from '../../lib/runtime';
+import '../../styles/editorial-guides.css';
+
+const { guide, next } = await getGuideStory(storeEnv.DB, 'como-leer-familia-olfativa');
+const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
+---
+<GuideArticle {guide}>
+  {guide && <div class="editorial-story" style="--story-accent: #7a4a45; --story-paper: #f4e7e5; --story-dark: #3f232c;">
+    <EditorialCover {guide} layout="folio" action="Conectar notas y familias" />
+    <div class="editorial-journey">
+      <EditorialChapter chapter={chapters[0]} {sources} layout="text" />
+          <EditorialChapter chapter={chapters[1]} {sources} layout="image-left">
+            <EditorialDiagram title="Una nota puede conectar acordes de familias distintas" labels={["Nota","Acordes","Familias"]} variant="paper">
+            <circle cx="109" cy="145" r="33"/><circle cx="239" cy="87" r="27"/><circle cx="239" cy="205" r="27"/><rect x="347" y="58" width="77" height="58" rx="10"/><rect x="347" y="176" width="77" height="58" rx="10"/>
+            <path data-draw-line pathLength="1" d="M139 133l75-37m-75 62 75 35m52-106h80m-80 118h80" /><path d="M96 145h26m-13-13v26m262-70h29m-29 117h29"/>
+          </EditorialDiagram>
+          </EditorialChapter>
+          <div class="editorial-pair">
+          <EditorialChapter chapter={chapters[2]} {sources} layout="column" />
+          <EditorialChapter chapter={chapters[3]} {sources} layout="column" />
+        </div>
+    </div>
+    {next && <RelatedReading reading={next} />}
+    <DrawOnScroll />
+  </div>}
+</GuideArticle>

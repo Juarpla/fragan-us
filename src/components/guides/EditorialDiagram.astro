@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  labels?: string[];
+  variant?: 'plain' | 'paper' | 'dark';
+}
+
+const { title, labels, variant = 'paper' } = Astro.props;
+---
+<figure class:list={['editorial-diagram', `editorial-diagram--${variant}`]} data-guide-draw>
+  <svg viewBox="0 0 480 286" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <slot />
+  </svg>
+  <figcaption>{title}</figcaption>
+  {labels?.length && <ul>{labels.map(label => <li>{label}</li>)}</ul>}
+</figure>

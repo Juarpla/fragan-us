@@ -1,0 +1,36 @@
+---
+import type { GuideChapter } from '../../lib/guides';
+import { ArrowDownRight } from '@lucide/astro';
+
+const { chapters, label } = Astro.props as { chapters: GuideChapter[]; label: string };
+---
+<div class="editorial-rail" data-editorial-rail>
+  <div class="editorial-rail-visual">
+    <slot name="figure" />
+    <nav aria-label={label}>
+      {chapters.map(chapter => <a href={`#${chapter.id}`}>
+        {chapter.label ?? chapter.heading} <ArrowDownRight size={14} aria-hidden="true" />
+      </a>)}
+    </nav>
+  </div>
+  <div class="editorial-rail-copy"><slot /></div>
+</div>
+<script>
+  if ('IntersectionObserver' in window) {
+    document.querySelectorAll<HTMLElement>('[data-editorial-rail]').forEach(rail => {
+      const links = Array.from(rail.querySelectorAll<HTMLAnchorElement>('nav a'));
+      const chapters = rail.querySelectorAll<HTMLElement>('[data-editorial-chapter]');
+      const observer = new IntersectionObserver(entries => {
+        const current = entries.filter(entry => entry.isIntersecting).at(-1);
+        if (!current) return;
+        const index = links.findIndex(link => link.hash === '#' + current.target.id);
+        rail.dataset.scene = String(index + 1);
+        links.forEach((link, position) => {
+          if (position === index) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }, { rootMargin: '-26% 0px -47% 0px' });
+      chapters.forEach(chapter => observer.observe(chapter));
+    });
+  }
+</script>

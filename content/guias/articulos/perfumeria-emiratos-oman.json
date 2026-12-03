@@ -1,0 +1,84 @@
+{
+  "slug": "perfumeria-emiratos-oman",
+  "title": "De los Emiratos y Omán a tu tocador",
+  "description": "Explora el bakhoor, el olíbano, los aceites y el atomizador a partir de sus usos. La mesa conecta objetos de los Emiratos y Omán con tu propia elección.",
+  "cover_key": "perfumeria-emiratos-oman-v1",
+  "cover_alt": "Quemador, granos de resina, aplicador de vidrio y atomizador sobre una mesa.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "Bakhoor",
+        "heading": "El bakhoor y el espacio compartido",
+        "body": [
+          "Al observar una mesa de perfumería puedes distinguir el recipiente que acompaña un incienso y el frasco que alguien llevaría para perfumarse. Visit Dubai describe prácticas ligadas al oud y a la perfumería de tradición árabe en los Emiratos. Bakhoor es un término que puedes encontrar al buscar materiales aromáticos para perfumar un lugar. La composición de un producto específico se consulta con su casa o vendedor. Si en una descripción aparecen oud, flor y resina, puedes preguntar qué formato se ofrece y en qué situación está pensado para usarse.",
+          "La escena del quemador se entiende mejor al pensar en un lugar compartido. Hay personas que disfrutan una bienvenida fragante y espacios que piden limitar el perfume ambiental. El mismo material puede tener un significado distinto en una reunión familiar y en una habitación donde alguien prefiere aire sin añadidos. Si visitas una demostración, observa cómo los anfitriones presentan el objeto y describen la ocasión. La información sobre un producto o una visita tiene ese contexto. Puedes apreciar lo aprendido sin convertir una práctica localizada en una regla para todas las casas de los Emiratos o de Omán."
+        ],
+        "sources": [
+          "dubai"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Olíbano",
+        "heading": "Olíbano y madera de agar",
+        "body": [
+          "La Tierra del Incienso de Omán, inscrita por UNESCO, reúne lugares que documentan la producción y circulación histórica del olíbano. Wadi Dawkah, los vestigios de un oasis en la ruta y antiguos puertos ayudan a ver que el material tuvo una relación con el paisaje y con el comercio. Resulta más interesante leer esa historia al lado de las muestras que tocar el frasco solo para imaginar de dónde vino. Un perfume moderno puede inspirarse en el incienso sin contener resina de esos lugares, y esos sitios históricos no certifican la procedencia de una compra.",
+          "Olíbano y madera de agar pueden aparecer cerca en una tienda, pero las palabras identifican materiales distintos. Si te interesan sus impresiones, pide una descripción de cada producto y anota qué soporte usaste para olerlo. En papel una muestra puede recordar resina clara y otra sugerir madera oscura. Son ejemplos de asociaciones que podrías registrar, no un modo de autenticar una muestra o atribuirle un país. La ficha, el proveedor y el tipo de producto son referencias más apropiadas para esa consulta."
+        ],
+        "sources": [
+          "frankincense",
+          "cites"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Aceites",
+        "heading": "Perfumes en aceite y aplicadores",
+        "body": [
+          "En la mesa hay un pequeño frasco con aplicador. Su forma plantea otra pregunta: ¿cómo está previsto llevar la fragancia? Las guías de perfumería de Dubái describen aceites junto a otros formatos. En comercios puedes encontrar términos como attar que llevan a preguntar qué producto se está vendiendo. Un mismo nombre comercial puede agrupar formulaciones diferentes. Si el fabricante informa de la base y del modo de aplicación, conserva esos datos y el nombre completo de la versión. El tamaño del envase no dice cuánto olor notarás en tu jornada.",
+          "Como ejercicio, compara la experiencia que esperas de un aplicador y la de un atomizador. Piensa en la superficie donde se deposita el producto y en qué tan cerca quieres notar la fragancia. Si el establecimiento ofrece muestras aptas para piel, puedes probarlas según las indicaciones de la marca. Anota cuánto tiempo pasó antes de volver a oler y cuál formato te resultaría más fácil de usar. La elección depende de esa escena cotidiana y de cómo se comportó el producto, aunque para otra persona la misma presentación funcione de manera diferente.",
+          "Si compras el formato para viajar, averigua cómo se cierra y qué volumen declara antes de guardarlo con tus pertenencias. Un frasco que te gusta en casa puede resultarte incómodo por la forma del aplicador. Si una tienda permite comparar, prueba también cómo te queda el envase en la mano y si la etiqueta identifica el contenido. Son detalles menores que cuentan una vez que tomas una decisión de uso."
+        ],
+        "sources": [
+          "dubai"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "Atomizador",
+        "heading": "Un atomizador y una elección personal",
+        "body": [
+          "El atomizador de la mesa permite pasar de ingredientes y objetos a un perfume que alguien puede llevar consigo. Su ficha puede mencionar incienso, oud, rosa o almizcle como parte del perfil. Puedes leer esos nombres con las preguntas del recorrido. ¿Se identifica un ingrediente o se describe una impresión aromática? ¿Es un perfume para la piel, un aceite o un producto ambiental? ¿Qué te gustaría percibir cuando la mezcla lleve un rato aplicada? Al separar las preguntas, es posible disfrutar la referencia cultural y escoger la presentación que encaja con el lugar donde la usarás.",
+          "Revisa también qué parte de la historia te gustaría seguir. UNESCO ofrece una entrada a los lugares relacionados con el comercio del olíbano en Omán. Una fuente de Dubái propone un punto de partida para conocer comercios y prácticas emiratíes de perfumería. Al leerlas en paralelo puedes descubrir relaciones sin tratar las tradiciones como si fueran una sola. Si ya tienes un perfume que te gusta, anota con qué objeto de la mesa lo conectarías y por qué. Esa respuesta quizá te lleve a explorar una nota nueva, preguntar por una muestra de aceite o conocer mejor un formato que ya usas."
+        ],
+        "sources": [
+          "dubai",
+          "frankincense"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "frankincense",
+        "label": "UNESCO · Tierra del incienso de Omán",
+        "href": "https://whc.unesco.org/en/list/1010"
+      },
+      {
+        "id": "dubai",
+        "label": "Visit Dubai · Perfumería de tradición árabe",
+        "href": "https://www.visitdubai.com/en/articles/your-guide-to-arabian-style-perfumes"
+      },
+      {
+        "id": "cites",
+        "label": "CITES · Informe del comercio de agarwood",
+        "href": "https://cites.org/sites/default/files/E-CoP17-88-03-A9.pdf"
+      }
+    ],
+    "nextGuide": {
+      "slug": "ruta-del-oud",
+      "description": "El oud aparece en muchas composiciones del Golfo. Sigue el origen de la madera aromática y la diferencia entre un aceite y un acorde."
+    }
+  }
+}

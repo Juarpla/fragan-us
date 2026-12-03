@@ -1,0 +1,78 @@
+{
+  "slug": "perfumes-costa-sierra-selva-peru",
+  "title": "Perfumes para la costa, la sierra y la selva del Perú",
+  "description": "Acompaña tres escenas del Perú y elige tu perfume según el trayecto, la ventilación y la compañía. Incluye una prueba que puedes hacer con tus propias muestras.",
+  "cover_key": "perfumes-costa-sierra-selva-peru-v1",
+  "cover_alt": "Tres paisajes peruanos en franjas: costa árida, Andes y bosque tropical.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "Costa",
+        "heading": "La costa, entre calle y sala",
+        "body": [
+          "Sales en Lima por una mañana cubierta y piensas pasar casi todo el día bajo techo. Si alguien te dice que para la costa convienen los perfumes cítricos, todavía te falta saber en qué ambiente los usarás. Tras un camino junto al mar puedes entrar en un transporte con poca circulación de aire. Después quizá trabajes en una sala ventilada. Son tres experiencias en un trayecto corto. El mapa climático del SENAMHI documenta gran diversidad en el país, con presencia extensa de climas áridos y templados en la costa. Ese dato describe patrones regionales y deja espacio para días y usos muy distintos.",
+          "Para una mañana parecida, elige una fragancia que puedas usar con comodidad en el espacio más compartido del recorrido. Por ejemplo, si te gusta una impresión verde o marina, puedes probarla a una intensidad que sientas agradable de cerca. Si prefieres un perfume dulce, mantén el criterio de comodidad y observa el efecto de esa fórmula específica. Una nota de limón puede ser viva y marcada, mientras una fragancia de vainilla puede quedarse próxima a la piel. Dale una segunda lectura cuando llegues a destino, donde realmente vas a convivir con el aroma."
+        ],
+        "sources": [
+          "senamhi"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Sierra",
+        "heading": "De una mañana fría a un interior cálido",
+        "body": [
+          "Imagina una salida en una ciudad andina. Caminas temprano, luego entras en un restaurante y te quitas el abrigo. Una fragancia que casi pasaba desapercibida en la calle se vuelve más presente para ti al sentarte junto a otra persona. Es una escena para considerar antes de reaplicar. El mapa del SENAMHI menciona el clima lluvioso y frío entre los de gran extensión de la sierra y describe un territorio complejo. El mismo viaje puede incluir cambios de altura, de exposición al sol y de espacios cerrados. La elección se vuelve más fácil si piensas en el recorrido de ese día.",
+          "Puedes probar una madera o una especia si disfrutas su efecto en un ambiente fresco. También puedes elegir un floral delicado si prefieres que el perfume acompañe una comida sin competir con ella. La chaqueta, el horario y la cercanía importan más para esa decisión que asignar una familia a toda la región. Si usas una muestra, anota el momento en que te pusiste el abrigo y en que te lo quitaste. Más adelante podrás saber qué experiencia quieres repetir sin atribuir cada cambio únicamente a la altura."
+        ],
+        "sources": [
+          "senamhi"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Selva",
+        "heading": "Selva y espacios con movimiento de aire",
+        "body": [
+          "En una ciudad de la Amazonía, quizá pases de una terraza cubierta a un ambiente con ventilador, luego a una reunión con aire acondicionado. Si llueve durante el trayecto, puede cambiar el momento en que decides salir o el lugar donde esperas. La descripción del SENAMHI identifica el clima muy lluvioso y cálido entre los de mayor extensión en la selva. A la hora de escoger, considera la cercanía con las personas que te acompañan y el espacio donde pasarás más tiempo. Un almuerzo largo bajo techo plantea una pregunta distinta de un paseo en un lugar abierto.",
+          "Si te gusta el carácter de las frutas o de las flores tropicales, el contexto te puede ayudar a decidir entre dos perfumes que las evocan. Uno puede resultar más ligero para tu gusto y otro tener un fondo que disfrutas al final de la tarde. Para comparar, usa una muestra por vez y escribe dónde notas el aroma. Si lo percibes al levantarte de la mesa, registra ese momento. Puedes preferir otra intensidad la próxima vez sin tener que descartar la familia olfativa o asumir que en clima húmedo todos los perfumes se comportan igual."
+        ],
+        "sources": [
+          "senamhi"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "Decisión",
+        "heading": "Una elección que puedas repetir",
+        "body": [
+          "La clasificación del SENAMHI identifica 38 tipos de clima con el método usado en su publicación. Reducirlos a tres escenas sirve para introducir los paisajes y plantear situaciones de uso. Para planear el día real puedes consultar el pronóstico local y tu itinerario. Piensa dónde vale más la pena que el aroma se sienta, cómo será la ventilación y si estarás cerca de otras personas. Después decide qué muestra llevar, eligiendo una que te guste por su olor y cuyo comportamiento ya hayas reconocido en al menos una situación similar.",
+          "Si quieres comparar, conserva una pequeña ficha por uso. Apunta versión, lugar, momento de aplicación y qué percibiste a lo largo del trayecto. Un estudio de evaporación en piel analiza cómo se comportaron ingredientes de una mezcla en condiciones específicas. Tu observación cotidiana responde a una pregunta más modesta: cómo sentiste esa fragancia en tu jornada. Si una muestra funcionó de camino al trabajo y otra durante un paseo, ya tienes dos referencias que pueden acompañarte al cambiar de ciudad o estación.",
+          "Puedes preparar una prueba de viaje con un vial que ya conozcas y otro que te dé curiosidad. Usa ambos en situaciones comparables y guarda cualquier cambio de itinerario junto a tus notas. Si el día más caluroso terminaste en interiores, esa información vale al comparar con una tarde al aire libre. Una vez que has hecho el trayecto, tu recuerdo de la experiencia dirá más sobre la elección que el nombre de la región por sí solo."
+        ],
+        "sources": [
+          "senamhi",
+          "skin"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "senamhi",
+        "label": "SENAMHI · Mapa de clasificación climática del Perú",
+        "href": "https://www.gob.pe/institucion/senamhi/informes-publicaciones/2158106-climas-del-peru-mapa-de-clasificacion-climatica"
+      },
+      {
+        "id": "skin",
+        "label": "International Journal of Cosmetic Science · Evaporación de fragancias en la piel",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/40524649/"
+      }
+    ],
+    "nextGuide": {
+      "slug": "perfume-oficina-salida-regalo",
+      "description": "El ambiente cuenta tanto como el clima. Lleva estas consideraciones a la oficina, a una salida o al momento de elegir un regalo."
+    }
+  }
+}

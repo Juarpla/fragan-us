@@ -1,0 +1,35 @@
+---
+import GuideArticle from '../../components/guides/GuideArticle.astro';
+import EditorialCover from '../../components/guides/EditorialCover.astro';
+import EditorialChapter from '../../components/guides/EditorialChapter.astro';
+import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
+import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
+import RelatedReading from '../../components/guides/RelatedReading.astro';
+import { getGuideStory } from '../../lib/guides';
+import { storeEnv } from '../../lib/runtime';
+import '../../styles/editorial-guides.css';
+
+const { guide, next } = await getGuideStory(storeEnv.DB, 'sandalo-y-almizcle');
+const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
+---
+<GuideArticle {guide}>
+  {guide && <div class="editorial-story" style="--story-accent: #624960; --story-paper: #efe6ee; --story-dark: #362235;">
+    <EditorialCover {guide} layout="split" action="Comparar los materiales" />
+    <div class="editorial-journey">
+      <div class="editorial-pair">
+          <EditorialChapter chapter={chapters[0]} {sources} layout="column" />
+          <EditorialChapter chapter={chapters[1]} {sources} layout="column" />
+        </div>
+          <EditorialChapter chapter={chapters[2]} {sources} layout="wide">
+            <EditorialDiagram title="Dos materiales pueden cumplir funciones distintas en un mismo acorde" labels={["Sándalo","Almizcle"]} variant="paper">
+            <path d="M48 81c68-18 137-11 183 19v107c-54-23-132-31-183-14zm13 21c72-10 109-3 153 17m-152 6c70-5 103 2 152 20m-152 8c73 0 104 9 152 20" />
+            <path d="M304 82v115h113V82zm9 21h95m-95 16h95m-95 16h95m-95 16h95m-95 16h95" />
+            <path data-draw-line pathLength="1" d="M232 114c30 1 50 14 72 28m-72 34c32 0 51-11 72-34" />
+          </EditorialDiagram>
+          </EditorialChapter>
+          <EditorialChapter chapter={chapters[3]} {sources} layout="band" />
+    </div>
+    {next && <RelatedReading reading={next} />}
+    <DrawOnScroll />
+  </div>}
+</GuideArticle>

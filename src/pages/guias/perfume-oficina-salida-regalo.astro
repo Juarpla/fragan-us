@@ -1,0 +1,39 @@
+---
+import GuideArticle from '../../components/guides/GuideArticle.astro';
+import EditorialCover from '../../components/guides/EditorialCover.astro';
+import EditorialChapter from '../../components/guides/EditorialChapter.astro';
+import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
+import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
+import RelatedReading from '../../components/guides/RelatedReading.astro';
+import { getGuideStory } from '../../lib/guides';
+import { storeEnv } from '../../lib/runtime';
+import '../../styles/editorial-guides.css';
+
+const { guide, next } = await getGuideStory(storeEnv.DB, 'perfume-oficina-salida-regalo');
+const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
+---
+<GuideArticle {guide}>
+  {guide && <div class="editorial-story" style="--story-accent: #624050; --story-paper: #f3e7ed; --story-dark: #392233;">
+    <EditorialCover {guide} layout="reverse" action="Elegir una ocasión" />
+    <div class="editorial-journey">
+      <div class="editorial-terraces">
+        <EditorialChapter chapter={chapters[0]} {sources} />
+        <EditorialChapter chapter={chapters[1]} {sources} />
+        <EditorialChapter chapter={chapters[2]} {sources} />
+      </div>
+      <EditorialChapter chapter={chapters[3]} {sources} layout="image-right">
+        <EditorialDiagram title="Tres situaciones para pensar antes de elegir" labels={['Espacio compartido', 'Trayecto', 'Preferencias']}>
+          <path d="M43 145h106v9H43zm12 9v57m82-57v57M70 121h50v24H70zM188 173h109m-11-10 11 10-11 10m-78-38h58m-46-29h34M335 151h97v62h-97zm-8 0v-18h113v18zm56-18v80" />
+          <path data-draw-line pathLength="1" d="M383 133c-36-1-42-31-23-32 12-1 20 13 23 32 4-19 12-33 24-32 19 1 13 31-24 32M74 234h333" />
+        </EditorialDiagram>
+      </EditorialChapter>
+      <ul class="editorial-choices" aria-label="Lista de verificación">
+        <li><label><input type="checkbox" /><span>Revisé si el lugar permite usar fragancias.</span></label></li>
+        <li><label><input type="checkbox" /><span>Identifiqué un aroma que disfruto o que disfruta la persona.</span></label></li>
+        <li><label><input type="checkbox" /><span>Puedo probarlo primero en un formato pequeño.</span></label></li>
+      </ul>
+    </div>
+    {next && <RelatedReading reading={next} />}
+    <DrawOnScroll />
+  </div>}
+</GuideArticle>

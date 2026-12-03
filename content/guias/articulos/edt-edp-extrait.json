@@ -1,0 +1,80 @@
+{
+  "slug": "edt-edp-extrait",
+  "title": "¿Qué significa EDT, EDP y extrait?",
+  "description": "Compara lo que cuentan las siglas EDT, EDP y extrait, qué datos buscar en una ficha y cómo probar dos versiones de la misma línea.",
+  "cover_key": "edt-edp-extrait-v1",
+  "cover_alt": "Tres matraces transparentes que contienen líquido ámbar.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "EDT",
+        "heading": "Qué te dice una EDT",
+        "body": [
+          "En la repisa hay dos botellas con nombres casi idénticos. Una dice eau de toilette, o EDT. La expresión suele orientar hacia una gama de concentraciones más baja que eau de parfum dentro de las descripciones tradicionales. La Asociación Internacional de Fragancias, IFRA, presenta estos términos como descriptores generales usados en etiquetas y ofrece rangos habituales. Una familia de productos puede ajustarse a ese patrón sin que el texto de la etiqueta te diga el porcentaje exacto, qué materias se usaron o cuánto tiempo vas a notar el aroma.",
+          "Es útil partir de una pregunta sencilla: ¿qué impresión deja esta versión al aplicarla? Una EDT puede abrir con un cítrico que llama la atención o con una madera que habla más despacio. Si su ficha muestra varias notas, léelas en conjunto. Una nota que reconoces temprano no te va a contar por sí sola cómo termina el perfume. Para escoger entre la EDT y una segunda versión, pide ambas por su nombre completo, identifica las tiras o muestras y evita comparar una recién aplicada con otra que lleva tiempo en la mesa.",
+          "El volumen también se lee de manera independiente. Una botella de cien mililitros contiene más producto que una de cincuenta, aunque pertenezcan a la misma versión. Si quieres saber cuánto concentrado contiene o cuánto entrega el atomizador, la capacidad del envase no aporta esa información."
+        ],
+        "sources": [
+          "ifra"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "EDP",
+        "heading": "Cómo leer una EDP",
+        "body": [
+          "Eau de parfum, o EDP, describe otro intervalo habitual de concentración. Puede haber dos perfumes que lleven esas siglas y difieran mucho en su apertura, en lo que se percibe a distancia o en el rastro que dejan al moverse. Piensa en una mezcla imaginaria con una nota de piel limpia y otra con un acorde de especias. Aunque ambas lleven EDP en el frasco, la sensación inicial puede ser más viva en la segunda y el fondo de la primera puede resultarte fácil de reconocer mucho después. Es un ejemplo de cómo la fórmula y quien la huele importan al interpretar la etiqueta.",
+          "Mira la ficha de dos versiones de una misma casa. Dior presenta Eau de Toilette y Eau de Parfum como expresiones de Sauvage con descripciones propias. Este caso ayuda a distinguir una nueva lectura del perfume y un cambio de proporciones que la marca no declara. Incluso si una de las versiones conserva una nota de la otra, el énfasis puede desplazarse. Si alguien te recomienda una que no conoces, pregunta cuál probó y en qué lugar. Esa conversación es un mejor punto de partida que asumir que todas las personas prefieren la EDP."
+        ],
+        "sources": [
+          "ifra",
+          "dior"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Extrait",
+        "heading": "Qué esperar de un extrait",
+        "body": [
+          "Extrait de parfum y parfum suelen aparecer en la zona alta de concentración descrita por IFRA. Puedes usar esa pista cuando estés buscando una versión concreta. También puedes sentir un extrait reservado a corta distancia, dependiendo de cómo se construyó y de la experiencia de quien lo huele. Si tienes la oportunidad de probarlo, anota la primera impresión y vuelve a la muestra más tarde. Una espera te deja descubrir si disfrutas de los matices que quedan cuando baja la salida y si ese desarrollo se ajusta a la ocasión en que piensas usarlo.",
+          "Mira el modo de aplicación del producto específico. Algunas presentaciones traen atomizador y otras están pensadas para depositar una cantidad pequeña directamente según las instrucciones de la casa. Para comparar, indica en tu cuaderno cómo aplicaste cada una. Si una muestra viene en una tira que otra persona preparó antes de que la recibieras, anota que ignoras el momento de aplicación. Esa muestra sirve para detectar una afinidad, pero la usarías con cautela al hablar de duración. Una prueba honesta puede ser más pequeña y más esclarecedora que una lista de horas que nadie pudo reproducir."
+        ],
+        "sources": [
+          "ifra"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "Comparación",
+        "heading": "Comparar dos versiones de verdad",
+        "body": [
+          "Supón que te atraen dos presentaciones para el día a día. Haz dos visitas o prueba las muestras por separado. Apunta en ambas el nombre completo, el tamaño que evalúas y la descripción que la casa publica. En la primera observación anota qué percibes sin copiar las notas de la marca. Al volver al aroma, pregunta si el fondo sigue siendo cómodo o si un matiz te distrae. Conviene hacer estas observaciones en circunstancias parecidas. Puedes usar una versión en una mañana tranquila y la otra en una situación igual de tranquila, con el entorno y la aplicación registrados.",
+          "Antes de comprar, vuelve a la ficha y confirma que el producto disponible corresponde exactamente a lo que oliste. Una etiqueta de un vendedor puede abreviar el nombre de la línea. Compara caja, volumen y denominación de la versión, y consulta si queda alguna duda. Después decide el tamaño en función de cuánto lo usarías y de si puedes conseguir una muestra adicional. Si una versión te funciona mejor a pesar de que su sigla parecía menos prometedora, ya tienes una observación que responde a tu caso. Esa evidencia te va a servir más que un porcentaje leído para otro producto.",
+          "Una comparación también puede terminar con dos elecciones para situaciones diferentes. Puedes reservar la impresión que disfrutas al comienzo para una salida breve y dejar la versión cuyo fondo te gusta más para un día largo. Escribe ambos usos junto a los nombres completos para que la diferencia no se pierda al recordarlos."
+        ],
+        "sources": [
+          "ifra",
+          "dior"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "ifra",
+        "label": "IFRA · Descriptores de concentración",
+        "href": "https://ifrafragrance.org/transparency-list/about-the-ifra-transparency-list"
+      },
+      {
+        "id": "dior",
+        "label": "Dior · Presentaciones de Sauvage",
+        "href": "https://www.dior.com/en_us/beauty/fragrance/mens-fragrance/sauvage"
+      }
+    ],
+    "nextGuide": {
+      "slug": "vida-de-un-perfume-en-la-piel",
+      "description": "El nombre de la concentración es una primera pista. Sigue una prueba en piel para observar qué pasa de la salida al fondo."
+    }
+  }
+}

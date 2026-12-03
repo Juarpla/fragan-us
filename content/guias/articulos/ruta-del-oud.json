@@ -1,0 +1,72 @@
+{
+  "slug": "ruta-del-oud",
+  "title": "La ruta del oud",
+  "description": "Sigue la madera resinosa desde el árbol hasta el frasco. Aprende a distinguir la madera de agar, su aceite y el acorde de oud de una etiqueta.",
+  "cover_key": "ruta-del-oud-v1",
+  "cover_alt": "Corte de madera oscura con vetas marcadas, virutas y un pequeño vial de aceite ámbar.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "Madera",
+        "heading": "Madera de agar y formación de resina",
+        "body": [
+          "Si miras el corte de un tronco, puedes imaginar zonas con apariencias diferentes. La madera de agar se asocia con partes en las que se ha acumulado resina. El informe de CITES sobre este comercio estudia Aquilaria y Gyrinops, géneros vinculados a su producción. La formación del material resinoso se relaciona con respuestas del árbol ante ciertas alteraciones. Ese proceso importa para leer una etiqueta, porque «madera de agar» puede referirse a un material del árbol y «oud» también aparece en descripciones del olor que propone un perfume.",
+          "En el recorrido visual, la veta oscura sirve para ubicar la parte que nos interesa. No indica qué especie vemos, qué historia tuvo el árbol o qué procedimiento siguió un lote real. Para responder esas preguntas, haría falta documentación del material. Una vez hecha esa distinción, resulta más sencillo hablar de un perfume. Si su ficha menciona oud sin detallar el ingrediente, puedes probar el efecto tal como se percibe dentro del conjunto. Si lo que buscas es aceite de una procedencia concreta, pregunta por una ficha que se refiera a ese aceite y no solo a la inspiración del perfume."
+        ],
+        "sources": [
+          "cites"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Resina",
+        "heading": "Cómo se lee una muestra de madera",
+        "body": [
+          "Imagina que te ofrecen una muestra de madera identificada y una tira preparada con perfume. Puedes encontrar asociaciones entre ambas: sequedad, madera húmeda, una impresión ahumada o un fondo que te recuerda cuero. También puede pasar que el perfume abra con una flor y apenas deje ver la madera al comienzo. Anotar lo que sientes antes de mirar el nombre comercial permite descubrir esas diferencias. El descriptor olfativo que te ayuda a elegir no tiene que servir de prueba sobre el origen, la autenticidad o la calidad de una materia prima.",
+          "La trazabilidad se vuelve más útil cuanto más precisa es la pregunta. ¿La persona que vende habla de la parte del árbol, del origen geográfico o de dónde consiguió el material? ¿Puede indicar el lote o citar al proveedor? Para una fragancia terminada, puede bastar con confirmar nombre completo y versión y oler cómo se desarrolla. Cuando la compra depende del origen o de requisitos aplicables a un material, identifica qué se ofrece y consulta documentación pertinente. Un color oscuro o un olor intenso no responden a esas preguntas, y la ilustración de un tronco tampoco pretende hacerlo."
+        ],
+        "sources": [
+          "cites"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Destilación",
+        "heading": "De la madera al aceite",
+        "body": [
+          "El aceite de madera de agar se puede obtener mediante destilación. Para entender el diagrama, piensa en una separación: el material de partida conserva una parte sólida y el procedimiento permite recuperar componentes aromáticos. El resultado se evalúa como un producto distinto. En una mesa de comparación, una viruta y una muestra de aceite preparada para oler pueden evocar impresiones relacionadas sin coincidir en todo. Una tercera tira con un perfume de oud añade la intervención de quien formuló y permite reconocer qué lugar ocupa la madera en el conjunto.",
+          "Una prueba olfativa sencilla comienza por identificar el soporte. Apunta si estás oliendo madera, aceite preparado para evaluación o perfume listo para usar. Después describe el primer impacto y lo que reconoces tras una pausa. Puedes preferir un perfume que evoca un oud discreto entre flores, aunque una muestra de aceite te interese por un matiz distinto. Esa elección es compatible con querer entender cómo se obtuvo el material. El origen responde a una pregunta documental y la prueba te deja averiguar qué combinación te gustaría llevar.",
+          "También puedes distinguir para qué sirve cada formato. Una presentación para perfumar un ambiente obedece a las indicaciones de su fabricante y ocupa un lugar distinto de un perfume personal. Si compras en línea, confirma el formato en la ficha y vuelve a leer el volumen o la cantidad declarada. Una imagen del bosque, un concepto como «madera profunda» o un nombre alusivo a una región pueden comunicar el carácter anunciado. En cambio, la presentación y lo que dice la ficha te permiten saber qué vas a recibir y preparar tu comparación."
+        ],
+        "sources": [
+          "cites"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "Etiqueta",
+        "heading": "Qué dice una etiqueta de oud",
+        "body": [
+          "CITES reúne información sobre el comercio internacional de distintas especies y productos de madera de agar. Es útil consultar sus fuentes y a la autoridad pertinente cuando se trata de un material cuyo comercio requiere verificación. La palabra «oud» en un frasco no basta para decidir qué reglas aplican a un producto, y una mención del convenio en el anuncio tampoco acredita toda la cadena. El tipo de material y la documentación concreta importan. Si la tienda solo vende un perfume descrito como amaderado, puedes orientar tus preguntas hacia la versión, la ficha de marca y la experiencia de uso.",
+          "Antes de escoger, trata de completar tres frases en tu cuaderno. «Estoy probando este formato». «Lo que me interesa del olor es esto». «Sobre el origen, la ficha acredita esto otro». Si te queda una frase vacía, sabrás qué puedes preguntar o qué puedes dejar abierto. Así podrás comparar otra muestra de aceite o regresar por una fragancia que te gustó, sin convertir una relación de aromas en una afirmación sobre el árbol o sobre lo que contenía la fórmula."
+        ],
+        "sources": [
+          "cites"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "cites",
+        "label": "CITES · Informe del comercio de agarwood",
+        "href": "https://cites.org/sites/default/files/E-CoP17-88-03-A9.pdf"
+      }
+    ],
+    "nextGuide": {
+      "slug": "vetiver-haiti-java-reunion",
+      "description": "Una raíz ofrece otra manera de pasar de una planta a un extracto. Sigue el recorrido del vetiver y aprende qué pedir para comparar dos muestras."
+    }
+  }
+}

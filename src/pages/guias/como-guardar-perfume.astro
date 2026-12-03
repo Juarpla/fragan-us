@@ -1,0 +1,40 @@
+---
+import GuideArticle from '../../components/guides/GuideArticle.astro';
+import EditorialCover from '../../components/guides/EditorialCover.astro';
+import EditorialChapter from '../../components/guides/EditorialChapter.astro';
+import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
+import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
+import RelatedReading from '../../components/guides/RelatedReading.astro';
+import { getGuideStory } from '../../lib/guides';
+import { storeEnv } from '../../lib/runtime';
+import '../../styles/editorial-guides.css';
+
+const { guide, next } = await getGuideStory(storeEnv.DB, 'como-guardar-perfume');
+const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
+---
+<GuideArticle {guide}>
+  {guide && <div class="editorial-story" style="--story-accent: #48596d; --story-paper: #e8edf2; --story-dark: #263549;">
+    <EditorialCover {guide} layout="panorama" action="Revisar la casa y la maleta" />
+    <div class="editorial-journey">
+      <div class="editorial-pair">
+          <EditorialChapter chapter={chapters[0]} {sources} layout="column" />
+          <EditorialChapter chapter={chapters[1]} {sources} layout="column" />
+        </div>
+          <EditorialChapter chapter={chapters[2]} {sources} layout="image-left">
+            <EditorialDiagram title="Una ubicación protegida y un envase bien asegurado" labels={["Luz y calor","Maleta sin fugas"]} variant="dark">
+            <path d="M44 76h160v147H44zM124 76v147m18-86h12m-64 0h12m172-17h151v106H274zm47 0v-24h57v24m-69 38h83v46h-83z" />
+            <path data-draw-line pathLength="1" d="M39 250h388m-112-70 21 15 45-29" />
+          </EditorialDiagram>
+          </EditorialChapter>
+          <EditorialChapter chapter={chapters[3]} {sources} layout="wide">
+            <ul class="editorial-choices" aria-label="Lista de verificación">
+            <li><label><input type="checkbox" /><span>Elegí un lugar protegido de la luz directa y de fuentes de calor.</span></label></li>
+            <li><label><input type="checkbox" /><span>Aseguré el cierre y puse el envase en un estuche o bolsa.</span></label></li>
+            <li><label><input type="checkbox" /><span>Revisé las condiciones del trayecto y de mi aerolínea.</span></label></li>
+          </ul>
+          </EditorialChapter>
+    </div>
+    {next && <RelatedReading reading={next} />}
+    <DrawOnScroll />
+  </div>}
+</GuideArticle>

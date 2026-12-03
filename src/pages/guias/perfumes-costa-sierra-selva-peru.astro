@@ -1,0 +1,35 @@
+---
+import GuideArticle from '../../components/guides/GuideArticle.astro';
+import EditorialCover from '../../components/guides/EditorialCover.astro';
+import EditorialChapter from '../../components/guides/EditorialChapter.astro';
+import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
+import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
+import RelatedReading from '../../components/guides/RelatedReading.astro';
+import { getGuideStory } from '../../lib/guides';
+import { storeEnv } from '../../lib/runtime';
+import '../../styles/editorial-guides.css';
+
+const { guide, next } = await getGuideStory(storeEnv.DB, 'perfumes-costa-sierra-selva-peru');
+const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
+---
+<GuideArticle {guide}>
+  {guide && <div class="editorial-story" style="--story-accent: #3c586b; --story-paper: #e3edf2; --story-dark: #1c3441;">
+    <EditorialCover {guide} layout="panorama" action="Cruzar los paisajes" />
+    <div class="editorial-journey">
+      <div class="editorial-inset">
+          <EditorialDiagram title="Corte ilustrativo de costa, montaña y selva" labels={["Costa","Sierra","Selva"]} variant="paper">
+            <path d="M22 201h88l31-21 28-22 66-110 42 61 28-25 50 73 43 10 60 16M23 220h434m-309-8v18m192-18v18" />
+            <path data-draw-line pathLength="1" d="M22 184q19-9 35 0t35 0m119-96 24-40 25 36m94 73 20-15 16 15 22-25 17 25h26" />
+          </EditorialDiagram>
+        </div>
+          <div class="editorial-terraces">
+          <EditorialChapter chapter={chapters[0]} {sources} layout="text" />
+          <EditorialChapter chapter={chapters[1]} {sources} layout="text" />
+          <EditorialChapter chapter={chapters[2]} {sources} layout="text" />
+        </div>
+          <EditorialChapter chapter={chapters[3]} {sources} layout="band" />
+    </div>
+    {next && <RelatedReading reading={next} />}
+    <DrawOnScroll />
+  </div>}
+</GuideArticle>

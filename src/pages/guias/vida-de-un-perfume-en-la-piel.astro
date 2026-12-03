@@ -1,0 +1,34 @@
+---
+import GuideArticle from '../../components/guides/GuideArticle.astro';
+import EditorialCover from '../../components/guides/EditorialCover.astro';
+import EditorialChapter from '../../components/guides/EditorialChapter.astro';
+import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
+import EditorialRail from '../../components/guides/EditorialRail.astro';
+import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
+import RelatedReading from '../../components/guides/RelatedReading.astro';
+import { getGuideStory } from '../../lib/guides';
+import { storeEnv } from '../../lib/runtime';
+import '../../styles/editorial-guides.css';
+
+const { guide, next } = await getGuideStory(storeEnv.DB, 'vida-de-un-perfume-en-la-piel');
+const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
+---
+<GuideArticle {guide}>
+  {guide && <div class="editorial-story" style="--story-accent: #644371; --story-paper: #f0e7f5; --story-dark: #34213b;">
+    <EditorialCover {guide} layout="split" action="Seguir la tira olfativa" />
+    <div class="editorial-journey">
+      <EditorialRail {chapters} label="Momentos de una prueba">
+          <Fragment slot="figure"><EditorialDiagram title="Secuencia de impresiones en una prueba de perfume" labels={["Salida","Corazón","Fondo","Registro"]} variant="paper">
+            <path d="m65 169 33-18h305v36H98Zm38 0h295" />
+            <path data-emphasis="1" d="M116 131V57m-21 47h42m-36-10 30 22m-30 0 30-22" />
+            <path data-emphasis="2" d="M214 130V89m-23-23c-21-42 43-52 23-6 22-42 67-4 20 17l-20 12-23-23Z" />
+            <path data-emphasis="3" d="M318 130V80m-22-21 22-11 22 11-22 11Zm0 16 22-11 22 11-22 11Z" />
+            <path data-emphasis="4" data-draw-line pathLength="1" d="M102 220h292m-280 0v14m100-14v14m104-14v14m76-14v14" />
+          </EditorialDiagram></Fragment>
+          {chapters.map(chapter => <EditorialChapter {chapter} {sources} />)}
+        </EditorialRail>
+    </div>
+    {next && <RelatedReading reading={next} />}
+    <DrawOnScroll />
+  </div>}
+</GuideArticle>

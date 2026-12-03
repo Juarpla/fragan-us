@@ -1,0 +1,79 @@
+{
+  "slug": "como-guardar-perfume",
+  "title": "Cómo guardar el perfume en casa y durante un viaje",
+  "description": "Encuentra un lugar protegido para tu perfume en casa y aprende a preparar el envase para un viaje. Incluye qué verificar con tu aerolínea.",
+  "cover_key": "como-guardar-perfume-v1",
+  "cover_alt": "Frasco de vidrio en un cajón y estuche de perfume dentro de una maleta.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "Tocador",
+        "heading": "Mirar dónde cae la luz",
+        "body": [
+          "La ventana puede convertir un tocador en un lugar luminoso para arreglarte. Antes de dejar allí tu perfume, observa cómo cambia la luz durante el día. El frasco que queda a la sombra por la mañana puede recibir sol directo unas horas más tarde. Diptyque recomienda proteger el perfume del calor y la luz para conservar su calidad. Mueve el frasco a un cajón o estante interior donde puedas alcanzarlo con facilidad. Si lo usas con frecuencia, procura que devolverlo a su sitio sea igual de cómodo que tomarlo.",
+          "Una caja sencilla puede ayudar a proteger un frasco de vidrio, especialmente si lo guardas cerca de otros objetos. Elige un espacio donde permanezca estable y donde abrir el cajón no lo empuje contra utensilios pesados. Ten en cuenta las fuentes de calor que usas en la rutina: un secador apoyado al terminar o un aparato que se queda encendido cada tarde puede calentar justamente ese rincón. Un estuche sirve de ayuda cuando el lugar ya reúne buenas condiciones. Si el cajón entero recibe calor, cambia de lugar antes de añadir capas al envoltorio.",
+          "Si una fragancia cambia de aspecto u olor y tienes dudas sobre su estado, consulta las indicaciones de su fabricante. Así obtienes información relevante para la presentación que tienes.",
+          "Si compartes espacio en casa, ubica el frasco donde las otras personas puedan reconocerlo y moverlo con cuidado cuando limpien. Un lugar fácil de identificar también te ahorra sacar todas las cajas buscando un perfume concreto. Lee primero la etiqueta cuando dos envases se parezcan o vengan en presentaciones casi iguales."
+        ],
+        "sources": [
+          "diptyque"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Armario",
+        "heading": "Elegir un espacio estable",
+        "body": [
+          "Un estante interior funciona para quien quiere ver la colección al abrir la puerta. Un cajón suele resultar cómodo cuando hay pocos frascos y te interesa tomarlos antes de salir. En ambos casos revisa si reciben calor de una tubería, un aparato o una pared que se calienta con el sol. Procura mantener el perfume en su envase cerrado según las instrucciones del fabricante. Un frasco que se ladea al mover el cajón o toca otros envases cada vez que lo cierras merece otra ubicación, independientemente del material del mueble.",
+          "Si guardas perfumes de uso ocasional, escribe en cada caja el nombre de la versión para encontrarla rápido. Puedes organizar por frecuencia de uso, por tamaños o por la relación con una ocasión. La organización más útil es la que te permite recuperar el perfume y devolverlo después a un lugar protegido. Si quieres recordar cómo se sentía cuando lo probaste, conserva una nota de la primera experiencia. Al volver meses después, esa nota puede servir de referencia para hablar con la marca si te surge alguna duda; por sí sola no da un diagnóstico sobre el contenido."
+        ],
+        "sources": [
+          "diptyque"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Maleta",
+        "heading": "Asegurar el perfume en la maleta",
+        "body": [
+          "En un viaje, comienza por decidir cuánto vas a usar. Para un fin de semana, una presentación pequeña del perfume que conoces puede ocupar menos espacio y ser más fácil de cerrar. Si vas a transportar un frasco de vidrio, asegúralo en un estuche o envuélvelo de modo que no golpee otros envases. Usa una bolsa cerrada para reducir el alcance de una posible fuga. Deja el cierre accesible si necesitas mostrar el producto durante una inspección. En un viaje por tierra, evita dejar el equipaje al sol o dentro de un vehículo caliente mientras haces una parada.",
+          "Las reglas para aerosoles y líquidos varían según el medio de transporte y el recorrido. Si tienes un formato que no conoces bien, consulta la documentación del producto y del operador antes de empacar. Lleva contigo el envase o una identificación legible cuando pueda facilitar la inspección. Al llegar, verifica que la botella y el cierre estén en buen estado y guárdala en un lugar protegido. Si solo vas a usarla al día siguiente, ubicarla con tiempo reduce la probabilidad de olvidarla sobre una superficie caliente mientras organizas el resto del equipaje."
+        ],
+        "sources": [
+          "diptyque",
+          "iata"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "Antes de salir",
+        "heading": "Revisar las reglas antes de salir",
+        "body": [
+          "IATA indica que, en general, los líquidos en cabina van en recipientes con capacidad de hasta 100 ml, dentro de una bolsa transparente que se pueda cerrar, con las condiciones del control local. Revisa el aeropuerto de salida y las escalas, así como la información de la aerolínea. La capacidad declarada del recipiente cuenta más que el líquido que queda dentro: si piensas llevar un envase grande casi vacío, verifica las reglas antes de darlo por admitido. Para equipaje facturado consulta las condiciones aplicables a artículos de tocador y a aerosoles, además de los límites de tu operador.",
+          "La última revisión en casa puede tomar unos minutos. Confirma qué fragancia vas a llevar, qué capacidad indica el envase y en qué equipaje está permitida. Verifica el cierre, protege el frasco y ubícalo con los artículos que necesites presentar. Si el único envase de la fragancia que quieres usar es grande, considera consultar si existe una presentación de viaje adecuada. Con el frasco habitual guardado en casa y una muestra segura de llevar según el itinerario, puedes conservar la rutina que te gusta sin improvisar en el punto de control."
+        ],
+        "sources": [
+          "iata"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "diptyque",
+        "label": "Diptyque · Cómo conservar un perfume",
+        "href": "https://customerservice.diptyqueparis.com/hc/en-gb/articles/37771592643863-How-can-I-preserve-my-perfume-to-maintain-its-quality"
+      },
+      {
+        "id": "iata",
+        "label": "IATA · Reglas para equipaje de pasajeros",
+        "href": "https://www.iata.org/en/programs/ops-infra/baggage/passenger-baggage-rules/"
+      }
+    ],
+    "nextGuide": {
+      "slug": "edt-edp-extrait",
+      "description": "La etiqueta también ayuda a confirmar la versión y el volumen del frasco que piensas guardar o llevar. Lee cómo comparar las presentaciones."
+    }
+  }
+}

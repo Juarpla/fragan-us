@@ -1,0 +1,77 @@
+{
+  "slug": "perfume-oficina-salida-regalo",
+  "title": "Cómo elegir perfume para oficina, salida o regalo",
+  "description": "Elige una fragancia según el espacio, la cercanía y las preferencias. Tres escenas para decidir qué usar en la oficina, en una salida o al regalar.",
+  "cover_key": "perfume-oficina-salida-regalo-v1",
+  "cover_alt": "Cuaderno, llaves, caja de regalo y frasco de perfume sobre una mesa oscura.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "Oficina",
+        "heading": "Oficina, empezar por el lugar",
+        "body": [
+          "En una oficina, la primera consulta es si el lugar tiene una política sobre fragancias. El Centro Canadiense de Salud y Seguridad Ocupacional reúne información sobre espacios de trabajo sin fragancias. Esa referencia ayuda a entender por qué algunos centros comunican reglas específicas que vale la pena conocer antes de aplicar un perfume. Si tu lugar de trabajo tiene una política, sigue sus indicaciones. En cualquier caso, considera cómo vas a compartir el espacio. Una sala con varias personas cerca plantea un uso distinto de un puesto donde pasas parte de la mañana al aire libre.",
+          "En un espacio donde se permite usar fragancia, elige una que hayas probado a una intensidad cómoda. Puedes observar cómo se percibe en una conversación y si te agradan sus impresiones después de la primera parte de la jornada. Piensa en una mañana de reuniones: te sientas cerca de otra persona durante bastante tiempo y pasas a una sala distinta al mediodía. Un perfume que al principio te entusiasma también merece una prueba en condiciones parecidas a las de ese día. Si te gusta el fondo y lo percibes de cerca sin que distraiga, ya tienes un candidato para esa situación.",
+          "La forma de comprobarlo es describir lo que observaste en la jornada, en vez de elegir por una sigla o por una cifra de horas anunciada para otro contexto."
+        ],
+        "sources": [
+          "work"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Salida",
+        "heading": "Una salida tiene más de un ambiente",
+        "body": [
+          "Para una cena, imagina el trayecto completo. Quizá haces un viaje corto, esperas en la calle y después te sientas a poca distancia de quienes te acompañan. Puedes escoger una fragancia que te guste mientras caminas y que resulte cómoda al entrar. Un floral que te recuerda un jardín o una madera con especias pueden encajar según la fórmula, cómo la uses y el ambiente donde te quedes. Si tienes dos candidatos, prueba primero el que ya conoces de otra ocasión parecida. Eso te da una referencia para ajustar la intensidad si cambian los planes.",
+          "Una salida al aire libre deja sitio para otros criterios. Puedes preferir una impresión que notes al moverte o un efecto sutil que te acompañe de cerca. Intenta definirlo con una situación sencilla. ¿Quieres sentir una nota metálica y fresca en un paseo, o quieres reconocer una madera al final de la noche? Elegir la pregunta te ayuda a probar el producto antes de salir. Cuando regreses, anota qué parte del perfume disfrutaste realmente. La siguiente vez podrás usar esa observación para repetir la combinación o escoger otra sin tener que comprar una fragancia distinta para cada plan."
+        ],
+        "sources": []
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Regalo",
+        "heading": "Qué regalar si conoces el gusto",
+        "body": [
+          "Al regalar, reúne las pistas que esa persona te ha dado. Puede que use mucho un perfume floral que le gusta por su fondo suave, o que prefiera probar fragancias antes de decidir. El nombre completo de un frasco que ya usa vale más que adivinar su gusto a partir del género o del tipo de evento. Una investigación sobre mezclas de olor individual y perfume encontró efectos ligados a las combinaciones estudiadas. Eso deja una pregunta pertinente al regalar: qué disfruta esa persona cuando lleva una fragancia y qué referencias puede recuperar fácilmente.",
+          "Si conversaron sobre un perfume concreto y recuerdas la versión, revisa el formato y la posibilidad de cambiarlo antes de decidir. Si la sorpresa es importante y conoces poco de su rutina, quizá disfrute de un set de muestras o de elegir contigo. También puedes acompañar el regalo con una frase sobre por qué pensaste en ella. Que el detalle sea personal no exige afirmar que el perfume está hecho para su carácter. Un recuerdo compartido, una flor que le gusta o la invitación a oler dos muestras juntos ofrecen una razón concreta para el gesto."
+        ],
+        "sources": [
+          "blends"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "Decisión",
+        "heading": "Cerrar la elección con una prueba",
+        "body": [
+          "Vuelve a los tres escenarios y elige uno en el que realmente querrías usar o regalar la fragancia esta semana. Escribe con quién estarás, cómo será el lugar y qué impresión te gustaría que acompañe el momento. Después revisa si alguna muestra que ya conoces cubre esa necesidad. Si tienes que probar otra, plantea una comparación pequeña. Una observación al inicio, una durante la ocasión y una cuando vuelvas a casa suelen darte varias pistas para hablar de ese perfume en tus propios términos.",
+          "La elección final puede consistir en un frasco, un formato pequeño o pasar un día sin perfume según las reglas y el entorno. Si recoges una sola observación que valga la pena recordar, guarda el nombre de la versión junto a ella. Así puedes recuperar lo que funcionó para la oficina, contar qué efecto disfrutaste en una salida o pedir ayuda para elegir un regalo. Lo importante para volver a encontrar tu elección será que el nombre y la experiencia estén juntos, en palabras que tú y otra persona puedan entender.",
+          "Puedes usar la misma decisión al reorganizar los frascos que ya tienes. Guarda juntos los que escogerías para una situación concreta y ten a mano la muestra que aún quieres probar. Una lista pequeña de recuerdos de uso ayuda a descubrir qué te falta y qué perfume ya cumple esa función."
+        ],
+        "sources": [
+          "work",
+          "blends"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "work",
+        "label": "CCOHS · Política laboral sin fragancias",
+        "href": "https://www.ccohs.ca/oshanswers/hsprograms/scent_free.html"
+      },
+      {
+        "id": "blends",
+        "label": "Lenochová y colaboradores · Percepción de olor corporal y perfume",
+        "href": "https://pubmed.ncbi.nlm.nih.gov/22470479/"
+      }
+    ],
+    "nextGuide": {
+      "slug": "como-probar-perfume",
+      "description": "Cuando tengas dos opciones, conviértelas en una prueba breve y ordenada antes de decidir por un frasco."
+    }
+  }
+}

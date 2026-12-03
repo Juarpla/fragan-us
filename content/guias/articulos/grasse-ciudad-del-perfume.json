@@ -1,0 +1,81 @@
+{
+  "slug": "grasse-ciudad-del-perfume",
+  "title": "Por qué Grasse se convirtió en ciudad del perfume",
+  "description": "Del campo al taller y del taller a la composición. Recorre los tres oficios que UNESCO reconoce en Grasse y descubre cómo se transmiten.",
+  "cover_key": "grasse-ciudad-del-perfume-v1",
+  "cover_alt": "Campo de flores moradas frente a un taller de piedra en un paisaje provenzal ilustrado.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "Cultivo",
+        "heading": "Un cultivo que se convierte en oficio",
+        "body": [
+          "La historia de Grasse puede leerse siguiendo una flor desde la planta hasta el lugar donde empieza a transformarse. La ciudad identifica la rosa centifolia y el jazmín entre sus flores emblemáticas. Ver la planta da una idea del trabajo oculto detrás de una pequeña muestra: hay que reconocer el estado de la flor, decidir cuándo reunirla y moverla entre personas que conocen su siguiente destino. Mucho antes de que una fragancia llegue a una tienda, alguien toma decisiones con materiales que cambian en el campo y durante la cosecha.",
+          "En la inscripción de UNESCO, el cultivo es uno de los tres saberes relacionados con la perfumería de la región. Esto explica por qué una lectura de Grasse puede comenzar en terreno agrícola, aunque uno haya llegado buscando frascos e historias de marcas. Un jardín de exhibición permite observar una planta a cierta altura y en cierta estación. La producción incorpora el tiempo de quien la cuida, la selección de las flores y el trabajo compartido para que se puedan transformar. El visitante puede preguntar qué especie ve, en qué época se recoge y qué sucede después.",
+          "Si ya conoces la rosa como nota de venta, mirar la planta abre una primera distinción: reconocer el motivo de un perfume y conocer el camino de una materia prima son aprendizajes diferentes.",
+          "El recorrido también se puede hacer sin viajar. Empieza con una ficha botánica o con las flores que reconoce la página de la ciudad. Después usa el listado de UNESCO para identificar qué trabajo conecta el cultivo con el taller. Una guía sobre un ingrediente individual te dará la oportunidad de fijarte en una sola etapa y regresar a la historia de Grasse con mejores preguntas sobre quién realiza cada una."
+        ],
+        "sources": [
+          "unesco",
+          "grasse"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Taller",
+        "heading": "El taller y la transformación",
+        "body": [
+          "El segundo saber reconocido por UNESCO es el conocimiento y procesamiento de materias primas naturales. En un taller, una flor pasa a ser un material que se pueda evaluar, conservar y usar en una mezcla. El método cambia lo que recuperas de la materia inicial. La distinción entre el aceite de azahar y el absoluto de la misma flor, desarrollada en otra guía, es una manera de imaginarlo. Una flor recién recogida y su extracto comparten una procedencia botánica, aunque el olor que se obtiene con cada procedimiento pueda llamar la atención por facetas distintas.",
+          "En una visita, pregunta qué etapa estás viendo y qué comparaciones ofrece el taller. Puedes reconocer la impresión de la flor y después oler una tira preparada con un ingrediente, si el espacio la proporciona. Anota qué te resulta familiar y qué te sorprende. Esa comparación es más útil si registras el nombre del material. «Rosa que olí al entrar» puede referirse al jardín, a un extracto o a un perfume de la boutique. Cada situación ayuda a contar una parte diferente del oficio y merece su propia referencia."
+        ],
+        "sources": [
+          "unesco",
+          "grasse"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Composición",
+        "heading": "Lo que cambia al componer",
+        "body": [
+          "El tercer saber es el arte de componer el perfume. Imagina dos tiras: una presenta una rosa como protagonista y la otra deja que una madera ocupe el fondo. Quien compone puede probar cómo se lee una flor cuando cambia su compañía. ¿Se vuelve más nítida? ¿Se integra con otra impresión? Volver a oler la mezcla después de un tiempo puede cambiar la decisión inicial. El trabajo incluye comparar versiones y encontrar un lenguaje compartido con otras personas para comunicar qué buscar en el siguiente ensayo.",
+          "Esto ayuda a entender la conexión entre el campo y la mesa de composición. Quien conoce una materia puede describir cómo se obtuvo y qué se distingue al evaluarla por separado. Quien compone se pregunta qué aporta dentro de una mezcla más amplia. Las experiencias se complementan y también se corrigen. La misma muestra puede interesar por su claridad al olerla sola y perder esa cualidad en presencia de otra. Si visitas un espacio de aprendizaje, la pregunta más útil puede ser qué cambió entre dos pruebas y cómo se dieron cuenta quienes trabajaron con ellas."
+        ],
+        "sources": [
+          "unesco"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "Transmisión",
+        "heading": "Un patrimonio que se practica",
+        "body": [
+          "La inscripción de 2018 reconoce los saberes relacionados con el perfume en el Pays de Grasse. En la decisión de UNESCO consta que esos saberes ya formaban parte del inventario francés de patrimonio cultural inmaterial desde 2014. El interés de esos hitos para un lector va más allá de memorizar fechas. Indican qué se quiso salvaguardar: una cadena de conocimientos que incluye cultivo, transformación y composición. Una cronología que solo cite nombres de perfumes dejaría fuera a quienes cultivan y procesan las materias.",
+          "Al salir de una visita, puedes hacer tu propio resumen con tres preguntas. ¿Qué planta o materia conociste? ¿Cómo se transformó? ¿Qué trabajo queda por hacer para que su olor forme parte de una composición? Guarda un ejemplo de cada respuesta, así sea algo sencillo como identificar que un mismo nombre botánico puede dar lugar a materiales distintos. Es una forma de seguir el recorrido desde casa, al leer otra ficha o al probar dos perfumes. El nombre Grasse puede llevarte de nuevo a ese conjunto de decisiones, manos y conocimientos que hizo posible el frasco."
+        ],
+        "sources": [
+          "unesco",
+          "grasse"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "unesco",
+        "label": "UNESCO · Los saberes del perfume de Grasse",
+        "href": "https://ich.unesco.org/en/RL/the-skills-related-to-perfume-in-the-pays-de-grasse-01207"
+      },
+      {
+        "id": "grasse",
+        "label": "Ciudad de Grasse · Patrimonio inmaterial",
+        "href": "https://www.ville-grasse.fr/label-unesco/"
+      }
+    ],
+    "nextGuide": {
+      "slug": "azahar-neroli",
+      "description": "El azahar permite seguir de cerca uno de esos saberes. Explora cómo una misma flor se transforma en dos ingredientes de perfumería."
+    }
+  }
+}

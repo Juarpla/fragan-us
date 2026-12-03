@@ -1,0 +1,85 @@
+{
+  "slug": "sandalo-y-almizcle",
+  "title": "Sándalo y almizcle en la perfumería de hoy",
+  "description": "Dos materias con nombres familiares pueden cumplir funciones muy distintas. Compara el sándalo botánico, sus acordes y un ejemplo de almizcle moderno.",
+  "cover_key": "sandalo-y-almizcle-v1",
+  "cover_alt": "Veta y astillas de sándalo junto a tiras de papel olfativo y un vial transparente.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "Sándalo",
+        "heading": "Madera, especie e impresión",
+        "body": [
+          "En una descripción de perfume, «sándalo» puede comunicar la impresión de una madera suave, cremosa o ligeramente seca. En la ficha de una materia prima, se puede pedir un dato distinto: la especie. Kew documenta Santalum album. El gobierno de Australia Occidental recoge información sobre Santalum spicatum, otra especie de sándalo. Identificarlas por su nombre botánico ayuda a consultar el material que se tiene delante. Si solo viste la palabra «sándalo» en una página de venta, dejas abierta la posibilidad de que la impresión se construya con una combinación de materiales.",
+          "Puedes practicar con dos perfumes hipotéticos. En uno, el sándalo se lee junto a una flor y la mezcla parece más redonda al final. En el otro, aparece con pimienta y con un efecto seco que sugiere una tabla recién cortada. Ambos nombres encajan sin que tengamos que tomar partido sobre cuál contiene una madera concreta. Si el segundo te gusta más, guarda esa información como una preferencia por el contraste seco. Te servirá cuando veas otra descripción de madera y quieras decidir si vale la pena pedir una muestra."
+        ],
+        "sources": [
+          "album",
+          "sandal"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Almizcles",
+        "heading": "El almizcle como familia de recursos",
+        "body": [
+          "La palabra «almizcle» trae consigo una larga historia de materiales y asociaciones. Para entender cómo se usa hoy, es práctico empezar con un solo ejemplo documentado. IFF describe Galaxolide en su compendio de ingredientes de perfumería como un almizcle de efecto limpio. La ficha habla de ese ingrediente. Una mezcla descrita como almizclada puede usarlo, usar otros materiales o construir otro tipo de impresión. El término que encuentras en una lista de notas funciona como una pista sensorial de alcance limitado. Una afirmación sobre el origen o la composición requiere datos del fabricante.",
+          "Al oler una fragancia descrita como de almizcles blancos, quizá pienses en una camiseta limpia, algodón o papel recién abierto. Puedes anotar esa asociación y comprobar si se mantiene al cabo de un rato. Otra persona puede describir la misma impresión como jabonosa o casi imperceptible. La discrepancia es útil si te ayuda a formular qué buscas, por ejemplo suavidad al fondo o un efecto de ropa recién lavada. Al comprar para alguien, ese vocabulario ahorra más suposiciones que presentar «almizcle» como un olor único que todo el mundo reconoce igual."
+        ],
+        "sources": [
+          "musk"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Dos papeles",
+        "heading": "Dos trabajos dentro de un acorde",
+        "body": [
+          "Pon dos soportes de papel sobre la mesa. Imagina que uno lleva una fragancia amaderada con un fondo de textura suave y el otro una mezcla que comunica principalmente la sensación de limpieza. En la primera puedes describir una madera como elemento protagonista y una impresión algodonosa que completa el fondo. En la segunda, la impresión limpia puede ocupar el primer plano y dejar la madera como un detalle. Las dos descripciones dependen de lo que destaca en la mezcla. La posición que una marca asigna a cada nota orienta la lectura, y la prueba te deja valorar cuánto ocupa en tu experiencia.",
+          "El caso funciona también con dos formulaciones que evocan sándalo. Una puede tener un contraste salado que la vuelve seca y otra un acorde de leche que realza la impresión cremosa. Cuando pruebes un perfume, asigna verbos a esos efectos: la madera suaviza, la especia corta, el fondo se difumina. Los verbos te obligan a describir cómo cambia la percepción, algo que la palabra «fijador» usada en abstracto puede pasar por alto. La lista de notas sola no permite inferir que un material esté reteniendo otros en la piel.",
+          "Si te presentan ambos perfumes con el mismo fondo de madera, la comparación también puede ayudarte a decidir qué extrañas al volver al primero. Te podría gustar un resto de calidez aunque la fragancia resulte poco evidente en una sala. Para una cata pequeña, escribe qué efecto apareció temprano, cuál se mantuvo y cuál esperarías encontrar si la fragancia cambiara de soporte. La pregunta no exige identificar los ingredientes ocultos. Sirve para reconocer la función sensorial que te atrae y buscar otra muestra que la cumpla con un perfil distinto."
+        ],
+        "sources": [
+          "musk"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "Leer la ficha",
+        "heading": "Qué buscar en una ficha",
+        "body": [
+          "Organiza la información que puedes obtener en tres preguntas. ¿Qué olor comunica la casa? ¿Identifica algún material con su nombre técnico? ¿Describe cómo se percibe ese olor dentro del perfume? Un vendedor suele poder responder la primera y a veces la tercera. Para la segunda conviene usar una ficha de marca o del proveedor que identifique exactamente el producto. Si buscas restricciones sobre el origen de un ingrediente para una compra, pide una declaración específica del fabricante. El nombre olfativo no resuelve esa consulta.",
+          "Cuando la ficha usa lenguaje breve, junta la descripción con una prueba. Identifica la versión, anota el ambiente y escribe qué te llamó la atención al comienzo y al final. Tal vez buscabas una madera gruesa y encontraste un fondo discreto que te gusta más. Tal vez te fijaste en la palabra «almizcle» y reconociste un floral luminoso. Guarda esa sorpresa junto al nombre del perfume. Te permitirá comparar la siguiente muestra con una impresión concreta y volver a encontrar lo que te gustó aunque la próxima ficha use otras palabras."
+        ],
+        "sources": [
+          "album",
+          "sandal",
+          "musk"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "album",
+        "label": "Kew · Santalum album",
+        "href": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A780592-1/general-information"
+      },
+      {
+        "id": "sandal",
+        "label": "Gobierno de Australia Occidental · Santalum spicatum",
+        "href": "https://library.dbca.wa.gov.au/static/FullTextFiles/207118.pdf"
+      },
+      {
+        "id": "musk",
+        "label": "IFF · Galaxolide",
+        "href": "https://www.iff.com/scent/ingredients-compendium/galaxolide-undiluted/"
+      }
+    ],
+    "nextGuide": {
+      "slug": "como-leer-familia-olfativa",
+      "description": "Las familias olfativas ayudan a reconocer cuándo dos perfumes comparten una impresión amaderada o almizclada sin suponer que tengan la misma fórmula."
+    }
+  }
+}

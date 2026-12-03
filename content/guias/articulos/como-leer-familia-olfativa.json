@@ -1,0 +1,78 @@
+{
+  "slug": "como-leer-familia-olfativa",
+  "title": "Cómo leer la familia olfativa de un perfume",
+  "description": "Aprende a distinguir la nota que reconoces, el acorde que percibes y la familia que te ayuda a encontrar fragancias parecidas.",
+  "cover_key": "como-leer-familia-olfativa-v1",
+  "cover_alt": "Una espiral de cáscara de naranja junto a pétalos y gotas de resina.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "Nota",
+        "heading": "La nota es la primera pista",
+        "body": [
+          "Lees la palabra bergamota en la ficha y recuerdas el olor de una cáscara fresca. Una nota comunica una impresión reconocible en un perfume. A veces existe una materia prima que coincide con ese nombre, y otras la palabra indica la sensación que crea una mezcla. La nota ayuda a comparar descripciones antes de oler. La experiencia en papel puede confirmar que ese recuerdo te resulta familiar o llevarte a una asociación nueva. Anota lo que reconoces en esa muestra y deja abierta la pregunta sobre la composición, salvo que la casa proporcione información suficiente.",
+          "Las fichas suelen ordenar notas por salida, corazón y fondo. Esta forma de lectura te prepara para prestar atención a momentos distintos. Si el cítrico llama la atención al comienzo, guárdalo como primera impresión y vuelve después de una pausa. Quizá sigas reconociendo un detalle brillante junto a una madera que ahora ocupa más espacio. Tu nota escrita puede pasar de «cítrico» a «madera seca con un borde fresco». Ese cambio te da una manera más rica de contar lo que sucedió en el perfume, aun si las páginas de dos tiendas usan palabras diferentes para la misma presentación.",
+          "Si acabas de empezar, elige dos o tres palabras de tu propio vocabulario antes de mirar la lista de notas sugeridas. Después lee la ficha para añadir contexto y hacer una segunda comparación."
+        ],
+        "sources": [
+          "wheel"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Acorde",
+        "heading": "El acorde reúne impresiones",
+        "body": [
+          "Imagina una fragancia con una impresión de menta al comienzo y un picor que te recuerda jengibre. Es posible sentir esos rasgos por separado y reconocer también una frescura especiada como efecto de conjunto. En perfumería, un acorde suele describir una combinación que construye una impresión. Una ficha puede hablar de un acorde de té, cuero, madera húmeda o mar. Cada caso invita a pensar cómo se percibe el conjunto y qué notas parecen contribuir a la idea. El acorde que lees no enumera todos los materiales que lo componen.",
+          "Cuando compares dos fragancias que anuncian un acorde de té, escribe qué actividad te viene a la cabeza. Una te puede recordar una taza recién servida, y la otra algo más cercano a hojas secas con un toque floral. Son dos experiencias hipotéticas. Si ves una ficha que habla de té al lado de jazmín, puedes usarla para elegir qué probar. Después de la prueba, registra si ese carácter se sostuvo o lo encontraste principalmente en la salida. Una comparación así te entrena para buscar sensaciones, aunque el siguiente perfume que produzca una impresión parecida use otra descripción."
+        ],
+        "sources": [
+          "wheel"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Familia",
+        "heading": "La familia ayuda a buscar",
+        "body": [
+          "Una clasificación agrupa perfumes según afinidades. La rueda publicada por Fragrances of the World muestra familias y subfamilias que ayudan a orientarse. Al mirar ese tipo de esquema, parte de una pregunta práctica. Si te gusta una fragancia por su madera seca, ¿te interesa explorar perfumes que compartan ese eje o que lo combinen con otra faceta? La familia aporta orientación para buscar. El resultado puede quedar cerca de una zona vecina, sobre todo cuando varias impresiones del perfume compiten por tu atención.",
+          "Piensa en un perfume de rosa con presencia marcada de maderas. En una ficha puede aparecer como floral amaderado. Si lo que más te gustó fue el fondo cálido, podrías buscar otro perfume desde el lado de las maderas y mantener la rosa como un matiz que te interesa. Esa pequeña elección te enseña a usar las clasificaciones como entradas de búsqueda. Si dos tiendas lo sitúan con palabras diferentes, vuelve al producto y lee cómo describen cada una el rasgo dominante. Después prueba la versión si puedes. Conocer su familia ayuda a ordenar candidatos y la experiencia permite refinar la selección."
+        ],
+        "sources": [
+          "wheel"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "Comparar",
+        "heading": "Dos perfumes pueden compartir una nota",
+        "body": [
+          "Compara dos casos imaginarios. El primero presenta bergamota con una impresión de albahaca que lo mantiene cerca del registro fresco. El segundo abre con esa misma nota y después desarrolla madera y resina. Puedes reconocer el cítrico al comienzo de ambos y escoger el segundo cuando quieras un fondo cálido. Lo que te decidió no fue la presencia de bergamota por sí sola. Fue cómo se relacionó con el resto del perfil y qué impresión siguió siendo reconocible en el momento que te interesa.",
+          "Ensaya esta lectura con dos perfumes que tengas a mano. Haz una nota separada para la palabra que comparten y otra para el carácter general de cada uno. Guarda la versión exacta, escribe qué impresión dominó al comienzo y repite al regresar después de una pausa. Cuando vuelvas al catálogo, prueba buscar primero por familia y después por una nota que te gustaría encontrar dentro de ella. Así tendrás una forma de ampliar lo que conoces, con suficiente detalle para preguntar a otra persona por fragancias que se parezcan en el aspecto que importa para ti.",
+          "Si tu primera búsqueda devuelve demasiadas familias, reduce el conjunto con una impresión secundaria que puedas explicar. Pide una madera con un toque cítrico que aparezca temprano o un floral con fondo seco. Prueba el resultado y decide si esa segunda pista te acercó a la experiencia que tenías en mente."
+        ],
+        "sources": [
+          "wheel"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "wheel",
+        "label": "Fragrances of the World · Ruedas de familias olfativas",
+        "href": "https://www.fragrancesoftheworld.com/Docs/Fragrance-Wheels-2024.pdf"
+      },
+      {
+        "id": "ifra",
+        "label": "IFRA · Descriptores de concentración",
+        "href": "https://ifrafragrance.org/transparency-list/about-the-ifra-transparency-list"
+      }
+    ],
+    "nextGuide": {
+      "slug": "perfumeria-emiratos-oman",
+      "description": "Los objetos de perfumería de Emiratos y Omán abren otros ejemplos de maderas, resinas y composiciones. Revisa cómo cambia el lenguaje según el uso."
+    }
+  }
+}

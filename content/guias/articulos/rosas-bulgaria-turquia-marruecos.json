@@ -1,0 +1,78 @@
+{
+  "slug": "rosas-bulgaria-turquia-marruecos",
+  "title": "Las rosas de Bulgaria, Turquía y Marruecos",
+  "description": "Una materia prima, tres procedencias y dos formas de extraerla. Aprende a comparar una rosa de Damasco sin confundir el país de cultivo con su olor.",
+  "cover_key": "rosas-bulgaria-turquia-marruecos-v1",
+  "cover_alt": "Rosas de Damasco rosadas, con las flores completas sobre una mesa de madera.",
+  "published_on": "2026-12-03",
+  "content": {
+    "chapters": [
+      {
+        "id": "capitulo-1",
+        "label": "Bulgaria",
+        "heading": "Bulgaria en la mesa de muestras",
+        "body": [
+          "Imagina que te presentan tres tiras perfumadas. En la primera hay un aceite de rosa de Damasco que el proveedor identifica como búlgaro. La puedes oler y describir sin consultar ese dato: ¿la impresión inicial recuerda un pétalo fresco, el tallo cortado, la fruta madura o algo que no se parece a ninguna de esas cosas? Después lees la ficha. La procedencia te permite situar la muestra, vincularla con su productor y volver a pedirla. Si la lees antes de oler, puede orientarte hacia impresiones que habrías descrito de otra manera.",
+          "La rosa búlgara figura, junto con las cultivadas en Turquía y Marruecos, en el alcance de ISO 9842:2024 para el aceite esencial de rosa de Damasco. Ese documento sirve para evaluar características del aceite como materia prima. La pregunta que hacemos a un perfume terminado es diferente: interesa saber qué impresión produce al lado de otros ingredientes. Una persona puede preferir la rosa más ligera de las tres tiras aun cuando en el perfume que usa todos los días le guste la rosa más oscura. Cambian la mezcla y la situación en que la va a oler.",
+          "Piensa en qué preguntarías si la muestra te interesara. En vez de pedir simplemente «rosa búlgara», pide qué tipo de material te entregaron, en qué dilución se ofrece para oler y si la ficha identifica el lote. Esas preguntas se pueden repetir con cualquier procedencia y hacen comparables las siguientes pruebas."
+        ],
+        "sources": [
+          "rose"
+        ]
+      },
+      {
+        "id": "capitulo-2",
+        "label": "Turquía",
+        "heading": "Turquía y la forma de comparar",
+        "body": [
+          "Con un aceite turco frente al búlgaro, resulta tentador declarar que uno es más fresco o más herbal por su país. Las tiras permiten comparar dos productos concretos. Para atribuir la diferencia al lugar habría que controlar otras variables, desde el material vegetal hasta el manejo del lote. Si una muestra está más concentrada, su intensidad al comienzo puede ocupar toda la atención y hacerte pasar por alto una semejanza en el fondo. Esto importa incluso cuando las dos fichas usan el mismo nombre botánico.",
+          "En una comparación doméstica es más útil escribir «en esta tira se siente primero lo verde» que tratar de adivinar el origen con los ojos cerrados. Etiqueta las muestras y cambia su posición antes de volver a oler. Si recuerdas que la de la derecha era tu favorita, pide a alguien que las intercambie. Así descubres si puedes reconocer la impresión sin ayuda de la expectativa. Es una práctica de observación con muestras comerciales preparadas para oler, y cada nota que tomes vale para la prueba concreta que realizaste.",
+          "También ayuda guardar la fecha de la prueba. Si dos tiras te resultaron parecidas, una nota con el origen, el tipo de extracto y cómo se preparó la muestra será más informativa al volver a la perfumería que tratar de recordar cuál tenía un borde más verde."
+        ],
+        "sources": [
+          "rose"
+        ]
+      },
+      {
+        "id": "capitulo-3",
+        "label": "Marruecos",
+        "heading": "Marruecos y el contexto de la mezcla",
+        "body": [
+          "Al llegar a la tercera muestra, retoma la pregunta anterior. ¿Qué dato describe el lugar y qué dato describe lo que tienes en el papel? Marruecos es una de las procedencias cubiertas por el estándar del aceite. Una fragancia comercial puede mencionar el país sin decir cuánto del perfil olfativo proviene de ese aceite. A veces la rosa de la descripción se percibe con claridad y otras queda integrada con maderas, frutas o resinas. Para entender esa diferencia puedes comparar el producto terminado con otra fragancia de rosa, sin atribuirle una fórmula que la marca no publica.",
+          "Prueba dos escenas imaginarias. En la primera, un acorde de rosa y cítrico desarrolla la sensación de un ramo abierto junto a una ventana. En la segunda, una rosa con madera y un dulzor oscuro recuerda una tela que acaba de salir de un baúl. La palabra «rosa» encaja en ambas. Quizá el cambio que más te interesa aparece pasados unos minutos, cuando baja la impresión de la salida. Al anotarlo, separa el momento, el soporte y lo que oliste. Tu comparación será más útil que una etiqueta como «rosa de clima cálido»."
+        ],
+        "sources": [
+          "rose"
+        ]
+      },
+      {
+        "id": "capitulo-4",
+        "label": "Dos extractos",
+        "heading": "Aceite y absoluto en la misma mesa",
+        "body": [
+          "El aceite esencial de rosa se obtiene por destilación. Un absoluto sigue una ruta de extracción diferente, en la que interviene un disolvente para recuperar componentes de la flor y después se procesa el extracto. Esa diferencia de método puede influir en la impresión que llega al papel. ISO 9842:2024 trata el aceite especificado por el documento. Consultarlo para leer un absoluto como si fuera el mismo material llevaría a formular preguntas equivocadas. Busca primero el nombre técnico de la muestra y luego consulta las características que le correspondan.",
+          "Si tienes acceso a muestras de los dos tipos, empieza con una pregunta modesta. ¿Cuál te recuerda más al pétalo que reconoces y cuál te llama la atención por otra faceta? Describe lo que pasa al aire libre o en el ambiente donde pruebes, con la misma distancia y en momentos parecidos. Al elegir una fragancia de rosa, guarda el nombre completo de la versión que probaste y una frase sobre lo que te gustaría recuperar. Puedes volver a esa frase incluso si la próxima fragancia contiene varios tipos de rosa, o una impresión floral construida como acorde."
+        ],
+        "sources": [
+          "rose"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "rose",
+        "label": "ISO 9842:2024 · Aceite esencial de rosa de Damasco",
+        "href": "https://www.iso.org/cms/live/live/en/sites/isoorg/contents/data/standard/08/68/86897.html"
+      },
+      {
+        "id": "grasse",
+        "label": "Ciudad de Grasse · Patrimonio inmaterial",
+        "href": "https://www.ville-grasse.fr/label-unesco/"
+      }
+    ],
+    "nextGuide": {
+      "slug": "azahar-neroli",
+      "description": "Compara el caso de la rosa con el azahar. Verás por qué el nombre de la flor y el del ingrediente pueden separar caminos."
+    }
+  }
+}

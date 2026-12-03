@@ -1,0 +1,24 @@
+---
+import type { Guide, GuideChapter } from '../../lib/guides';
+import ChapterText from './ChapterText.astro';
+
+interface Props {
+  chapter: GuideChapter;
+  sources: Guide['content']['sources'];
+  layout?: 'text' | 'image-left' | 'image-right' | 'wide' | 'band' | 'column';
+}
+
+const { chapter, sources, layout = 'text' } = Astro.props;
+---
+<section
+  class:list={['guide-chapter', 'editorial-chapter', `editorial-chapter--${layout}`]}
+  id={chapter.id}
+  aria-labelledby={`titulo-${chapter.id}`}
+  data-editorial-chapter
+>
+  <div class="editorial-chapter-copy">
+    <h2 id={`titulo-${chapter.id}`}>{chapter.heading}</h2>
+    <ChapterText {chapter} {sources} />
+  </div>
+  {Astro.slots.has('default') && <div class="editorial-chapter-detail"><slot /></div>}
+</section>
