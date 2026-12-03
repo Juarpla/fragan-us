@@ -40,10 +40,12 @@ Combina morphing entre trazados compatibles, dibujo de líneas, movimiento sutil
 
 ## Creación de imágenes editoriales
 
-Prepara la portada y las imágenes interiores que ayuden a contar la historia. Define motivo, encuadre, iluminación, paleta y recorte por imagen. Revisa visualmente los archivos generados y documenta el proveedor y el prompt en `content/guias/media/provenance.json`, siguiendo los registros existentes. Usa texto alternativo descriptivo y prepara las variantes WebP de 640 y 1280 px para R2. Dibuja los tres tipos de SVG interactivo en código para controlarlos durante la lectura.
+Prepara una portada original y las imágenes interiores que ayuden a contar la historia. Define motivo, encuadre, iluminación, paleta y recorte por imagen. Revisa visualmente los archivos generados y documenta el proveedor y el prompt en `content/guias/media/provenance.json`, siguiendo los registros existentes. Usa texto alternativo descriptivo.
+
+**Publica todas las imágenes rasterizadas de las guías exclusivamente en WebP.** Aplica esta regla a portadas, imágenes interiores y miniaturas, tanto en encargos manuales como en GitHub Actions. Convierte los originales al formato WebP antes de subirlos a R2. Prepara las variantes de 640 y 1280 px y verifica su formato real, sus dimensiones y que las URL publicadas sirvan `image/webp`. Conserva en SVG los gráficos vectoriales interactivos para mantener sus controles y animaciones.
 
 - **Encargo manual.** Genera primero con la herramienta de imágenes que tenga disponible el agente de turno. Si su entorno carece de esa capacidad o la herramienta no puede completar el encargo, recurre a Agnes con `AGNES_API_KEY` del entorno autorizado. Para generar una imagen editorial horizontal 3:2 desde el repositorio, usa `node scripts/refresh-guides.mjs --cover <brief.txt> <directorio-nuevo>`. El comando entrega dos WebP locales. Si la clave solo existe como secreto de GitHub, sigue usando ese entorno para la renovación semanal y pide acceso mediante un canal seguro si la generación manual sigue pendiente. Mantén la clave fuera de archivos versionados y de la salida del comando.
-- **GitHub Actions.** La renovación semanal usa Agnes para la entradilla y la portada. Un briefing por tema especifica qué imagen generar, con su encuadre y recorte, para que el agente que implemente la guía pueda producirla con el proveedor disponible.
+- **GitHub Actions.** El domingo a las 7 p. m. de Lima, el flujo toma la guía publicada con la revisión más antigua, dando prioridad a las que todavía esperan su primera renovación. Agnes genera una entradilla, una portada y su texto alternativo. El flujo convierte la portada a WebP de 640 y 1280 px y publica una revisión por semana en la misma URL. Usa el modo manual por tema para preparar un briefing que describa las imágenes y los SVG del futuro artículo.
 
 ## Entrega y revisión
 
