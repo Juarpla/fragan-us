@@ -2,6 +2,8 @@
 
 Cada guía es un reportaje con una puesta en escena propia. Comparte con la tienda la tipografía, el lenguaje en español del Perú y una forma clara de navegar. Diseña el movimiento a partir de la pregunta que contesta el artículo. Entrega el texto como datos y la puesta en escena como un componente Astro exclusivo del artículo.
 
+Al preparar una guía nueva o una revisión editorial de una publicada, aplica [Guía Maker](../../.agents/skills/guia-maker/SKILL.md). Ahí se definen las tres interacciones obligatorias y sus pruebas de lectura en escritorio, móvil y con movimiento reducido.
+
 ## Referencias y cómo aplicarlas
 
 ### Shopify Editions, Winter ’26 · Finance

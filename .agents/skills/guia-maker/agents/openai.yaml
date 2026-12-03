@@ -1,0 +1,4 @@
+interface:
+  display_name: "Guía Maker"
+  short_description: "Crea guías de perfumes con SVG y scrollytelling"
+  default_prompt: "Usa $guia-maker para crear o actualizar una guía de Fraganus sobre este tema."

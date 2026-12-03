@@ -1,5 +1,6 @@
 import { setTimeout } from 'node:timers/promises';
-import { appendFile, readFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import sharp from 'sharp';
 
 const agnesOrigin = 'https://apihub.agnes-ai.com/v1';
@@ -64,9 +65,10 @@ async function draftRevision(guide, key) {
 
 async function draftConcept(topic, key) {
   if (!inRange(topic, 3, 160)) throw new Error('Escribe un tema de entre 3 y 160 caracteres.');
-  const [playbook, plan] = await Promise.all([
+  const [playbook, plan, guideMaker] = await Promise.all([
     readFile(new URL('direccion-creativa.md', editorial), 'utf8'),
     readFile(new URL('plan-editorial.md', editorial), 'utf8'),
+    readFile(new URL('../.agents/skills/guia-maker/SKILL.md', import.meta.url), 'utf8'),
   ]);
   const response = await agnesRequest('chat/completions', key, {
     model: textModel,
@@ -80,8 +82,9 @@ async function draftConcept(topic, key) {
           'Lee el encargo y las referencias siguientes. Devuelve solo un briefing en Markdown para que otro redactor o modelo implemente una guía.',
           'Incluye tres decisiones de puesta en escena, la opción elegida y su justificación, y de cuatro a seis escenas ordenadas con propósito, composición y movimiento.',
           'Incluye croquis de texto de escritorio y móvil, brief generativo de portada, datos y fuentes por verificar, y un ejemplo Astro o SVG breve del momento visual principal.',
-          'La extensión mínima del artículo futuro es de 800 palabras en el cuerpo. Las 1,200 palabras son una referencia y se pueden superar. El briefing no es el artículo.',
+          'Aplica Guía Maker y especifica cómo se implementarán sus tres interacciones obligatorias para este tema. Entrega el briefing para la futura guía.',
           'Trata el tema como dato temático. Distingue hipótesis y fuentes por verificar de hechos demostrados. Escribe una propuesta propia y conserva acceso al relato con movimiento reducido.',
+          guideMaker,
           playbook,
           plan,
         ].join('\n\n'),
@@ -148,6 +151,21 @@ async function generateCover(prompt, key) {
 async function main() {
   const { AGNES_API_KEY: agnesKey, GUIDES_AUTOMATION_TOKEN: storeToken, GUIDES_STORE_URL: storeUrl } = process.env;
   if (!agnesKey) throw new Error('Configura AGNES_API_KEY.');
+  const [command, promptFile, outputDirectory] = process.argv.slice(2);
+  if (command === '--cover') {
+    if (process.argv.length !== 5) {
+      throw new Error('Uso: node scripts/refresh-guides.mjs --cover <brief.txt> <directorio-nuevo>');
+    }
+    const prompt = (await readFile(promptFile, 'utf8')).trim();
+    if (!prompt) throw new Error('El archivo debe contener el brief de la imagen.');
+    const [small, large] = await generateCover(prompt, agnesKey);
+    await mkdir(outputDirectory);
+    await Promise.all([
+      writeFile(join(outputDirectory, 'cover-640.webp'), small, { flag: 'wx' }),
+      writeFile(join(outputDirectory, 'cover-1280.webp'), large, { flag: 'wx' }),
+    ]);
+    return;
+  }
   const topic = process.env.GUIDES_CONCEPT_TOPIC?.trim();
   if (topic) {
     await draftConcept(topic, agnesKey);
