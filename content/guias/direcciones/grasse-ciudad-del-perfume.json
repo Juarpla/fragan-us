@@ -1,4 +1,79 @@
 {
   "cover": "Paisaje editorial desde un cultivo provenzal de flores, un taller de piedra al fondo y luz oblicua, azul lavanda y caliza, sin falsificar una fotografía documental. Distribuye los elementos a lo ancho y mantén lo esencial cerca del eje horizontal para que el panorama se reconozca al recortarlo.",
-  "story": "La portada panorámica da paso a talleres. Una ilustración conecta oficio agrícola, manejo de materias y composición. La cronología registra inventario y reconocimiento sin simplificar la historia del lugar."
+  "story": "La portada panorámica da paso a talleres. Una ilustración conecta oficio agrícola, manejo de materias y composición. La cronología registra inventario y reconocimiento sin simplificar la historia del lugar.",
+  "interactive": {
+    "title": "Del cultivo al oficio",
+    "composition": "rise",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "flower",
+        "caption": "El recorrido comienza con el cultivo de las plantas aromáticas."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "still",
+        "caption": "El taller transforma las materias primas en materiales para componer."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "layers",
+        "caption": "En la composición, la proporción cambia el papel de cada material."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "archive",
+        "caption": "Los tres saberes se mantienen vivos al practicarse y transmitirse."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "flower",
+          "field"
+        ],
+        [
+          "guidebook"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "still",
+          "strips"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "layers",
+          "strips"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "archive",
+          "check"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "rosa centifolia",
+        "illustration": "flower",
+        "explanation": "Una de las plantas asociadas al cultivo perfumero de Grasse. Sigue la flor desde el terreno hasta el taller."
+      },
+      {
+        "chapter": "capitulo-2",
+        "phrase": "materias primas naturales",
+        "illustration": "still",
+        "explanation": "Materiales naturales que pueden pasar por distintas preparaciones antes de llegar a la mesa de composición."
+      },
+      {
+        "chapter": "capitulo-4",
+        "phrase": "inscripción de 2018",
+        "illustration": "archive",
+        "explanation": "Reconocimiento de la UNESCO a los saberes de cultivo, procesamiento y composición del Pays de Grasse."
+      }
+    ]
+  }
 }

@@ -1,4 +1,83 @@
 {
   "cover": "Escena editorial de tres objetos sobre una consola, cuaderno de trabajo, llaves y caja de regalo con cinta morada, frasco sin marca, luz de tarde. Centra el motivo para que se pueda recortar la imagen en la columna izquierda sin tapar detalles importantes.",
-  "story": "Tres escenas funcionan como decisiones de uso. Una franja final lleva las preguntas sobre lugar, compañía y preferencias al momento de comprar o regalar."
+  "story": "Tres escenas funcionan como decisiones de uso. Una franja final lleva las preguntas sobre lugar, compañía y preferencias al momento de comprar o regalar.",
+  "interactive": {
+    "title": "La elección cambia de escenario",
+    "composition": "compare",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "door",
+        "caption": "Para la oficina, empieza por las reglas del lugar y lo que percibes de cerca."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "table",
+        "caption": "Para una salida, piensa en los distintos ambientes del trayecto."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "gift",
+        "caption": "Para un regalo, busca pistas del gusto y confirma la versión."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "check",
+        "caption": "Cierra la elección con una muestra o un uso que puedas observar."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "door",
+          "note"
+        ],
+        [
+          "notebook"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "table",
+          "pin"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "gift",
+          "tag"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "check",
+          "strips"
+        ],
+        [
+          "cabinet",
+          "bottle"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "política sobre fragancias",
+        "illustration": "note",
+        "explanation": "Regla del lugar sobre el uso de fragancias. Revísala antes de decidir si usarás perfume en la oficina."
+      },
+      {
+        "chapter": "capitulo-1",
+        "phrase": "al aire libre",
+        "illustration": "pin",
+        "explanation": "Un entorno abierto cambia la forma de percibir el perfume respecto a una mesa o un vehículo cerrado."
+      },
+      {
+        "chapter": "capitulo-3",
+        "phrase": "la versión",
+        "illustration": "tag",
+        "explanation": "El nombre completo de la fragancia y su presentación ayudan a identificar el regalo que la persona realmente busca."
+      }
+    ]
+  }
 }

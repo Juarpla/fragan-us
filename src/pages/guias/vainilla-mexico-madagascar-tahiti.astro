@@ -1,5 +1,6 @@
 ---
 import GuideArticle from '../../components/guides/GuideArticle.astro';
+import GuideScrubScene from '../../components/guides/GuideScrubScene.astro';
 import EditorialCover from '../../components/guides/EditorialCover.astro';
 import EditorialChapter from '../../components/guides/EditorialChapter.astro';
 import EditorialDiagram from '../../components/guides/EditorialDiagram.astro';
@@ -28,6 +29,7 @@ const { chapters, sources } = guide?.content ?? { chapters: [], sources: [] };
           </EditorialDiagram>
           </EditorialChapter>
     </div>
+    <GuideScrubScene {guide} />
     {next && <RelatedReading reading={next} />}
     <DrawOnScroll />
   </div>}

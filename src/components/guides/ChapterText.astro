@@ -1,6 +1,8 @@
 ---
 import GuideImage from '../GuideImage.astro';
+import GuideMotif from './GuideMotif.astro';
 import type { Guide, GuideChapter } from '../../lib/guides';
+import { guideVisuals, illustrateParagraph } from '../../lib/guide-visuals';
 
 interface Props {
   chapter: GuideChapter;
@@ -9,8 +11,26 @@ interface Props {
 
 const { chapter, sources } = Astro.props;
 const chapterSources = chapter.sources?.flatMap(id => sources.filter(source => source.id === id));
+const slug = Astro.url.pathname.split('/').filter(Boolean).at(-1) ?? '';
+const visuals = guideVisuals(slug);
+const terms = visuals?.terms.filter(term => term.chapter === chapter.id) ?? [];
+const paragraphs = chapter.body.map(paragraph => illustrateParagraph(paragraph, terms));
+const pairs = Array.from({ length: Math.ceil(paragraphs.length / 2) }, (_, index) => ({
+  paragraphs: paragraphs.slice(index * 2, index * 2 + 2),
+  marks: visuals?.illustrations[chapter.id]?.[index],
+}));
 ---
-{chapter.body.map(paragraph => <p class="guide-paragraph">{paragraph}</p>)}
+{pairs.map(({ paragraphs, marks }, group) => <div class="guide-paragraph-pair" data-guide-pair>
+  {marks && <svg class:list={['guide-pair-drawing', { 'guide-pair-drawing--double': marks.length > 1 }]} viewBox="0 0 112 84" width="112" height="84" aria-hidden="true" focusable="false">
+    <ellipse class="guide-pair-silhouette" cx="57" cy="42" rx={marks.length > 1 ? 52.6 : 43.7} ry="38.6" />
+    <g transform={marks.length > 1 ? 'translate(17 18)' : 'translate(31 15) scale(1.04)'}><GuideMotif name={marks[0]} /></g>
+    {marks[1] && <g class="guide-pair-counterpoint" transform="translate(66 31) scale(.7)"><GuideMotif name={marks[1]} /></g>}
+  </svg>}
+  {paragraphs.map((parts, paragraph) => <p class="guide-paragraph">{parts.map(({ text, term }, part) => {
+    const id = `term-${chapter.id}-${group}-${paragraph}-${part}`;
+    return term ? <><button class="guide-term" type="button" popovertarget={id} aria-describedby={`${id}-definition`} aria-expanded="false" data-guide-term>{text}</button><span class="guide-term-popup" id={id} popover="manual" data-guide-term-popup><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><GuideMotif name={term.illustration} /></svg><span id={`${id}-definition`}><strong>{text}</strong><span>{term.explanation}</span></span></span></> : text;
+  })}</p>)}
+</div>)}
 {chapter.image && <figure>
   <GuideImage imageKey={chapter.image.key} alt={chapter.image.alt} sizes="(max-width: 760px) calc(100vw - 32px), 650px" />
   <figcaption>Ilustración editorial generada para Fraganus.</figcaption>

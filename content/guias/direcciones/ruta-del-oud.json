@@ -1,4 +1,80 @@
 {
   "cover": "Macro editorial de un corte irregular de madera de agar con vetas oscuras, virutas sobre lino y una gota ámbar en vidrio de laboratorio, luz lateral, castaño y ciruela, fotografía realista. Reserva el centro del medio derecho como foco y admite un recorte vertical moderado en escritorio.",
-  "story": "Un corte transversal permanece a la vista. La veta se enfatiza al leer qué produce la resina y la figura termina en una gota que lleva a comparar madera, aceite y acorde."
+  "story": "Un corte transversal permanece a la vista. La veta se enfatiza al leer qué produce la resina y la figura termina en una gota que lleva a comparar madera, aceite y acorde.",
+  "interactive": {
+    "title": "El oud de la madera a la ficha",
+    "composition": "rise",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "wood",
+        "caption": "Busca las zonas del tronco donde se ha acumulado resina."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "strips",
+        "caption": "Compara un trozo de madera identificado con la impresión de una tira perfumada."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "still",
+        "caption": "La destilación permite pasar de la madera a un aceite aromático."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "tag",
+        "caption": "Lee la ficha para saber si habla de un material, un origen o un acorde."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "wood",
+          "resin"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "wood",
+          "strips"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "still",
+          "droplet"
+        ],
+        [
+          "burner",
+          "vial"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "tag",
+          "archive"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "madera de agar",
+        "illustration": "wood",
+        "explanation": "Madera donde se ha acumulado resina aromática en determinadas zonas del tronco."
+      },
+      {
+        "chapter": "capitulo-3",
+        "phrase": "destilación",
+        "illustration": "still",
+        "explanation": "Procedimiento que permite obtener aceite a partir de la madera de agar."
+      },
+      {
+        "chapter": "capitulo-1",
+        "phrase": "CITES",
+        "illustration": "archive",
+        "explanation": "Convención que reúne información para el comercio internacional de especies y productos sujetos a sus reglas."
+      }
+    ]
+  }
 }

@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import { guideImage, type Guide } from '../../lib/guides';
 import { publicStoreOrigin } from '../../lib/runtime';
 import '../../styles/guides.css';
+import '../../styles/guide-interactions.css';
 
 interface Props {
   guide?: Guide | null;
@@ -40,3 +41,7 @@ if (!guide) Astro.response.status = 404;
     <h1 class="inner-title">Guía no encontrada</h1><a class="button secondary" href="/guias">Volver a Guías</a>
   </section>}
 </Base>
+
+<script>
+  import '../../scripts/guide-interactions';
+</script>

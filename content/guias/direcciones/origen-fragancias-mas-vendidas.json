@@ -1,4 +1,89 @@
 {
   "story": "Atlas editorial. Alterna la lectura con cuatro paradas geográficas y un mapa que actualiza la ruta al entrar cada capítulo. Los lugares corresponden a historias de casas e ingredientes.",
-  "cover": "Bodegón en tonos papel, miel y ciruela apagada. Frasco de perfume sin marca sobre un mapa de aspecto histórico, con una pista material como un cítrico. El motivo principal debe estar algo a la derecha y mantenerse claro en recorte 3:2."
+  "cover": "Bodegón en tonos papel, miel y ciruela apagada. Frasco de perfume sin marca sobre un mapa de aspecto histórico, con una pista material como un cítrico. El motivo principal debe estar algo a la derecha y mantenerse claro en recorte 3:2.",
+  "interactive": {
+    "title": "Cuatro paradas del atlas olfativo",
+    "composition": "route",
+    "scenes": [
+      {
+        "chapter": "paris",
+        "illustration": "city",
+        "caption": "París cuenta el origen de una casa, Dior, a través de su dirección histórica."
+      },
+      {
+        "chapter": "calabria",
+        "illustration": "citrus",
+        "caption": "Calabria cambia la escala del mapa y sigue la bergamota citada en una ficha."
+      },
+      {
+        "chapter": "marruecos",
+        "illustration": "flower",
+        "caption": "Marruecos añade otra pista de materia prima en el recorrido de Libre."
+      },
+      {
+        "chapter": "milan",
+        "illustration": "tag",
+        "caption": "Milán cierra el viaje con Prada y la distinción entre marca y fabricación."
+      }
+    ],
+    "illustrations": {
+      "paris": [
+        [
+          "city",
+          "pin"
+        ],
+        [
+          "rank"
+        ]
+      ],
+      "calabria": [
+        [
+          "citrus",
+          "leaf"
+        ],
+        [
+          "strips"
+        ]
+      ],
+      "marruecos": [
+        [
+          "flower",
+          "leaf"
+        ],
+        [
+          "rank"
+        ]
+      ],
+      "milan": [
+        [
+          "city",
+          "tag"
+        ],
+        [
+          "map",
+          "archive"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "paris",
+        "phrase": "origen de la casa",
+        "illustration": "pin",
+        "explanation": "En el artículo, el origen de una casa, el de una materia prima y el lugar de fabricación se rastrean con pistas diferentes."
+      },
+      {
+        "chapter": "calabria",
+        "phrase": "bergamota de Reggio de Calabria",
+        "illustration": "citrus",
+        "explanation": "Cítrico cuyo origen Dior destaca en la ficha de Sauvage Eau de Toilette."
+      },
+      {
+        "chapter": "marruecos",
+        "phrase": "azahar",
+        "illustration": "flower",
+        "explanation": "Flor del naranjo que la ficha de Libre Eau de Parfum presenta junto a la lavanda."
+      }
+    ]
+  }
 }

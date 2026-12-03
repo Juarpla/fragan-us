@@ -1,0 +1,81 @@
+---
+import GuideMotif from './GuideMotif.astro';
+import type { Guide } from '../../lib/guides';
+import { guideVisuals } from '../../lib/guide-visuals';
+
+interface Props { guide: Guide }
+const { guide } = Astro.props;
+const direction = guideVisuals(guide.slug);
+const paths = {
+  branch: 'M24 151h71m0 0c37 0 22-60 67-60h243m-310 60c37 0 22 60 67 60h243',
+  compare: 'M36 88h408M36 191h408M240 56v167',
+  level: 'M26 58v167h425m-422-45h419m-419-50h419m-419-50h419',
+  rise: 'M36 217h93v-39h92v-46h94V86h128',
+  route: 'M25 208q51-10 64-69t68-53 64 52 58 16 57-59 119-10m-351 95q50 19 76 5t76 6',
+  split: 'M36 137h100q37 0 53-32t63-32h190M136 137q37 0 53 32t63 32h190',
+  steady: 'M35 210h410M52 224h376m-328-23v18m92-18v18m96-18v18m92-18v18',
+  terrain: 'M12 197q30-30 70-10t65-20l71-83 36 46 33-30 62 81q22 31 41-6t77-6',
+  track: 'M28 134h424m-372-15v30m104-30v30m111-30v30m105-30v30',
+};
+const positions = {
+  branch: [[104, 138], [192, 91], [306, 184], [380, 133]],
+  compare: [[110, 130], [200, 90], [294, 162], [367, 126]],
+  level: [[93, 176], [175, 143], [240, 114], [305, 91], [383, 117]],
+  rise: [[96, 183], [184, 145], [276, 117], [373, 89]],
+  route: [[98, 130], [184, 99], [283, 154], [374, 100]],
+  split: [[100, 136], [199, 90], [301, 176], [382, 136]],
+  steady: [[98, 121], [190, 111], [287, 133], [380, 121]],
+  terrain: [[89, 147], [217, 102], [314, 132], [392, 153]],
+  track: [[91, 133], [188, 115], [295, 147], [390, 133]],
+};
+const layout = direction?.composition ?? 'steady';
+const scenes = direction?.scenes.flatMap(scene => {
+  const chapter = guide.content.chapters.find(chapter => chapter.id === scene.chapter);
+  return chapter ? [{ ...scene, heading: chapter.heading, label: chapter.label ?? chapter.place }] : [];
+}) ?? [];
+const points = positions[layout];
+const frames = scenes.map((_, index) => {
+  const progress = index / Math.max(1, scenes.length - 1) * (points.length - 1);
+  const start = Math.floor(progress);
+  return points[start].map((value, axis) => value + (points[Math.ceil(progress)][axis] - value) * (progress - start));
+});
+const [x, y] = points[0];
+---
+{direction && scenes.length >= 3 && <section
+  class:list={['guide-scrub', `guide-scrub--${layout}`]}
+  id="recorrido-ilustrado"
+  aria-labelledby="recorrido-ilustrado-titulo"
+  data-guide-scrub
+>
+  <h2 id="recorrido-ilustrado-titulo">{direction.title}</h2>
+  <div class="guide-scrub-layout">
+    <div class="guide-scrub-visual" data-guide-visual aria-hidden="true">
+      <svg viewBox="0 0 480 270" width="480" height="270" focusable="false">
+        <path class="guide-scrub-context" d={paths[layout]} />
+        <path class="guide-scrub-thread" d={`M20 160C55 160 70 ${y} ${x} ${y}S410 160 460 160`} data-guide-thread />
+        {frames.slice(0, scenes.length).map(([cx, cy]) => <circle class="guide-scrub-stop" {cx} {cy} r="4" />)}
+        <g data-guide-frame transform={`translate(${x} ${y})`}>
+          <circle class="guide-scrub-lens" r="61" />
+          <circle class="guide-scrub-rim" r="69" />
+          {scenes.map(({ illustration }, index) => (
+            <g data-guide-shape={index} opacity={index === 0 ? 1 : 0} transform="translate(-46 -46) scale(1.92)">
+              <GuideMotif name={illustration} />
+            </g>
+          ))}
+        </g>
+        <path class="guide-scrub-baseline" pathLength="1" d="M27 245h426" />
+        <path class="guide-scrub-meter" pathLength="1" d="M27 245h426" data-guide-meter />
+      </svg>
+    </div>
+    <ol class="guide-scrub-steps">
+      {scenes.map(({ chapter, caption, illustration, heading, label }, index) => <li data-guide-step data-point={frames[index].join(',')}>
+        <svg class="guide-scrub-static" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><GuideMotif name={illustration} /></svg>
+        <div>
+          <h3>{layout === 'route' ? label ?? heading : heading}</h3>
+          <p>{caption}</p>
+          <a href={`#${chapter}`}>Ir al capítulo</a>
+        </div>
+      </li>)}
+    </ol>
+  </div>
+</section>}

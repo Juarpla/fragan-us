@@ -1,4 +1,80 @@
 {
   "cover": "Mitad izquierda cajón sombreado con frasco protegido, mitad derecha estuche de viaje dentro de equipaje abierto, tonos mica y azul ciruela, sin etiquetas. Distribuye los elementos a lo ancho y mantén lo esencial cerca del eje horizontal para que el panorama se reconozca al recortarlo.",
-  "story": "Dos espacios reconocibles organizan el recorrido. La primera escena identifica exposición en casa y la segunda usa un plano de equipaje para decidir qué empacar y revisar antes de viajar."
+  "story": "Dos espacios reconocibles organizan el recorrido. La primera escena identifica exposición en casa y la segunda usa un plano de equipaje para decidir qué empacar y revisar antes de viajar.",
+  "interactive": {
+    "title": "El recorrido de un frasco",
+    "composition": "steady",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "window",
+        "caption": "Empieza observando la luz que alcanza el tocador durante el día."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "cabinet",
+        "caption": "Guarda el frasco vertical en un espacio estable, como un armario o cajón."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "suitcase",
+        "caption": "Para el viaje, elige un formato que puedas asegurar dentro del equipaje."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "check",
+        "caption": "Antes de salir, revisa la capacidad del envase y las reglas de tu trayecto."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "window",
+          "box"
+        ],
+        [
+          "bottle",
+          "shield"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "cabinet",
+          "tag"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "suitcase",
+          "bottle"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "check",
+          "suitcase"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "tocador",
+        "illustration": "window",
+        "explanation": "La mesa donde te arreglas puede recibir luz directa en ciertos momentos del día. Obsérvala antes de elegir dónde guardar el frasco."
+      },
+      {
+        "chapter": "capitulo-1",
+        "phrase": "estante interior",
+        "illustration": "cabinet",
+        "explanation": "Una repisa dentro de un mueble facilita ordenar el perfume en un lugar estable y protegido."
+      },
+      {
+        "chapter": "capitulo-4",
+        "phrase": "bolsa transparente",
+        "illustration": "suitcase",
+        "explanation": "Tipo de bolsa que suelen pedir para llevar recipientes con líquidos en cabina. Revisa las condiciones del itinerario."
+      }
+    ]
+  }
 }

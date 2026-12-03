@@ -1,4 +1,80 @@
 {
   "cover": "Herbario editorial con vainas curadas apoyadas en tres pliegos de papel, flor de orquídea desenfocada, gamas castaño, crema y berenjena, sin etiquetas ni letras. Centra el motivo para que se pueda recortar la imagen en la columna izquierda sin tapar detalles importantes.",
-  "story": "Un herbario editorial pone las tres procedencias a la misma altura de lectura. El cierre cambia de escala y convierte los nombres de la etiqueta en observaciones que el lector puede comparar."
+  "story": "Un herbario editorial pone las tres procedencias a la misma altura de lectura. El cierre cambia de escala y convierte los nombres de la etiqueta en observaciones que el lector puede comparar.",
+  "interactive": {
+    "title": "De la vaina al acorde",
+    "composition": "branch",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "pod",
+        "caption": "México introduce la planta y la vaina antes del perfume."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "leaf",
+        "caption": "Madagascar permite seguir una procedencia dentro de la misma especie."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "flower",
+        "caption": "Tahití abre una comparación botánica y aromática con otro material."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "layers",
+        "caption": "En perfumería, una ficha puede referirse a la vaina, la vanillina o un acorde."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "pod",
+          "flower"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "pod",
+          "pin"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "flower",
+          "compare"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "pod",
+          "layers"
+        ],
+        [
+          "search",
+          "tag"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "Vanilla planifolia",
+        "illustration": "pod",
+        "explanation": "Especie de orquídea que sirve de punto de partida en la comparación entre vainas identificadas por origen."
+      },
+      {
+        "chapter": "capitulo-3",
+        "phrase": "Vanilla × tahitensis",
+        "illustration": "flower",
+        "explanation": "Nombre usado para identificar parte de las vainillas de Tahití analizadas en las fuentes del artículo."
+      },
+      {
+        "chapter": "capitulo-4",
+        "phrase": "vanillina",
+        "illustration": "layers",
+        "explanation": "Compuesto asociado al olor característico de la vainilla. Una vaina curada reúne además otros compuestos."
+      }
+    ]
+  }
 }

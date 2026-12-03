@@ -4,6 +4,7 @@ import GuideImage from '../../components/GuideImage.astro';
 import ChapterText from '../../components/guides/ChapterText.astro';
 
 import GuideArticle from '../../components/guides/GuideArticle.astro';
+import GuideScrubScene from '../../components/guides/GuideScrubScene.astro';
 import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
 import { getGuideStory } from '../../lib/guides';
 import { storeEnv } from '../../lib/runtime';
@@ -25,7 +26,10 @@ const exhibits: Record<string, string> = {
       <div class="exhibit-cover-copy">
         <h1>{guide.title}</h1>
         <p>{guide.description}</p>
-        <a class="button secondary" href={`#${chapters[0].id}`}>Entrar a la vitrina <ArrowDown size={17} aria-hidden="true" /></a>
+        <div class="guide-cover-actions">
+          <a class="button secondary" href={`#${chapters[0].id}`}>Entrar a la vitrina <ArrowDown size={17} aria-hidden="true" /></a>
+          <a class="guide-text-link guide-visual-jump" href="#recorrido-ilustrado">Ver recorrido ilustrado</a>
+        </div>
       </div>
     </header>
     <div class="exhibit-journey">
@@ -52,6 +56,7 @@ const exhibits: Record<string, string> = {
         </section>)}
       </div>
     </div>
+    <GuideScrubScene {guide} />
     {next && <aside class="exhibit-next">
       <p>{next.description}</p>
       <a class="guide-text-link" href={`/guias/${next.card.slug}`}>{next.card.title} <ArrowUpRight size={18} aria-hidden="true" /></a>

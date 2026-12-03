@@ -1,4 +1,80 @@
 {
   "cover": "Collage fotográfico de tres panoramas peruanos en franjas verticales sin bordes, costa árida frente al Pacífico, Andes y bosque tropical, color natural y consistente. Distribuye los elementos a lo ancho y mantén lo esencial cerca del eje horizontal para que el panorama se reconozca al recortarlo.",
-  "story": "Un corte de terreno sitúa las tres escenas. Los capítulos aparecen en terrazas desplazadas y cierran con las preguntas comunes sobre ambiente, ventilación y ocasión."
+  "story": "Un corte de terreno sitúa las tres escenas. Los capítulos aparecen en terrazas desplazadas y cierran con las preguntas comunes sobre ambiente, ventilación y ocasión.",
+  "interactive": {
+    "title": "Tres trayectos, tres condiciones",
+    "composition": "terrain",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "coast",
+        "caption": "En la costa, compara la calle con el interior donde pasarás el día."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "mountain",
+        "caption": "En la sierra, observa el contraste entre la mañana fría y el espacio interior."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "canopy",
+        "caption": "En la selva, toma en cuenta si hay movimiento de aire o aire acondicionado."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "vial",
+        "caption": "Repite la prueba en condiciones comparables y anota el lugar."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "coast",
+          "door"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "mountain",
+          "door"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "canopy",
+          "vent"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "map",
+          "notebook"
+        ],
+        [
+          "vial",
+          "compare"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-3",
+        "phrase": "ventilador",
+        "illustration": "vent",
+        "explanation": "Un flujo de aire cambia el entorno donde observas el aroma. Registra si la prueba fue en una terraza o en un espacio ventilado."
+      },
+      {
+        "chapter": "capitulo-4",
+        "phrase": "tipos de clima",
+        "illustration": "map",
+        "explanation": "Categorías de la clasificación climática de SENAMHI. Costa, sierra y selva reúnen situaciones mucho más diversas."
+      },
+      {
+        "chapter": "capitulo-4",
+        "phrase": "prueba de viaje",
+        "illustration": "vial",
+        "explanation": "Comparación de muestras en situaciones similares durante un trayecto. Anota la temperatura y si estabas dentro o fuera."
+      }
+    ]
+  }
 }

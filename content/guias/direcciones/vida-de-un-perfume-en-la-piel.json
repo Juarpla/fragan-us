@@ -1,4 +1,83 @@
 {
   "cover": "Una tira olfativa de papel largo y una mano adulta con luz natural, fondo suave lila, retrato cercano centrado en el papel, sin texto. Reserva el centro del medio derecho como foco y admite un recorte vertical moderado en escritorio.",
-  "story": "Una tira olfativa fija las impresiones que cambian y se solapan. El último tramo convierte lo observado en una forma de registrar la prueba sin horarios universales."
+  "story": "Una tira olfativa fija las impresiones que cambian y se solapan. El último tramo convierte lo observado en una forma de registrar la prueba sin horarios universales.",
+  "interactive": {
+    "title": "Cómo cambia una impresión al oler de nuevo",
+    "composition": "track",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "citrus",
+        "caption": "Al principio, registra la impresión que aparece en la tira recién aplicada."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "flower",
+        "caption": "En la siguiente prueba, observa si cambió el énfasis de fruta a flores."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "wood",
+        "caption": "Vuelve al papel y a la piel para reconocer lo que persiste en cada soporte."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "notebook",
+        "caption": "Una ficha conserva la versión, el lugar de aplicación y el orden de las observaciones."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "citrus",
+          "strips"
+        ],
+        [
+          "wrist"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "flower",
+          "clock"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "wood",
+          "wrist"
+        ],
+        [
+          "compare",
+          "strips"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "notebook",
+          "check"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "tira recién aplicada",
+        "illustration": "strips",
+        "explanation": "Papel olfativo que acabas de perfumar. Permite registrar la primera impresión y volver después en condiciones comparables."
+      },
+      {
+        "chapter": "capitulo-2",
+        "phrase": "acorde floral",
+        "illustration": "flower",
+        "explanation": "Conjunto de impresiones que, al percibirse juntas, sugieren un motivo floral."
+      },
+      {
+        "chapter": "capitulo-3",
+        "phrase": "fondo",
+        "illustration": "wood",
+        "explanation": "Lo que reconoces al volver a oler. Su percepción depende de la fragancia, el soporte y el contexto de prueba."
+      }
+    ]
+  }
 }

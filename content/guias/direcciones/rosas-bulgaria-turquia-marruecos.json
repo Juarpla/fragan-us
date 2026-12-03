@@ -1,4 +1,84 @@
 {
   "cover": "Pétalos de rosa damascena frescos con rocío sobre una mesa de selección y campo de rosales al fondo, rosado empolvado y verde oscuro, luz de mañana. Centra el motivo para que se pueda recortar la imagen en la columna izquierda sin tapar detalles importantes.",
-  "story": "La comparación cambia de lado a medida que se viaja entre zonas de cultivo y termina en un diagrama que une materia y método. La procedencia se mantiene en la lectura junto al tipo de extracto."
+  "story": "La comparación cambia de lado a medida que se viaja entre zonas de cultivo y termina en un diagrama que une materia y método. La procedencia se mantiene en la lectura junto al tipo de extracto.",
+  "interactive": {
+    "title": "Tres muestras, una mesa de pruebas",
+    "composition": "compare",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "flower",
+        "caption": "Abre con una muestra de rosa de Damasco identificada como búlgara."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "strips",
+        "caption": "Pon la segunda muestra junto a la primera con el mismo método de prueba."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "leaf",
+        "caption": "Añade la muestra marroquí y registra origen, extracto y contexto por separado."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "fork",
+        "caption": "Al cierre, separa el aceite destilado del absoluto obtenido por extracción."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "flower",
+          "pin"
+        ],
+        [
+          "tag",
+          "vial"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "strips",
+          "compare"
+        ],
+        [
+          "clock",
+          "tag"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "flower",
+          "layers"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "fork",
+          "still"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "rosa de Damasco",
+        "illustration": "flower",
+        "explanation": "La rosa de estas muestras. Para comparar el material necesitas también el tipo de extracto y la presentación."
+      },
+      {
+        "chapter": "capitulo-2",
+        "phrase": "aceite turco",
+        "illustration": "strips",
+        "explanation": "En el relato es una segunda muestra de aceite de rosa. Se prueba en condiciones comparables con la primera."
+      },
+      {
+        "chapter": "capitulo-4",
+        "phrase": "absoluto",
+        "illustration": "fork",
+        "explanation": "Extracto obtenido por una ruta distinta a la destilación del aceite esencial."
+      }
+    ]
+  }
 }

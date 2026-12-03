@@ -1,4 +1,83 @@
 {
   "cover": "Cuaderno abierto sin letras, tiras de papel olfativo ordenadas y dos pequeños viales de prueba, luz lateral realista, papel cálido con sombras lilas. Conserva los detalles principales en el centro para el recorte de la lámina y del índice.",
-  "story": "Los métodos se leen en orden de uso. El capítulo de registro incorpora una hoja visual y el cierre tiene verificaciones que se pueden marcar con teclado y sin JavaScript."
+  "story": "Los métodos se leen en orden de uso. El capítulo de registro incorpora una hoja visual y el cierre tiene verificaciones que se pueden marcar con teclado y sin JavaScript.",
+  "interactive": {
+    "title": "De la tira a la decisión",
+    "composition": "compare",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "strips",
+        "caption": "Pon cada fragancia en una tira identificada y registra la primera impresión."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "wrist",
+        "caption": "Prueba en piel las finalistas aptas para ese uso, siguiendo sus indicaciones."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "notebook",
+        "caption": "Anota qué percibiste al comienzo y qué recuerdas después."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "vial",
+        "caption": "Decide si te conviene una muestra, otro tamaño o una segunda visita."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "strips",
+          "tag"
+        ],
+        [
+          "compare"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "wrist",
+          "strips"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "notebook",
+          "clock"
+        ],
+        [
+          "tag",
+          "strips"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "vial",
+          "check"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "tiras",
+        "illustration": "strips",
+        "explanation": "Papeles para comparar fragancias de forma identificable. Escribe el nombre en cada tira antes de volver a oler."
+      },
+      {
+        "chapter": "capitulo-2",
+        "phrase": "en piel",
+        "illustration": "wrist",
+        "explanation": "Segunda fase de comparación. Usa una muestra apta y sigue las indicaciones del producto."
+      },
+      {
+        "chapter": "capitulo-4",
+        "phrase": "formato pequeño",
+        "illustration": "vial",
+        "explanation": "Una presentación de menor volumen puede darte más ocasiones para probar la fragancia antes de elegir un tamaño mayor."
+      }
+    ]
+  }
 }

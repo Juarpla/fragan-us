@@ -1,4 +1,83 @@
 {
   "cover": "Bodegón original de cáscara de cítrico, pétalo, madera y resina sobre una mesa de perfumista vista de arriba, terracota apagada y lila. Conserva los detalles principales en el centro para el recorte de la lámina y del índice.",
-  "story": "Una nota une dos caminos en un grafo de acordes. Se alterna texto con comparación de perfiles para enseñar por qué la nota destacada no basta para clasificar toda la fragancia."
+  "story": "Una nota une dos caminos en un grafo de acordes. Se alterna texto con comparación de perfiles para enseñar por qué la nota destacada no basta para clasificar toda la fragancia.",
+  "interactive": {
+    "title": "De una nota a una familia",
+    "composition": "branch",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "citrus",
+        "caption": "Una nota nombra algo que reconoces, como la bergamota."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "layers",
+        "caption": "Varias impresiones juntas pueden sugerir un motivo como el té."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "wheel",
+        "caption": "Una familia agrupa perfumes para orientarte en la búsqueda."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "compare",
+        "caption": "Dos perfumes pueden compartir una nota y diferir en su carácter general."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "citrus",
+          "layers"
+        ],
+        [
+          "notebook"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "layers",
+          "cup"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "wheel",
+          "flower"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "compare",
+          "citrus"
+        ],
+        [
+          "search",
+          "leaf"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "impresión reconocible",
+        "illustration": "citrus",
+        "explanation": "Una nota pone nombre a algo que percibes al oler, aunque esa impresión pueda construirse con varios ingredientes."
+      },
+      {
+        "chapter": "capitulo-2",
+        "phrase": "acorde",
+        "illustration": "layers",
+        "explanation": "Conjunto de impresiones que se perciben como una unidad, como la idea de té en un perfume."
+      },
+      {
+        "chapter": "capitulo-1",
+        "phrase": "familia",
+        "illustration": "wheel",
+        "explanation": "Categoría para explorar perfumes con afinidades olfativas. Una fragancia puede tener rasgos de más de una familia."
+      }
+    ]
+  }
 }

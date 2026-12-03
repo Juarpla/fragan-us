@@ -1,4 +1,102 @@
 {
   "story": "Vitrina de coleccionista. Una portada oscura lleva a fichas de exposición de boutique, lanzamiento histórico, remate y valoración de marca. El motivo de cada SVG identifica el tipo de cifra tratado.",
-  "cover": "Fotografía editorial de una vitrina con vidrio tallado y reflejos de ámbar sobre terciopelo ciruela. Sitúa la pieza principal en el tercio derecho para permitir texto claro superpuesto en el izquierdo. Usa luz cálida focal y conserva un centro legible en móvil."
+  "cover": "Fotografía editorial de una vitrina con vidrio tallado y reflejos de ámbar sobre terciopelo ciruela. Sitúa la pieza principal en el tercio derecho para permitir texto claro superpuesto en el izquierdo. Usa luz cálida focal y conserva un centro legible en móvil.",
+  "interactive": {
+    "title": "Cinco formas de leer un precio",
+    "composition": "level",
+    "scenes": [
+      {
+        "chapter": "boutique",
+        "illustration": "tag",
+        "caption": "Empieza por identificar si miras una etiqueta de boutique, un remate o una valoración."
+      },
+      {
+        "chapter": "edicion",
+        "illustration": "bottle",
+        "caption": "Una edición histórica pone precio a una presentación y a un momento concretos."
+      },
+      {
+        "chapter": "paris",
+        "illustration": "gavel",
+        "caption": "El resultado de un lote se interpreta con la documentación de la subasta."
+      },
+      {
+        "chapter": "dubai",
+        "illustration": "gem",
+        "caption": "Una fragancia convertida en pieza de joyería reúne perfume, frasco y pedestal."
+      },
+      {
+        "chapter": "comparar",
+        "illustration": "compare",
+        "caption": "Compara las cifras conservando el tipo de precio, la fecha y el tamaño."
+      }
+    ],
+    "illustrations": {
+      "boutique": [
+        [
+          "tag",
+          "bottle"
+        ],
+        [
+          "scale"
+        ]
+      ],
+      "edicion": [
+        [
+          "gem",
+          "bottle"
+        ],
+        [
+          "clock",
+          "tag"
+        ]
+      ],
+      "paris": [
+        [
+          "gavel",
+          "tag"
+        ],
+        [
+          "notebook",
+          "rank"
+        ]
+      ],
+      "dubai": [
+        [
+          "gem",
+          "display"
+        ],
+        [
+          "scale",
+          "bottle"
+        ]
+      ],
+      "comparar": [
+        [
+          "compare",
+          "check"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "paris",
+        "phrase": "precio sugerido",
+        "illustration": "tag",
+        "explanation": "Precio que comunica un fabricante para una presentación concreta. Puede llevar fecha y mercado propios."
+      },
+      {
+        "chapter": "paris",
+        "phrase": "número de lote",
+        "illustration": "gavel",
+        "explanation": "Identificador de un objeto en el catálogo de una subasta. Te ayuda a comprobar qué pieza correspondía a la cifra."
+      },
+      {
+        "chapter": "boutique",
+        "phrase": "valoración",
+        "illustration": "gem",
+        "explanation": "Estimación o cifra comunicada para una pieza. Se verifica por separado si hubo una venta y cuánto se pagó."
+      }
+    ]
+  }
 }

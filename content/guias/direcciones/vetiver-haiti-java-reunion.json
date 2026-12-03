@@ -1,4 +1,80 @@
 {
   "cover": "Sección realista de suelo bajo hierba vetiver mostrando su maraña de raíces profundas, textura de tierra cálida y luz verde arriba, estilo de museo botánico. Deja en la mitad izquierda un fondo de baja actividad para el título sobrepuesto en escritorio. El motivo debe seguir entero en móvil.",
-  "story": "El capítulo inicial lleva la mirada bajo el suelo. Las tres procedencias activan puntos del diagrama mientras la raíz queda en el centro, visible como la materia común."
+  "story": "El capítulo inicial lleva la mirada bajo el suelo. Las tres procedencias activan puntos del diagrama mientras la raíz queda en el centro, visible como la materia común.",
+  "interactive": {
+    "title": "Una raíz, tres procedencias",
+    "composition": "terrain",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "root",
+        "caption": "Desciende bajo el suelo para encontrar las raíces del vetiver."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "map",
+        "caption": "En Haití, sigue el caso de abastecimiento descrito por el proveedor."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "still",
+        "caption": "Para Java, comprueba el procesamiento y conserva el método de comparación."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "strips",
+        "caption": "Vuelve a las tiras de las tres procedencias y registra qué rasgo reconoces."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "root",
+          "field"
+        ],
+        [
+          "strips",
+          "scale"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "root",
+          "pin"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "still",
+          "compare"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "field",
+          "strips"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "raíces",
+        "illustration": "root",
+        "explanation": "Parte de la planta de vetiver usada para obtener el aceite del que habla la guía."
+      },
+      {
+        "chapter": "capitulo-2",
+        "phrase": "abastecimiento",
+        "illustration": "map",
+        "explanation": "Cadena que permite seguir un material hasta un proveedor y un lugar registrados en la documentación."
+      },
+      {
+        "chapter": "capitulo-3",
+        "phrase": "cromatografía",
+        "illustration": "still",
+        "explanation": "Técnica que separa componentes de una mezcla para poder examinarlos."
+      }
+    ]
+  }
 }

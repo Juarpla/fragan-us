@@ -24,9 +24,29 @@ const articles = await Promise.all(files.map(async file => {
     readFile(new URL(file, directions), 'utf8'),
     readFile(new URL(`${article.slug}.astro`, stories), 'utf8'),
   ]);
-  const { cover, story: concept } = JSON.parse(directionText);
+  const { cover, story: concept, interactive } = JSON.parse(directionText);
   if (![cover, concept, story].every(value => typeof value === 'string' && value.trim())) {
     throw new Error(`Falta la dirección creativa o la puesta en escena de ${article.slug}.`);
+  }
+  const chapters = article.content.chapters;
+  const scenes = interactive?.scenes;
+  if (!Array.isArray(scenes) || scenes.length < 3 || scenes.length > 5 ||
+    new Set(scenes.map(scene => scene.chapter)).size !== scenes.length ||
+    scenes.some(scene => !scene.caption?.trim() || !scene.illustration || !chapters.some(chapter => chapter.id === scene.chapter))) {
+    throw new Error(`${article.slug} debe tener entre 3 y 5 estados ilustrados vinculados con sus capítulos.`);
+  }
+  for (const chapter of chapters) {
+    const illustratedPairs = interactive.illustrations?.[chapter.id];
+    if (illustratedPairs?.length !== Math.ceil(chapter.body.length / 2) ||
+      illustratedPairs.some(marks => !Array.isArray(marks) || !marks.length || marks.length > 2)) {
+      throw new Error(`Faltan ilustraciones por cada par de párrafos de ${article.slug}#${chapter.id}.`);
+    }
+  }
+  if (!interactive.terms?.length || interactive.terms.some(({ chapter, phrase, illustration, explanation }) =>
+    !phrase?.trim() || !illustration || !explanation?.trim() ||
+    !chapters.find(item => item.id === chapter)?.body.some(paragraph =>
+      paragraph.toLocaleLowerCase('es').includes(phrase.toLocaleLowerCase('es'))))) {
+    throw new Error(`${article.slug} debe ilustrar términos que aparezcan en los párrafos de la guía.`);
   }
   console.log(`${article.slug}: ${words} palabras en el cuerpo`);
   return article;

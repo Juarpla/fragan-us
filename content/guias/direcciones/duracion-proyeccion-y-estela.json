@@ -1,4 +1,82 @@
 {
   "cover": "Una persona de espaldas cruza un ambiente aireado con cortinas, sombras suaves y un rastro de luz muy sutil, foto editorial, sin flechas ni texto. Deja en la mitad izquierda un fondo de baja actividad para el título sobrepuesto en escritorio. El motivo debe seguir entero en móvil.",
-  "story": "Tres escenas reordenan punto de aplicación, observador y recorrido. Los gráficos muestran qué pregunta responde cada observación. Al final, un registro reúne las tres sin mezclar medidas."
+  "story": "Tres escenas reordenan punto de aplicación, observador y recorrido. Los gráficos muestran qué pregunta responde cada observación. Al final, un registro reúne las tres sin mezclar medidas.",
+  "interactive": {
+    "title": "Tres maneras de notar un rastro",
+    "composition": "track",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "clock",
+        "caption": "Vuelve a la zona de aplicación para observar cuánto tiempo reconoces el olor."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "rings",
+        "caption": "Cambia la distancia para distinguir la proyección."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "wake",
+        "caption": "Observa el aire después del paso para identificar la estela."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "notebook",
+        "caption": "Registra lugar, momento y distancia para interpretar cada observación."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "clock",
+          "wrist"
+        ],
+        [
+          "notebook"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "rings",
+          "wrist"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "wake",
+          "door"
+        ],
+        [
+          "compare"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "notebook",
+          "layers"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "evaporación",
+        "illustration": "clock",
+        "explanation": "Paso de compuestos volátiles al aire. Los ingredientes de una mezcla pueden evaporarse a ritmos distintos."
+      },
+      {
+        "chapter": "capitulo-1",
+        "phrase": "a distancia",
+        "illustration": "rings",
+        "explanation": "La proyección se observa al intentar reconocer el olor a cierta distancia de la zona de aplicación."
+      },
+      {
+        "chapter": "capitulo-4",
+        "phrase": "adaptación olfativa",
+        "illustration": "nose",
+        "explanation": "La sensibilidad a un olor puede disminuir durante la exposición. Otra persona que acaba de llegar podría seguir percibiéndolo."
+      }
+    ]
+  }
 }

@@ -1,4 +1,80 @@
 {
   "cover": "Dos mitades de un bodegón editorial, corte sedoso de sándalo a un lado y papel olfativo entre vidrio esmerilado al otro, beige y malva. Reserva el centro del medio derecho como foco y admite un recorte vertical moderado en escritorio.",
-  "story": "Dos columnas contrastan una madera y una familia de materiales perfumísticos. Un puente visual reúne lo que aportan a un acorde, seguido de una escena de lectura de etiquetas."
+  "story": "Dos columnas contrastan una madera y una familia de materiales perfumísticos. Un puente visual reúne lo que aportan a un acorde, seguido de una escena de lectura de etiquetas.",
+  "interactive": {
+    "title": "Dos funciones en un acorde",
+    "composition": "split",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "wood",
+        "caption": "Empieza por la madera y distingue la especie de la impresión olfativa."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "nose",
+        "caption": "El almizcle reúne materiales e impresiones con historias diferentes."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "layers",
+        "caption": "En dos tiras se puede comparar qué aporta la madera y qué aporta el fondo suave."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "tag",
+        "caption": "Lee la ficha buscando el olor descrito, el material identificado y el efecto que percibes."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "wood",
+          "tag"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "nose",
+          "layers"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "strips",
+          "layers"
+        ],
+        [
+          "compare",
+          "wood"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "tag",
+          "search"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "sándalo",
+        "illustration": "wood",
+        "explanation": "En una ficha puede ser una impresión amaderada o el nombre de un material identificado con más precisión."
+      },
+      {
+        "chapter": "capitulo-2",
+        "phrase": "almizcle",
+        "illustration": "nose",
+        "explanation": "Nombre que agrupa impresiones y materiales con usos distintos en perfumería."
+      },
+      {
+        "chapter": "capitulo-3",
+        "phrase": "acorde",
+        "illustration": "layers",
+        "explanation": "Impresión conjunta. Una madera y un efecto almizclado pueden cumplir funciones diferentes dentro de la misma composición."
+      }
+    ]
+  }
 }

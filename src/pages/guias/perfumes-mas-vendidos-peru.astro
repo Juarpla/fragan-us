@@ -4,6 +4,7 @@ import GuideImage from '../../components/GuideImage.astro';
 import ChapterText from '../../components/guides/ChapterText.astro';
 import RelatedReading from '../../components/guides/RelatedReading.astro';
 import GuideArticle from '../../components/guides/GuideArticle.astro';
+import GuideScrubScene from '../../components/guides/GuideScrubScene.astro';
 import DrawOnScroll from '../../components/guides/DrawOnScroll.astro';
 import { getGuideStory } from '../../lib/guides';
 import { storeEnv } from '../../lib/runtime';
@@ -19,7 +20,10 @@ const measure = sector?.marketShare;
       <div class="peru-cover-copy">
         <h1>{guide.title}</h1>
         <p>{guide.description}</p>
-        <a class="guide-text-link" href={`#${channel.id}`}>Empezar la lectura <ArrowDown size={17} aria-hidden="true" /></a>
+        <div class="guide-cover-actions">
+          <a class="guide-text-link" href={`#${channel.id}`}>Empezar la lectura <ArrowDown size={17} aria-hidden="true" /></a>
+          <a class="guide-text-link guide-visual-jump" href="#recorrido-ilustrado">Ver recorrido ilustrado</a>
+        </div>
       </div>
       <GuideImage imageKey={guide.cover_key} alt={guide.cover_alt} sizes="(max-width: 760px) calc(100vw - 32px), 1280px" priority />
     </header>
@@ -54,6 +58,7 @@ const measure = sector?.marketShare;
       <h2 id={`titulo-${buying.id}`}>{buying.heading}</h2>
       <ChapterText chapter={buying} {sources} />
     </section>}
+    <GuideScrubScene {guide} />
     {next?.preview ? <aside class="peru-next" aria-labelledby="siguiente-guia">
       <header>
         <h2 id="siguiente-guia">{next.preview.heading}</h2>

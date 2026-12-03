@@ -1,4 +1,83 @@
 {
   "cover": "Rama realista de naranjo amargo con flores blancas y hojas verdes junto a un condensador de vidrio, marfil y verde hoja, estudio botánico sobrio. Conserva los detalles principales en el centro para el recorte de la lámina y del índice.",
-  "story": "Una rama se bifurca entre dos capítulos enfrentados. El diagrama vincula cada proceso con el material que obtiene. La última escena reúne esos resultados en la etiqueta de un perfume."
+  "story": "Una rama se bifurca entre dos capítulos enfrentados. El diagrama vincula cada proceso con el material que obtiene. La última escena reúne esos resultados en la etiqueta de un perfume.",
+  "interactive": {
+    "title": "De la flor a la etiqueta",
+    "composition": "split",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "flower",
+        "caption": "Todo empieza con la flor del naranjo amargo."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "still",
+        "caption": "El vapor lleva parte de su aroma al condensador y permite obtener neroli."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "droplet",
+        "caption": "La extracción con disolvente y el procesamiento posterior dan un absoluto de azahar."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "bottle",
+        "caption": "En la etiqueta, la palabra azahar también puede describir una impresión floral."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "azahar",
+          "leaf"
+        ],
+        [
+          "fork"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "still",
+          "droplet"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "vial",
+          "droplet"
+        ],
+        [
+          "strips",
+          "compare"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "bottle",
+          "tag"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "azahar",
+        "illustration": "flower",
+        "explanation": "Flor del naranjo. En esta guía seguimos la del naranjo amargo hasta dos extractos obtenidos por procedimientos diferentes."
+      },
+      {
+        "chapter": "capitulo-2",
+        "phrase": "destilación",
+        "illustration": "still",
+        "explanation": "El vapor arrastra compuestos aromáticos y se enfría para condensarse. En esta ruta se obtiene neroli."
+      },
+      {
+        "chapter": "capitulo-1",
+        "phrase": "absoluto",
+        "illustration": "vial",
+        "explanation": "Extracto que se obtiene tras procesar el material aromático extraído con un disolvente."
+      }
+    ]
+  }
 }

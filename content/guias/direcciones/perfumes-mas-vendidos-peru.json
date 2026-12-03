@@ -1,4 +1,91 @@
 {
   "story": "Reportaje visual. Una portada panorámica lleva a una cifra sectorial representada en un gráfico, un ranking de un canal identificado y consejos de compra. El epílogo enlaza con tres formas de leer un precio.",
-  "cover": "Fotografía editorial de la Costa Verde de Lima con un frasco sin marca en primer plano. Propón un horizonte ancho, detalle en el acantilado y un frasco en ciruela o violeta. Mantén el motivo entre el centro y el tercio derecho, y prevé un recorte panorámico alrededor de la mitad vertical."
+  "cover": "Fotografía editorial de la Costa Verde de Lima con un frasco sin marca en primer plano. Propón un horizonte ancho, detalle en el acantilado y un frasco en ciruela o violeta. Mantén el motivo entre el centro y el tercio derecho, y prevé un recorte panorámico alrededor de la mitad vertical.",
+  "interactive": {
+    "title": "Del listado a una compra en Perú",
+    "composition": "level",
+    "scenes": [
+      {
+        "chapter": "una-compra",
+        "illustration": "store",
+        "caption": "La tienda y la plataforma de internet dan señales sobre canales distintos."
+      },
+      {
+        "chapter": "mercado-peruano",
+        "illustration": "market",
+        "caption": "Las cifras sectoriales describen el mercado en su conjunto."
+      },
+      {
+        "chapter": "ranking-mercado-libre",
+        "illustration": "rank",
+        "caption": "El listado de Mercado Libre es una observación fechada de su propia categoría."
+      },
+      {
+        "chapter": "escoger",
+        "illustration": "box",
+        "caption": "Antes de comprar, compara versión, volumen y costo de envío."
+      }
+    ],
+    "illustrations": {
+      "una-compra": [
+        [
+          "store",
+          "market"
+        ],
+        [
+          "gift",
+          "search"
+        ]
+      ],
+      "mercado-peruano": [
+        [
+          "market",
+          "chart"
+        ],
+        [
+          "map"
+        ]
+      ],
+      "ranking-mercado-libre": [
+        [
+          "rank",
+          "clock"
+        ],
+        [
+          "rank",
+          "tag"
+        ]
+      ],
+      "escoger": [
+        [
+          "bottle",
+          "search"
+        ],
+        [
+          "box",
+          "scale"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "una-compra",
+        "phrase": "comercio electrónico",
+        "illustration": "market",
+        "explanation": "Venta a través de una plataforma digital. El orden visible corresponde al canal y al momento consultado."
+      },
+      {
+        "chapter": "ranking-mercado-libre",
+        "phrase": "posición",
+        "illustration": "rank",
+        "explanation": "Lugar que ocupaba una publicación en el listado observado en la fecha de consulta."
+      },
+      {
+        "chapter": "ranking-mercado-libre",
+        "phrase": "volumen",
+        "illustration": "scale",
+        "explanation": "Cantidad de perfume que contiene un frasco. Compara presentaciones equivalentes antes de comparar precios."
+      }
+    ]
+  }
 }

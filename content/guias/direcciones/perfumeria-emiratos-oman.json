@@ -1,4 +1,80 @@
 {
   "cover": "Bodegón de mesa con quemador árabe apagado, pequeños granos translúcidos de olíbano, aplicador de vidrio y atomizador contemporáneo, marrón y ciruela, sin humo abundante. Centra el motivo para que se pueda recortar la imagen en la columna izquierda sin tapar detalles importantes.",
-  "story": "Una mesa ilustrada conserva a la vista cuatro objetos al pasar del incienso al perfume personal. El cambio de objeto organiza las prácticas sin tratar a los dos países como una tradición homogénea."
+  "story": "Una mesa ilustrada conserva a la vista cuatro objetos al pasar del incienso al perfume personal. El cambio de objeto organiza las prácticas sin tratar a los dos países como una tradición homogénea.",
+  "interactive": {
+    "title": "Cuatro objetos de una mesa perfumada",
+    "composition": "steady",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "burner",
+        "caption": "El quemador sitúa el bakhoor en un espacio compartido."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "resin",
+        "caption": "Separa la resina de olíbano de la madera de agar para reconocer los materiales."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "vial",
+        "caption": "Un aplicador deposita el perfume en un punto concreto."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "spray",
+        "caption": "Un atomizador dispersa la fragancia. Lee la ficha y el modo de uso de esa presentación."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "burner",
+          "table"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "resin",
+          "wood"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "vial",
+          "wrist"
+        ],
+        [
+          "box",
+          "vial"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "spray",
+          "tag"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "bakhoor",
+        "illustration": "burner",
+        "explanation": "Preparación aromática que se calienta en un quemador y se usa para perfumar espacios."
+      },
+      {
+        "chapter": "capitulo-2",
+        "phrase": "olíbano",
+        "illustration": "resin",
+        "explanation": "Resina aromática que la guía sigue a través de los lugares históricos de producción y circulación de Omán."
+      },
+      {
+        "chapter": "capitulo-3",
+        "phrase": "atomizador",
+        "illustration": "spray",
+        "explanation": "Mecanismo que dispersa una fragancia en gotas finas al presionar."
+      }
+    ]
+  }
 }

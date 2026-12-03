@@ -6,6 +6,7 @@ import ChapterText from '../../components/guides/ChapterText.astro';
 import RelatedReading from '../../components/guides/RelatedReading.astro';
 
 import GuideArticle from '../../components/guides/GuideArticle.astro';
+import GuideScrubScene from '../../components/guides/GuideScrubScene.astro';
 import { getGuideStory } from '../../lib/guides';
 import { storeEnv } from '../../lib/runtime';
 
@@ -18,7 +19,10 @@ const { chapters, mapView, sources } = guide?.content ?? { chapters: [], sources
       <div class="guide-cover-copy">
         <h1>{guide.title}</h1>
         <p>{guide.description}</p>
-        <a class="button secondary guide-start" href={`#${chapters[0].id}`}>Empezar el recorrido <ArrowDown size={17} aria-hidden="true" /></a>
+        <div class="guide-cover-actions">
+          <a class="button secondary guide-start" href={`#${chapters[0].id}`}>Empezar el recorrido <ArrowDown size={17} aria-hidden="true" /></a>
+          <a class="guide-text-link guide-visual-jump" href="#recorrido-ilustrado">Ver recorrido ilustrado</a>
+        </div>
       </div>
       <div class="guide-cover-media">
         <GuideImage imageKey={guide.cover_key} alt={guide.cover_alt} sizes="(max-width: 760px) calc(100vw - 32px), 670px" priority />
@@ -34,6 +38,7 @@ const { chapters, mapView, sources } = guide?.content ?? { chapters: [], sources
         </section>)}
       </div>
     </div>
+    <GuideScrubScene {guide} />
     {next && <RelatedReading reading={next} />}
   </>}
 </GuideArticle>

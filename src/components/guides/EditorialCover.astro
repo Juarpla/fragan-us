@@ -18,9 +18,12 @@ const sizes = layout === 'split' || layout === 'reverse'
   <div class="editorial-cover-copy">
     <h1>{guide.title}</h1>
     <p>{guide.description}</p>
-    <a class="guide-text-link" href={`#${guide.content.chapters[0].id}`}>
-      {action} <ArrowDown size={17} aria-hidden="true" />
-    </a>
+    <div class="guide-cover-actions">
+      <a class="guide-text-link" href={`#${guide.content.chapters[0].id}`}>
+        {action} <ArrowDown size={17} aria-hidden="true" />
+      </a>
+      <a class="guide-text-link guide-visual-jump" href="#recorrido-ilustrado">Ver recorrido ilustrado</a>
+    </div>
   </div>
   <div class="editorial-cover-media">
     <GuideImage imageKey={guide.cover_key} alt={guide.cover_alt} {sizes} priority />

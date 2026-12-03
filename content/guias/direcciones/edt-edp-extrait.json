@@ -1,4 +1,82 @@
 {
   "cover": "Tres frascos de laboratorio originales de escalas distintas sobre papel marfil con sombras limpias y líquido ámbar de intensidad similar, bodegón sobrio sin logos ni marcas. Conserva los detalles principales en el centro para el recorte de la lámina y del índice.",
-  "story": "La lectura se organiza como un etiquetado ampliado. Los tres términos tienen el mismo espacio y un cierre desplegable permite llevar preguntas concretas a cualquier ficha."
+  "story": "La lectura se organiza como un etiquetado ampliado. Los tres términos tienen el mismo espacio y un cierre desplegable permite llevar preguntas concretas a cualquier ficha.",
+  "interactive": {
+    "title": "Cómo distinguir tres etiquetas",
+    "composition": "level",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "vial",
+        "caption": "La etiqueta EDT te orienta sobre la presentación que tienes delante."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "bottle",
+        "caption": "Compara la EDP por su ficha y la experiencia en la prueba."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "droplet",
+        "caption": "En un extrait, revisa también el modo de aplicación."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "compare",
+        "caption": "Pon nombre, concentración y volumen en columnas separadas antes de comparar."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "vial",
+          "tag"
+        ],
+        [
+          "scale"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "bottle",
+          "compare"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "droplet",
+          "wrist"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "compare",
+          "notebook"
+        ],
+        [
+          "check"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "eau de toilette",
+        "illustration": "vial",
+        "explanation": "Nombre usado habitualmente para una gama de concentración. El nombre orienta, y la fórmula depende de la versión."
+      },
+      {
+        "chapter": "capitulo-1",
+        "phrase": "eau de parfum",
+        "illustration": "bottle",
+        "explanation": "Designación que suele asociarse a otro intervalo de concentración. Compara la versión y el perfil descrito por la casa."
+      },
+      {
+        "chapter": "capitulo-3",
+        "phrase": "Extrait de parfum",
+        "illustration": "droplet",
+        "explanation": "Categoría que suele estar en la zona alta de concentración, con formas de aplicación que dependen de la presentación."
+      }
+    ]
+  }
 }

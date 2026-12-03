@@ -1,4 +1,83 @@
 {
   "cover": "Archivo editorial con muestra de tres siluetas genéricas, papeles de archivo sin texto, sombras cruzadas y vidrio violeta, evocación de linaje sin mostrar marcas reales. Deja en la mitad izquierda un fondo de baja actividad para el título sobrepuesto en escritorio. El motivo debe seguir entero en móvil.",
-  "story": "Un diagrama de parentesco plantea tres vínculos independientes. Los tres capítulos quedan en paralelo y un último tramo pregunta qué evidencia sostiene cada vínculo."
+  "story": "Un diagrama de parentesco plantea tres vínculos independientes. Los tres capítulos quedan en paralelo y un último tramo pregunta qué evidencia sostiene cada vínculo.",
+  "interactive": {
+    "title": "Tres relaciones entre fragancias",
+    "composition": "branch",
+    "scenes": [
+      {
+        "chapter": "capitulo-1",
+        "illustration": "compare",
+        "caption": "Para una inspiración, compara el motivo que percibes en ambas muestras."
+      },
+      {
+        "chapter": "capitulo-2",
+        "illustration": "still",
+        "caption": "Para una reformulación, identifica primero la versión y el momento de prueba."
+      },
+      {
+        "chapter": "capitulo-3",
+        "illustration": "fork",
+        "caption": "Para un flanker, sigue la rama que la marca identifica como una versión propia."
+      },
+      {
+        "chapter": "capitulo-4",
+        "illustration": "tag",
+        "caption": "Antes de sacar conclusiones, comprueba nombre completo, fecha y presentación."
+      }
+    ],
+    "illustrations": {
+      "capitulo-1": [
+        [
+          "compare",
+          "layers"
+        ],
+        [
+          "notebook"
+        ]
+      ],
+      "capitulo-2": [
+        [
+          "still",
+          "archive"
+        ]
+      ],
+      "capitulo-3": [
+        [
+          "fork",
+          "bottle"
+        ]
+      ],
+      "capitulo-4": [
+        [
+          "fork",
+          "check"
+        ],
+        [
+          "tag",
+          "clock"
+        ]
+      ]
+    },
+    "terms": [
+      {
+        "chapter": "capitulo-1",
+        "phrase": "acorde de madera dulce",
+        "illustration": "layers",
+        "explanation": "Impresión conjunta de madera y dulzor. Dos fragancias pueden compartir esa impresión y desarrollarla de manera distinta."
+      },
+      {
+        "chapter": "capitulo-2",
+        "phrase": "Reformular",
+        "illustration": "still",
+        "explanation": "Modificar la fórmula de un perfume. Para comparar versiones conviene confirmar cuál probaste y en qué condiciones."
+      },
+      {
+        "chapter": "capitulo-3",
+        "phrase": "flanker",
+        "illustration": "fork",
+        "explanation": "Versión con nombre y presentación propios dentro de una línea de perfumería."
+      }
+    ]
+  }
 }
