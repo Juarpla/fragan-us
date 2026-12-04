@@ -1,3 +1,5 @@
+import { maxProductPriceCents, productSlug } from '../lib/admin-products';
+
 export async function save(control: HTMLButtonElement, message: HTMLElement, url: string, init: RequestInit) {
   control.disabled = true;
   message.textContent = '';
@@ -25,6 +27,19 @@ function returnToInventory(message: string) {
   } else {
     location.assign(destination);
   }
+}
+
+const createProductForm = document.querySelector<HTMLFormElement>('[data-product-form]:not([data-edit])');
+if (createProductForm) {
+  const name = createProductForm.querySelector<HTMLInputElement>('[name=name]')!;
+  const brand = createProductForm.querySelector<HTMLInputElement>('[name=brand]')!;
+  const price = createProductForm.querySelector<HTMLInputElement>('[name=price]')!;
+  const updatePriceLimit = () => {
+    price.max = String(maxProductPriceCents(productSlug(name.value, brand.value)) / 100);
+  };
+  name.addEventListener('input', updatePriceLimit);
+  brand.addEventListener('input', updatePriceLimit);
+  updatePriceLimit();
 }
 
 document.querySelectorAll<HTMLFormElement>('[data-product-form], [data-stock]').forEach(form => {
