@@ -41,7 +41,7 @@ const values = [
   </dl>}
   <div class="shalom-actions">
     <details class="shalom-details">
-      <summary class="button secondary">Consultar estado <ChevronDown size={16} aria-hidden="true" /></summary>
+      <summary class="button secondary">Ver último estado <ChevronDown size={16} aria-hidden="true" /></summary>
       <ol class="shalom-stages" role="list" aria-label="Progreso del envío con Shalom">
         {stages.map(([, label], index) => <li class:list={[index < currentStage && 'is-complete', index === currentStage && 'is-current']}
           aria-current={index === currentStage ? 'step' : undefined}>
@@ -50,7 +50,7 @@ const values = [
         </li>)}
       </ol>
       <p class="muted shalom-stage-note">{stage && checked
-        ? <>Última verificación en Shalom <time datetime={checkedAt!}>{checked}</time>.</>
+        ? <>Última verificación en Shalom <time datetime={checkedAt!}>{checked}</time></>
         : 'El estado del transportista sigue pendiente de verificación. Puedes consultarlo directamente en Shalom.'}</p>
     </details>
     <a class="button secondary" href={officialLink} target="_blank" rel="noopener noreferrer">

@@ -1,24 +1,21 @@
 ---
 import { LoaderCircle, ScanLine } from '@lucide/astro';
 import type { OrderRow } from '../lib/orders';
-import { shalomCodePattern, shalomNumberPattern, shalomStages, shalomTrackingLink } from '../lib/shalom-tracking';
+import { shalomCodePattern, shalomNumberPattern } from '../lib/shalom-tracking';
 
 interface Props {
   order: Pick<OrderRow, 'order_code' | 'status' | 'shipping_receipt_key' | 'shalom_order_number' | 'shalom_order_code' |
-    'shalom_tracking_id' | 'shalom_carrier_stage' | 'shalom_stage_checked_at'>;
+    'shalom_tracking_id'>;
 }
 
 const { order } = Astro.props;
 const savedReceipt = order.shipping_receipt_key ? `/api/admin/dispatch-file?code=${order.order_code}` : undefined;
-const officialLink = shalomTrackingLink(order.shalom_tracking_id, order.shalom_order_code);
 ---
 <fieldset data-shalom-fields>
   <legend>Rastreo de Shalom</legend>
   <input type="hidden" name="previousShalomNumber" value={order.shalom_order_number ?? ''} />
   <input type="hidden" name="previousShalomCode" value={order.shalom_order_code ?? ''} />
   <input type="hidden" name="previousShalomTrackingId" value={order.shalom_tracking_id ?? ''} />
-  <input type="hidden" name="previousShalomStage" value={order.shalom_carrier_stage ?? ''} />
-  <input type="hidden" name="previousShalomCheckedAt" value={order.shalom_stage_checked_at ?? ''} />
   <div class="shalom-inputs">
     <label class="field">N.º de orden
       <input name="shalomNumber" value={order.shalom_order_number ?? ''} maxlength="10" pattern={shalomNumberPattern} inputmode="numeric" autocomplete="off" />
@@ -35,24 +32,12 @@ const officialLink = shalomTrackingLink(order.shalom_tracking_id, order.shalom_o
     <span data-shalom-status>Al adjuntar el comprobante, revisa los datos detectados o escríbelos aquí.</span>
   </p>
   <details>
-    <summary>Enlace y estado del transportista</summary>
+    <summary>Enlace del transportista</summary>
     <div class="shalom-carrier-fields">
       <label class="field">Enlace oficial o ID del QR
         <input name="shalomTrackingId" value={order.shalom_tracking_id ?? ''} maxlength="160" autocomplete="off" spellcheck="false" />
         <span class="muted">Si se detecta el QR, se rellena automáticamente. También puedes pegar el enlace de Shalom.</span>
       </label>
-      {order.status === 'SHIPPED' && <>
-        <a class="inline-link" href={officialLink} target="_blank" rel="noreferrer">Verificar en Shalom</a>
-        <label class="field">Estado verificado en Shalom
-          <select name="shalomStage">
-            <option value="">Sin verificar</option>
-            {Object.entries(shalomStages).map(([value, label]) =>
-              <option value={value} selected={order.shalom_carrier_stage === value}>{label}</option>)}
-          </select>
-          <span class="muted">Guarda el estado que ves en Shalom. Se mostrará al cliente con la fecha de verificación.</span>
-        </label>
-        <label class="consent"><input type="checkbox" name="recheckShalomStage" value="yes" /> Actualizar la fecha si el estado sigue igual</label>
-      </>}
     </div>
   </details>
   {order.status !== 'SHIPPED' && <p class="muted shalom-reading">El cliente verá el rastreo cuando marques el pedido como enviado.</p>}
@@ -65,7 +50,6 @@ const officialLink = shalomTrackingLink(order.shalom_tracking_id, order.shalom_o
   .shalom-inputs input { width: 100%; min-width: 0; }
   .shalom-reading { font-size: .8rem; margin: 0; }
   .shalom-carrier-fields { display: grid; gap: 8px; margin-top: 8px; }
-  .shalom-carrier-fields > a { justify-self: start; }
   .shalom-status { display: flex; align-items: flex-start; gap: 7px; }
   .shalom-spinner { display: none; flex: none; margin-top: .1em; color: var(--purple); }
   fieldset[data-shalom-reading] .shalom-spinner { display: block; }

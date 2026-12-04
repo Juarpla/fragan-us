@@ -93,11 +93,17 @@ if (panel) {
 
   panel.addEventListener('submit', event => {
     const form = event.target;
-    if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-dispatch-form')) return;
+    if (!(form instanceof HTMLFormElement)) return;
+    const dispatch = form.hasAttribute('data-dispatch-form');
+    if (!dispatch && !form.hasAttribute('data-shalom-verification-form')) return;
     event.preventDefault();
     const button = event.submitter instanceof HTMLButtonElement
       ? event.submitter : form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const alert = form.querySelector<HTMLElement>('[role=alert]')!;
+    if (!dispatch) {
+      void changeOrder(button, alert, form.action, { method: 'POST', body: new FormData(form) }, 'Verificación de Shalom guardada.');
+      return;
+    }
     const input = form.querySelector<HTMLInputElement>('input[name=packingPhotos]')!;
     const photos = Array.from(input.files ?? []);
     if (photos.length > maxPackingPhotos || photos.some(photo => photo.size > maxPackingPhotoBytes)) {

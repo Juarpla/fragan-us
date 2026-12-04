@@ -1,6 +1,7 @@
 ---
 import { ArrowUpRight, Copy, Truck } from '@lucide/astro';
 import AdminShalomFields from './AdminShalomFields.astro';
+import AdminShalomVerification from './AdminShalomVerification.astro';
 import { adminDate, orderWhatsApp } from '../lib/admin-orders';
 import AdminSupplierQuotes from './AdminSupplierQuotes.astro';
 import { orderProductLabel, type QuoteLine } from '../lib/supplier-quotes';
@@ -116,6 +117,7 @@ const origin = publicStoreOrigin(Astro.url);
           <p class="error-message" role="alert"></p>
         </form>
       </details>}
+      {shipped && order.shipping_method === 'SHALOM' && <AdminShalomVerification {order} />}
     </article>;
   }) : <p class="admin-empty">{query ? 'No se encontraron pedidos con estos datos.' : filter === 'ARCHIVE' ? 'Aún no hay pedidos en el historial.' : 'No hay pedidos en esta etapa.'}</p>}
   {(page > 1 || hasNext) && <nav class="checkout-actions" aria-label="Páginas de pedidos">

@@ -1,0 +1,51 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import type { OrderRow } from '../lib/orders';
+import { shalomStages, shalomTrackingLink } from '../lib/shalom-tracking';
+
+interface Props {
+  order: Pick<OrderRow, 'order_code' | 'shalom_tracking_id' | 'shalom_order_number' | 'shalom_order_code' |
+    'shalom_carrier_stage' | 'shalom_stage_checked_at'>;
+}
+
+const { order } = Astro.props;
+const headingId = `shalom-verification-${order.order_code}`;
+const verifiedAt = order.shalom_stage_checked_at;
+const verificationDate = verifiedAt && Number.isFinite(Date.parse(verifiedAt))
+  ? new Intl.DateTimeFormat('es-PE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Lima' }).format(new Date(verifiedAt))
+  : '';
+---
+<section class="admin-shalom-verification" aria-labelledby={headingId}>
+  <h4 id={headingId}>Seguimiento con Shalom</h4>
+  <p class="muted">Consulta Shalom y registra el estado que verá el cliente.</p>
+  {verificationDate && <p class="muted">Última verificación <time datetime={verifiedAt!}>{verificationDate}</time></p>}
+  <form data-shalom-verification-form action="/api/admin/shalom-status" method="post">
+    <input type="hidden" name="code" value={order.order_code} />
+    <input type="hidden" name="trackingId" value={order.shalom_tracking_id ?? ''} />
+    <input type="hidden" name="trackingNumber" value={order.shalom_order_number ?? ''} />
+    <input type="hidden" name="trackingCode" value={order.shalom_order_code ?? ''} />
+    <input type="hidden" name="previousStage" value={order.shalom_carrier_stage ?? ''} />
+    <input type="hidden" name="previousCheckedAt" value={verifiedAt ?? ''} />
+    <label class="field">Estado verificado en Shalom
+      <select name="stage">
+        <option value="">Sin verificar</option>
+        {Object.entries(shalomStages).map(([value, label]) =>
+          <option value={value} selected={order.shalom_carrier_stage === value}>{label}</option>)}
+      </select>
+    </label>
+    <div class="admin-editor-actions">
+      <a class="button secondary" href={shalomTrackingLink(order.shalom_tracking_id, order.shalom_order_code)} target="_blank" rel="noreferrer">
+        Verificar en Shalom <ArrowUpRight size={15} aria-hidden="true" />
+      </a>
+      <button class="button secondary" type="submit">Guardar verificación</button>
+    </div>
+    <p class="error-message" role="alert"></p>
+  </form>
+</section>
+
+<style>
+  .admin-shalom-verification { border-top: 1px solid var(--line); padding-top: 12px; }
+  .admin-shalom-verification form { display: grid; justify-items: start; gap: 9px; margin-top: 9px; }
+  .admin-shalom-verification form .field { width: min(100%, 280px); }
+  .admin-shalom-verification .error-message:empty { display: none; }
+</style>

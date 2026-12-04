@@ -4,7 +4,7 @@ import { imageFormat, maxImageBytes, readImageForm } from '../../../lib/images';
 import type { OrderRow } from '../../../lib/orders';
 import { maxPackingPhotoBytes, maxPackingPhotos, packingPhotoKeys } from '../../../lib/packing-photos';
 import { storeEnv } from '../../../lib/runtime';
-import { isShalomStage, readShalomTrackingId, shalomTrackingInput } from '../../../lib/shalom-tracking';
+import { readShalomTrackingId, shalomTrackingInput } from '../../../lib/shalom-tracking';
 
 const allowed = ['PAID', 'PACKING', 'SHIPPED'];
 type Dispatch = Pick<OrderRow, 'status' | 'shipping_method' | 'shipping_receipt_key' | 'pickup_password' |
@@ -20,6 +20,9 @@ export const POST: APIRoute = async ({ request }) => {
 
   const form = await readImageForm(request, maxImageBytes + maxPackingPhotos * maxPackingPhotoBytes).catch(() => null);
   if (!form) return json({ error: 'Revisa los archivos. El comprobante admite hasta 8 MB y cada foto hasta 5 MB.' }, 400);
+  if (form.has('shalomStage')) {
+    return json({ error: 'Actualiza el panel para usar la sección de seguimiento de Shalom.' }, 409);
+  }
   const code = form.get('code');
   const intent = form.get('intent');
   if (intent !== null && intent !== 'save' && intent !== 'ship') {
@@ -52,9 +55,7 @@ export const POST: APIRoute = async ({ request }) => {
         (form.get('previousPhotos') ?? '[]') !== order.packing_photo_keys ||
         (form.get('previousShalomNumber') ?? '') !== (order.shalom_order_number ?? '') ||
         (form.get('previousShalomCode') ?? '') !== (order.shalom_order_code ?? '') ||
-        (form.get('previousShalomTrackingId') ?? '') !== (order.shalom_tracking_id ?? '') ||
-        (form.get('previousShalomStage') ?? '') !== (order.shalom_carrier_stage ?? '') ||
-        (form.get('previousShalomCheckedAt') ?? '') !== (order.shalom_stage_checked_at ?? '')) {
+        (form.get('previousShalomTrackingId') ?? '') !== (order.shalom_tracking_id ?? '')) {
       return json({ error: 'Los datos de envío cambiaron. Actualiza el panel.' }, 409);
     }
     const pickupPassword = entry === null ? order.pickup_password : password;
@@ -71,14 +72,10 @@ export const POST: APIRoute = async ({ request }) => {
     if (idEntry && !(typeof idEntry === 'string' && (!idEntry.trim() || trackingId))) {
       return json({ error: 'Ingresa el identificador del QR o un enlace oficial de Shalom.' }, 400);
     }
-    const stageEntry = order.shipping_method === 'SHALOM' && order.status === 'SHIPPED'
-      ? form.get('shalomStage') ?? order.shalom_carrier_stage : null;
-    if (stageEntry && !isShalomStage(stageEntry)) return json({ error: 'Selecciona un estado de Shalom válido.' }, 400);
     const sameShipment = trackingId === order.shalom_tracking_id &&
       tracking.number === order.shalom_order_number && tracking.code === order.shalom_order_code;
-    const verified = form.get('recheckShalomStage') === 'yes' || stageEntry !== order.shalom_carrier_stage;
-    const carrierStage = isShalomStage(stageEntry) && (sameShipment || verified) ? stageEntry : null;
-    const checkedAt = carrierStage ? verified ? new Date().toISOString() : order.shalom_stage_checked_at : null;
+    const carrierStage = sameShipment ? order.shalom_carrier_stage : null;
+    const checkedAt = sameShipment ? order.shalom_stage_checked_at : null;
 
     const file = form.get('receipt');
     let key = order.shipping_receipt_key;
