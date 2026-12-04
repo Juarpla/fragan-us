@@ -1,10 +1,12 @@
 import type { APIRoute } from 'astro';
 import { climateLabel, occasionLabel, productPhotoPlaceholder } from '../../../lib/catalog';
-import { parseProduct } from '../../../lib/admin-products';
+import { maxProductPriceCents, parseProduct } from '../../../lib/admin-products';
 import { guardAdmin, isSameOrigin, json } from '../../../lib/http';
 import { imageFormat, readImageForm } from '../../../lib/images';
 import { expireReservations } from '../../../lib/orders';
 import { storeEnv } from '../../../lib/runtime';
+
+const maxPriceMessage = `El precio máximo es S/ ${maxProductPriceCents / 100}.`;
 
 export const POST: APIRoute = async ({ request }) => {
   const denied = await guardAdmin(request, storeEnv);
@@ -15,7 +17,7 @@ export const POST: APIRoute = async ({ request }) => {
   const form = await readImageForm(request).catch(() => null);
   if (!form) return json({ error: 'Revisa los datos y el límite de 8 MB para la foto.' }, 400);
   const product = parseProduct(form);
-  if (!product) return json({ error: 'Revisa los datos del perfume y el precio máximo de S/ 160.' }, 400);
+  if (!product) return json({ error: `Revisa los datos del perfume. ${maxPriceMessage}` }, 400);
   const image = form.get('photo');
   let key: string | undefined;
   if (image instanceof File && (image.size || image.name)) {
@@ -82,8 +84,8 @@ export const PATCH: APIRoute = async ({ request }) => {
   }
   const updatesPrice = priceCents !== undefined;
   if (updatesPrice && (typeof priceCents !== 'number' || !Number.isInteger(priceCents) ||
-      priceCents < 1 || priceCents > 16000 || !Number.isInteger(previousPriceCents))) {
-    return json({ error: 'Revisa el precio. El máximo es S/ 160.' }, 400);
+      priceCents < 1 || priceCents > maxProductPriceCents || !Number.isInteger(previousPriceCents))) {
+    return json({ error: `Revisa el precio. ${maxPriceMessage}` }, 400);
   }
   try {
     await expireReservations(db);
@@ -116,7 +118,7 @@ export const PUT: APIRoute = async ({ request }) => {
     return json({ error: 'Revisa los datos del perfume.' }, 400);
   }
   const product = parseProduct(form, slug);
-  if (!product) return json({ error: 'Revisa los datos del perfume y el precio máximo de S/ 160.' }, 400);
+  if (!product) return json({ error: `Revisa los datos del perfume. ${maxPriceMessage}` }, 400);
 
   const file = form.get('photo');
   let photo: { key: string; url: string; file: File } | undefined;

@@ -3,7 +3,7 @@ CREATE TABLE IF NOT EXISTS products (
   slug TEXT PRIMARY KEY,
   name TEXT NOT NULL,
   brand TEXT NOT NULL,
-  price_cents INTEGER NOT NULL CHECK (price_cents BETWEEN 1 AND 16000),
+  price_cents INTEGER NOT NULL CHECK (price_cents BETWEEN 1 AND 22000),
   stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
   image_url TEXT NOT NULL,
   volume INTEGER NOT NULL,

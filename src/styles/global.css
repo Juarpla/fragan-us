@@ -322,7 +322,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--purple); }
 .order-share { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .order-share-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .order-copy-status:not(:empty) { margin-top: 8px; }
-.order-share input { margin-top: 8px; }
+.order-share textarea { width: 100%; margin-top: 8px; resize: vertical; }
 .button.whatsapp-support { color: #fff; background: #16733f; }
 .button.whatsapp-support:hover { background: #0f5d34; }
 :is(.home-support, .catalog-support) .button.whatsapp-support { background: var(--purple); }
@@ -771,6 +771,9 @@ textarea.admin-copy-fallback { min-height: 9em; }
 .admin-proof { display: grid; place-items: center; margin-top: 14px; padding: 10px; min-height: 170px; border-radius: 11px; border: 1px solid var(--line); background: #f4eef7; }
 .admin-proof img { display: block; max-width: 100%; width: auto; max-height: 70vh; object-fit: contain; border-radius: 4px; }
 .admin-proof iframe { width: 100%; height: min(62vh, 720px); border: 0; }
+.admin-packing-gallery { margin-top: 16px; }
+.admin-packing-gallery ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; margin-top: 8px; list-style: none; }
+.admin-packing-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #f4eef7; border: 1px solid var(--line); border-radius: 8px; }
 
 @media (max-width: 900px) {
   .admin-page { --admin-bar-height: 114px; }

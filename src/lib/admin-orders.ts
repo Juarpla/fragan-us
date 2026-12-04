@@ -1,6 +1,7 @@
 import { money } from './catalog';
 import { loadSupplierQuotes } from './admin-supplier-quotes';
 import { validCode } from './http';
+import { orderCustomerLine, orderShareDetails, orderShareTitle, orderTrackingLabel, orderTrackingUrl } from './order-sharing';
 import { expireReservations, orderStages, type OrderRow } from './orders';
 
 const dateFormat = new Intl.DateTimeFormat('es-PE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Lima' });
@@ -9,27 +10,33 @@ export function adminDate(value: string) {
   return dateFormat.format(new Date(value.replace(' ', 'T') + 'Z'));
 }
 
+const noticeCarriers: Record<string, string> = { SHALOM: 'Shalom', OLVA: 'Olva', TRUJILLO: 'Recojo en Trujillo' };
+
 export function orderWhatsApp(order: OrderRow, origin: string) {
   const { order_code: code, customer_phone: phone } = order;
-  const href = `https://wa.me/51${phone}`;
-  const tracking = new URL(`/gracias/${code}`, origin);
-  const receipt = new URL(`/api/orders/shipping-receipt?code=${code}`, origin);
-  const actions: Record<string, { label: string; message: string }> = {
-    AWAITING_PAYMENT: {
-      label: 'Compartir enlace de pago',
-      message: `Hola, puedes pagar los perfumes del pedido ${code} por ${money(order.total_cents)} desde ${new URL(`/pago/${code}`, origin)}. El flete se paga al transportista por separado.`,
-    },
-    PACKING: {
-      label: 'Avisar de la confirmación',
-      message: `Hola, confirmamos tu pedido ${code} y ya lo estamos preparando. Consulta su estado aquí:\n${tracking}`,
-    },
-    SHIPPED: {
-      label: 'Avisar del envío',
-      message: `Hola, tu pedido ${code} va en camino a la agencia que elegiste.${order.shipping_receipt_key ? `\n\nComprobante de envío:\n${receipt}` : ''}\n\nSeguimiento del pedido:\n${tracking}`,
-    },
-  };
-  const action = actions[order.status === 'PAID' ? 'PACKING' : order.status];
-  return action ? { label: action.label, href: `${href}?text=${encodeURIComponent(action.message)}` } : { label: 'Contactar cliente', href };
+  const tracking = `${orderTrackingLabel}\n${orderTrackingUrl(code, origin)}`;
+  const link = (message: string) => `https://wa.me/51${phone}?text=${encodeURIComponent(message)}`;
+  const shipped = order.status === 'SHIPPED';
+  if (shipped || order.status === 'PACKING' || order.status === 'PAID') {
+    const intro = shipped ? `Hola, tu pedido ${code} va en camino a la agencia que elegiste.`
+      : `Hola, confirmamos tu pedido ${code} y ya lo estamos preparando.`;
+    const address = (order.shipping_address.trim() || order.city).replace(/\s+/g, ' ').replace(/ [–—] /g, ' - ');
+    const carrier = noticeCarriers[order.shipping_method];
+    const destination = carrier && !address.toLowerCase().startsWith(carrier.toLowerCase() + ' · ')
+      ? `${carrier} · ${address}` : address;
+    const noticeText = `${intro}\n\n${orderCustomerLine(order.customer_name)}\n📍 Destino: ${destination}\n\n${tracking}`;
+    return { label: shipped ? 'Avisar del envío' : 'Avisar de la confirmación', href: link(noticeText), noticeText };
+  }
+
+  const details = orderShareDetails(code, order.customer_name);
+  const statusBlock = `*${orderShareTitle}*\n${details}\n\n${tracking}`;
+  if (order.status === 'AWAITING_PAYMENT') {
+    const payment = new URL(`/pago/${code}`, origin);
+    const message = `Hola, puedes pagar los perfumes de tu pedido por ${money(order.total_cents)}. El flete se paga al transportista por separado.\n\n${statusBlock}\n\n💳 Enlace de pago\n${payment}`;
+    return { label: 'Compartir enlace de pago', href: link(message) };
+  }
+  const message = `Hola, te escribimos de Fraganus sobre tu pedido.\n\n${statusBlock}`;
+  return { label: 'Contactar cliente', href: link(message) };
 }
 
 export async function loadAdminOrders(db: D1Database, request: Request, url: URL) {

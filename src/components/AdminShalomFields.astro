@@ -1,0 +1,40 @@
+---
+import { ScanLine } from '@lucide/astro';
+import type { OrderRow } from '../lib/orders';
+import { shalomCodePattern, shalomNumberPattern } from '../lib/shalom-tracking';
+
+interface Props {
+  order: Pick<OrderRow, 'order_code' | 'status' | 'shipping_receipt_key' | 'shalom_order_number' | 'shalom_order_code'>;
+}
+
+const { order } = Astro.props;
+const savedReceipt = order.shipping_receipt_key ? `/api/admin/dispatch-file?code=${order.order_code}` : undefined;
+---
+<fieldset data-shalom-fields>
+  <legend>Rastreo de Shalom</legend>
+  <input type="hidden" name="previousShalomNumber" value={order.shalom_order_number ?? ''} />
+  <input type="hidden" name="previousShalomCode" value={order.shalom_order_code ?? ''} />
+  <div class="shalom-inputs">
+    <label class="field">N.º de orden
+      <input name="shalomNumber" value={order.shalom_order_number ?? ''} maxlength="10" pattern={shalomNumberPattern} inputmode="numeric" autocomplete="off" />
+    </label>
+    <label class="field">Código de orden
+      <input name="shalomCode" value={order.shalom_order_code ?? ''} maxlength="4" pattern={shalomCodePattern} autocomplete="off" autocapitalize="characters" spellcheck="false" />
+    </label>
+  </div>
+  <button class="button secondary" type="button" data-read-shalom={savedReceipt ?? ''} hidden={!savedReceipt}>
+    <ScanLine size={17} aria-hidden="true" /> Leer comprobante
+  </button>
+  <p class="muted shalom-reading" role="status" data-shalom-status>Al adjuntar el comprobante, revisa los datos detectados o escríbelos aquí.</p>
+  {order.status !== 'SHIPPED' && <p class="muted shalom-reading">El cliente verá el rastreo cuando marques el pedido como enviado.</p>}
+</fieldset>
+
+<style>
+  fieldset { min-width: 0; display: grid; gap: 9px; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px 11px; }
+  legend { padding-inline: 5px; color: var(--purple-deep); font-weight: 750; font-size: .875rem; }
+  .shalom-inputs { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 9px; }
+  .shalom-inputs input { width: 100%; min-width: 0; }
+  .shalom-reading { font-size: .8rem; margin: 0; }
+  .button { justify-self: start; }
+  @media (max-width: 420px) { .shalom-inputs { grid-template-columns: minmax(0, 1fr); } }
+</style>

@@ -1,6 +1,6 @@
 ---
 import { Plus } from '@lucide/astro';
-import { audiences, tones } from '../lib/admin-products';
+import { audiences, maxProductPriceCents, tones } from '../lib/admin-products';
 import { climateLabel, occasionLabel, productPhotoPlaceholder, type Product } from '../lib/catalog';
 interface Props { product?: Product & { active: number; edit_version: number } }
 const { product } = Astro.props;
@@ -18,7 +18,7 @@ const FormContainer = product ? 'div' : 'details';
     <div class="fields">
       <label class="field"><span>Nombre <span class="required-mark" aria-hidden="true">*</span></span><input name="name" value={product?.name} minlength="2" maxlength="65" required /></label>
       <label class="field"><span>Marca <span class="required-mark" aria-hidden="true">*</span></span><input name="brand" value={product?.brand} minlength="2" maxlength="45" required /></label>
-      <label class="field"><span>Precio (S/) <span class="required-mark" aria-hidden="true">*</span></span><input name="price" value={product && (product.price_cents / 100).toFixed(2)} inputmode="decimal" type="number" min=".01" max="160" step=".01" required /></label>
+      <label class="field"><span>Precio (S/) <span class="required-mark" aria-hidden="true">*</span></span><input name="price" value={product && (product.price_cents / 100).toFixed(2)} inputmode="decimal" type="number" min=".01" max={maxProductPriceCents / 100} step=".01" required /></label>
       <label class="field"><span>Unidades disponibles{product && <span class="required-mark" aria-hidden="true"> *</span>}</span><input name="stock" value={product?.stock} placeholder={product ? undefined : "2"} type="number" min="0" max="10000" step="1" required={!!product} /></label>
       {!product && <p class="admin-form-hint span-two">Si dejas este campo vacío, se guardarán 2 unidades.</p>}
       <details class="catalog-metadata span-two" open={!!product}>

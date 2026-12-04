@@ -1,10 +1,11 @@
 ---
-import { ArrowLeft, Download, Image as ImageIcon, Link2, MessageCircle } from '@lucide/astro';
+import { ArrowLeft, Copy, Download, Image as ImageIcon, Link2, MessageCircle } from '@lucide/astro';
 import AdminLayout from '../../../layouts/AdminLayout.astro';
 import { guardAdmin, validCode } from '../../../lib/http';
 import { orderWhatsApp } from '../../../lib/admin-orders';
 import type { OrderRow } from '../../../lib/orders';
-import { storeEnv } from '../../../lib/runtime';
+import { packingPhotoKeys, packingPhotoUrl } from '../../../lib/packing-photos';
+import { publicStoreOrigin, storeEnv } from '../../../lib/runtime';
 
 const denied = await guardAdmin(Astro.request, storeEnv);
 if (denied) return denied;
@@ -17,7 +18,9 @@ const order = validCode(code) && await storeEnv.DB?.prepare("SELECT * FROM order
 if (!order) Astro.response.status = 404;
 const preview = `/api/admin/dispatch-file?code=${code}`;
 const download = `/api/orders/shipping-receipt?code=${code}`;
-const whatsapp = order && orderWhatsApp(order, Astro.url.origin);
+const origin = publicStoreOrigin(Astro.url);
+const whatsapp = order && orderWhatsApp(order, origin);
+const photos = order ? packingPhotoKeys(order.packing_photo_keys) : [];
 ---
 <AdminLayout title="Comprobante de envío" current="pedidos">
   <section class="panel admin-section" data-copy-region>
@@ -32,12 +35,22 @@ const whatsapp = order && orderWhatsApp(order, Astro.url.origin);
       </div>
       <div class="checkout-actions">
         <a class="button primary" href={download} download><Download size={17} aria-hidden="true" /> Descargar comprobante</a>
-        <button class="button secondary" type="button" data-copy-value={new URL(download, Astro.url.origin).href} data-copy-success="Enlace copiado."><Link2 size={17} aria-hidden="true" /> Copiar enlace</button>
+        <button class="button secondary" type="button" data-copy-value={new URL(download, origin).href} data-copy-success="Enlace copiado."><Link2 size={17} aria-hidden="true" /> Copiar enlace</button>
         <button class="button secondary" type="button" data-copy-proof hidden><ImageIcon size={17} aria-hidden="true" /> Copiar imagen</button>
         {order.is_demo !== 1 && whatsapp && <a class="button whatsapp-support" href={whatsapp.href} target="_blank" rel="noreferrer"><MessageCircle size={17} aria-hidden="true" /> Avisar del envío</a>}
+        {order.is_demo !== 1 && whatsapp && whatsapp.noticeText && <button class="button secondary" type="button" data-copy-value={whatsapp.noticeText} data-copy-success="Aviso copiado."><Copy size={17} aria-hidden="true" /> Copiar aviso</button>}
       </div>
       <p class="muted admin-copy-status" role="status" data-copy-message></p>
-      <input class="admin-copy-fallback" aria-label="Enlace del comprobante" data-copy-fallback readonly hidden />
+      <textarea class="admin-copy-fallback" aria-label="Texto para copiar" data-copy-fallback readonly hidden></textarea>
+      {photos.length > 0 && <section class="admin-packing-gallery" aria-labelledby="packing-gallery-title">
+        <h3 id="packing-gallery-title">Fotos del embalaje</h3>
+        <ul>
+          {photos.map((_, index) => {
+            const url = packingPhotoUrl(order.order_code, index + 1);
+            return <li><a href={url} target="_blank" rel="noreferrer"><img src={url} alt={`Foto del embalaje ${index + 1}`} width="240" height="180" loading="lazy" /></a></li>;
+          })}
+        </ul>
+      </section>}
     </>}
   </section>
 </AdminLayout>

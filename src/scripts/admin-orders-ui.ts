@@ -1,9 +1,12 @@
 import { save } from './admin-ui';
 import { bindSupplierQuotes } from './admin-supplier-quotes';
+import { bindShalomReceipts } from './admin-shalom';
+import { maxPackingPhotoBytes, maxPackingPhotos } from '../lib/packing-photos';
 
 const panel = document.querySelector<HTMLElement>('[data-admin-orders]');
 
 if (panel) {
+  bindShalomReceipts(panel);
   const refresh = panel.querySelector<HTMLButtonElement>('[data-order-refresh]')!;
   const feedback = panel.querySelector<HTMLElement>('[data-order-feedback]')!;
   const search = panel.querySelector<HTMLFormElement>('#order-search')!;
@@ -12,7 +15,7 @@ if (panel) {
   let busy = false;
   bindSupplierQuotes(results);
 
-  async function update(success: string) {
+  async function update(success: string, dispatchCode?: string) {
     const url = new URL(search.action);
     url.pathname += '/lista';
     url.searchParams.set('p', results.dataset.page ?? '1');
@@ -25,10 +28,15 @@ if (panel) {
     const next = new DOMParser().parseFromString(await response.text(), 'text/html')
       .querySelector<HTMLElement>('[data-order-results]');
     if (!next) throw new Error();
+    const dispatch = dispatchCode
+      ? next.querySelector<HTMLDetailsElement>(`[data-dispatch-code="${CSS.escape(dispatchCode)}"]`)
+      : null;
+    if (dispatch) dispatch.open = true;
     results.replaceWith(next);
     results = next;
     bindSupplierQuotes(results);
     feedback.textContent = success;
+    return dispatch?.querySelector<HTMLElement>('summary');
   }
 
   function setBusy(active: boolean) {
@@ -38,21 +46,22 @@ if (panel) {
     if (active) feedback.textContent = '';
   }
 
-  async function changeOrder(button: HTMLButtonElement, alert: HTMLElement, url: string, init: RequestInit, success: string) {
+  async function changeOrder(button: HTMLButtonElement, alert: HTMLElement, url: string, init: RequestInit, success: string, dispatchCode?: string) {
     if (busy || button.disabled) return;
     const focused = document.activeElement === button;
+    let reopened: HTMLElement | null | undefined;
     setBusy(true);
     try {
       if (!await save(button, alert, url, init)) return;
       try {
-        await update(success);
+        reopened = await update(success, dispatchCode);
       } catch {
         feedback.textContent = `${success} Pulsa «Actualizar pedidos» para ver los cambios.`;
       }
     } finally {
       setBusy(false);
       if (focused && document.activeElement === document.body) {
-        (button.disabled ? heading : button).focus({ preventScroll: true });
+        (reopened ?? (button.disabled ? heading : button)).focus({ preventScroll: true });
       }
     }
   }
@@ -86,9 +95,19 @@ if (panel) {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-dispatch-form')) return;
     event.preventDefault();
-    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
-    void changeOrder(button, form.querySelector('[role=alert]')!, form.action, {
-      method: 'POST', body: new FormData(form),
-    }, 'Datos de envío guardados.');
+    const button = event.submitter instanceof HTMLButtonElement
+      ? event.submitter : form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const alert = form.querySelector<HTMLElement>('[role=alert]')!;
+    const input = form.querySelector<HTMLInputElement>('input[name=packingPhotos]')!;
+    const photos = Array.from(input.files ?? []);
+    if (photos.length > maxPackingPhotos || photos.some(photo => photo.size > maxPackingPhotoBytes)) {
+      alert.textContent = `Adjunta hasta ${maxPackingPhotos} fotos de 5 MB cada una.`;
+      input.focus();
+      return;
+    }
+    void changeOrder(button, alert, form.action, {
+      method: 'POST', body: new FormData(form, button),
+    }, button.value === 'save' ? 'Datos guardados. El pedido sigue en preparación.' : 'Datos de envío guardados.',
+    form.closest<HTMLDetailsElement>('[data-dispatch-code]')?.dataset.dispatchCode);
   });
 }

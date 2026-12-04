@@ -18,8 +18,13 @@
     "@astrojs/cloudflare": "^14.4.9",
     "@lucide/astro": "^1.79.0",
     "@tailwindcss/vite": "^4.1.0",
+    "@tesseract.js-data/spa": "1.0.0",
     "astro": "^7.4.13",
-    "tailwindcss": "^4.1.0"
+    "jsqr": "1.4.0",
+    "pdfjs-dist": "6.5.438",
+    "tailwindcss": "^4.1.0",
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",

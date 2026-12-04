@@ -1,0 +1,55 @@
+---
+import { ArrowUpRight, Copy } from '@lucide/astro';
+import type { ShalomTracking } from '../lib/shalom-tracking';
+import { shalomTrackingUrl } from '../lib/shalom-tracking';
+
+interface Props {
+  tracking: ShalomTracking;
+  hasReceipt: boolean;
+}
+
+const { tracking, hasReceipt } = Astro.props;
+const values = [
+  { label: 'N.º de orden', value: tracking.number, feedback: 'Número de orden copiado.' },
+  { label: 'Código de orden', value: tracking.code, feedback: 'Código de orden copiado.' },
+].filter(item => item.value);
+---
+<section class="order-dispatch shalom-tracking" aria-labelledby="shalom-tracking-title" data-copy-region>
+  <h2 id="shalom-tracking-title">Seguimiento con Shalom</h2>
+  <p class="muted">{values.length === 2
+    ? 'Ingresa estos datos en la web de Shalom.'
+    : hasReceipt
+      ? 'Consulta el comprobante de envío para encontrar el número y el código de orden.'
+      : 'Shalom solicita el número y el código que figuran en su comprobante.'}</p>
+  {Boolean(values.length) && <dl>
+    {values.map(({label, value, feedback}) => <div>
+      <dt>{label}</dt>
+      <dd><code>{value}</code>
+        <button class="icon-button" type="button" aria-label={`Copiar ${label.toLocaleLowerCase('es-PE')}`}
+          data-copy-value={value} data-copy-success={feedback}><Copy size={16} aria-hidden="true" /></button>
+      </dd>
+    </div>)}
+  </dl>}
+  <a class="button secondary" href={shalomTrackingUrl} target="_blank" rel="noopener noreferrer">
+    Rastrear en Shalom <ArrowUpRight size={16} aria-hidden="true" />
+  </a>
+  <p class="muted shalom-copy-status" role="status" data-copy-message></p>
+  <input aria-label="Dato de rastreo para copiar" readonly data-copy-fallback hidden />
+</section>
+
+<style>
+  .shalom-tracking { margin-block: 12px; }
+  .shalom-tracking p { font-size: .875rem; }
+  .shalom-tracking dl { display: grid; gap: 8px 14px; margin: 10px 0 0; max-width: 380px; }
+  .shalom-tracking dl > div { min-width: 0; border-top: 1px solid var(--line); padding-block: 6px 2px; }
+  .shalom-tracking dt { color: var(--muted); font-size: .75rem; }
+  .shalom-tracking dd { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 0; }
+  .shalom-tracking code { font-size: .9375rem; font-weight: 750; user-select: all; }
+  .shalom-tracking .icon-button { flex: none; }
+  .shalom-tracking .button { margin-top: 10px; }
+  .shalom-copy-status { margin: 6px 0 0; }
+  .shalom-copy-status:empty { margin: 0; }
+  @media (min-width: 365px) {
+    .shalom-tracking dl:has(> div + div) { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+  }
+</style>

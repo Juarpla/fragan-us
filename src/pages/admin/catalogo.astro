@@ -7,6 +7,7 @@ import AdminCatalogNav from '../../components/AdminCatalogNav.astro';
 import AdminProductForm from '../../components/AdminProductForm.astro';
 import AdminProductDelete from '../../components/AdminProductDelete.astro';
 import AdminProductSuppliers from '../../components/AdminProductSuppliers.astro';
+import { maxProductPriceCents } from '../../lib/admin-products';
 import { productSupplierIds, supplierChoices } from '../../lib/admin-suppliers';
 import { productPhotoPlaceholder, type Product } from '../../lib/catalog';
 import { searchableText } from '../../lib/catalog-filters';
@@ -93,7 +94,7 @@ const inventorySearch = applied.size ? `?${applied}` : '';
             <div><strong>{product.name}</strong><p>{product.brand} · {product.stock ? 'Disponible' : 'Agotado'}{!product.active && ' · Oculto'}{product.image_url === productPhotoPlaceholder && ' · Foto pendiente'}</p><a class="inline-link" href={`/admin/catalogo/${product.slug}${inventorySearch}`}>Editar perfume <ArrowUpRight size={13} aria-hidden="true" /></a></div>
           </div>
           <form class="admin-stock-form" data-stock={product.slug} data-previous-stock={product.stock} data-previous-active={product.active} data-previous-price={product.price_cents} data-version={product.edit_version}>
-            <label class="field">Precio (S/)<input name="price" type="number" inputmode="decimal" min=".01" max="160" step=".01" value={(product.price_cents / 100).toFixed(2)} required /></label>
+            <label class="field">Precio (S/)<input name="price" type="number" inputmode="decimal" min=".01" max={maxProductPriceCents / 100} step=".01" value={(product.price_cents / 100).toFixed(2)} required /></label>
             <label class="field">Unidades disponibles<input name="stock" type="number" min="0" max="10000" step="1" value={product.stock} required /></label>
             <label class="stock-visible"><input name="active" type="checkbox" checked={Boolean(product.active)} /> Mostrar en catálogo</label>
             <button class="button secondary" type="submit">Guardar cambios</button>

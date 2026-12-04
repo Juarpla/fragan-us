@@ -41,6 +41,9 @@ export interface OrderRow {
   preparation_started_at: string | null;
   shipped_at: string | null;
   shipping_receipt_key: string | null;
+  shalom_order_number: string | null;
+  shalom_order_code: string | null;
+  packing_photo_keys: string;
   pickup_password: string | null;
   archive_at: string | null;
   payment_method: string | null;

@@ -1,5 +1,7 @@
 import { climateLabel, occasionLabel } from './catalog';
 
+export const maxProductPriceCents = 22000;
+
 export const audiences = ['Para él', 'Para ella', 'Unisex'];
 export const tones = { sand: 'Arena', rose: 'Rosa', lilac: 'Lila', sage: 'Verde salvia', peach: 'Durazno', ice: 'Azul hielo' };
 
@@ -23,7 +25,7 @@ export function parseProduct(form: FormData, existingSlug?: string) {
   const description = field('description');
   const notes = { opening: field('opening'), heart: field('heart'), base: field('base') };
   if (name.length < 2 || name.length > 65 || brand.length < 2 || brand.length > 45 || !slug || slug.length > 80 ||
-      priceCents < 1 || priceCents > 16000 || (stockField && !/^\d{1,5}$/.test(stockField)) || stock > 10000 ||
+      priceCents < 1 || priceCents > maxProductPriceCents || (stockField && !/^\d{1,5}$/.test(stockField)) || stock > 10000 ||
       (existingSlug && !stockField) || (field('volume') && (!Number.isInteger(volume) || volume < 1 || volume > 2000)) ||
       (audience && !audiences.includes(audience)) || (tone && !Object.hasOwn(tones, tone)) ||
       concentration.length > 24 || family.length > 60 ||
