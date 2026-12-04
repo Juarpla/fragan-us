@@ -1,5 +1,5 @@
 ---
-import { ScanLine } from '@lucide/astro';
+import { LoaderCircle, ScanLine } from '@lucide/astro';
 import type { OrderRow } from '../lib/orders';
 import { shalomCodePattern, shalomNumberPattern } from '../lib/shalom-tracking';
 
@@ -25,7 +25,10 @@ const savedReceipt = order.shipping_receipt_key ? `/api/admin/dispatch-file?code
   <button class="button secondary" type="button" data-read-shalom={savedReceipt ?? ''} hidden={!savedReceipt}>
     <ScanLine size={17} aria-hidden="true" /> Leer comprobante
   </button>
-  <p class="muted shalom-reading" role="status" data-shalom-status>Al adjuntar el comprobante, revisa los datos detectados o escríbelos aquí.</p>
+  <p class="muted shalom-reading shalom-status" role="status">
+    <LoaderCircle class="shalom-spinner" size={16} aria-hidden="true" />
+    <span data-shalom-status>Al adjuntar el comprobante, revisa los datos detectados o escríbelos aquí.</span>
+  </p>
   {order.status !== 'SHIPPED' && <p class="muted shalom-reading">El cliente verá el rastreo cuando marques el pedido como enviado.</p>}
 </fieldset>
 
@@ -35,6 +38,13 @@ const savedReceipt = order.shipping_receipt_key ? `/api/admin/dispatch-file?code
   .shalom-inputs { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 9px; }
   .shalom-inputs input { width: 100%; min-width: 0; }
   .shalom-reading { font-size: .8rem; margin: 0; }
+  .shalom-status { display: flex; align-items: flex-start; gap: 7px; }
+  .shalom-spinner { display: none; flex: none; margin-top: .1em; color: var(--purple); }
+  fieldset[data-shalom-reading] .shalom-spinner { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    fieldset[data-shalom-reading] .shalom-spinner { animation: shalom-spin .8s linear infinite; }
+  }
+  @keyframes shalom-spin { to { transform: rotate(1turn); } }
   .button { justify-self: start; }
   @media (max-width: 420px) { .shalom-inputs { grid-template-columns: minmax(0, 1fr); } }
 </style>

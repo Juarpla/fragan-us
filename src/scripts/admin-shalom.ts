@@ -8,6 +8,7 @@ export function bindShalomReceipts(panel: HTMLElement) {
     const group = form.querySelector<HTMLElement>('[data-shalom-fields]');
     if (!group) return;
     return {
+      group,
       number: group.querySelector<HTMLInputElement>('input[name=shalomNumber]')!,
       code: group.querySelector<HTMLInputElement>('input[name=shalomCode]')!,
       status: group.querySelector<HTMLElement>('[data-shalom-status]')!,
@@ -15,14 +16,21 @@ export function bindShalomReceipts(panel: HTMLElement) {
     };
   }
 
-  async function scan(form: HTMLFormElement, state: NonNullable<ReturnType<typeof fields>>, source: File | string) {
+  type ScanFields = NonNullable<ReturnType<typeof fields>>;
+
+  function setReading({ group, button }: ScanFields, reading: boolean) {
+    group.toggleAttribute('data-shalom-reading', reading);
+    button.disabled = reading;
+  }
+
+  async function scan(form: HTMLFormElement, state: ScanFields, source: File | string) {
     scans.get(form)?.abort();
     const controller = new AbortController();
     scans.set(form, controller);
     const { signal } = controller;
     const timeout = window.setTimeout(() => controller.abort(), 35_000);
-    const { number, code, status, button } = state;
-    button.disabled = true;
+    const { number, code, status } = state;
+    setReading(state, true);
     status.textContent = 'Leyendo el comprobante…';
     try {
       if (source instanceof File && source.size > maxImageBytes) {
@@ -38,8 +46,10 @@ export function bindShalomReceipts(panel: HTMLElement) {
         file = source;
       }
       const { readShalomReceipt } = await import('./shalom-receipt-reader');
+      signal.throwIfAborted();
       const detected = await readShalomReceipt(file, signal);
-      if (scans.get(form) !== controller || signal.aborted) return;
+      if (scans.get(form) !== controller) return;
+      signal.throwIfAborted();
       const incoming = [[number, detected.number], [code, detected.code]] as const;
       const disagrees = incoming.some(([field, value]) => value && field.value.trim() && field.value.trim().toUpperCase() !== value);
       for (const [field, value] of incoming) {
@@ -56,12 +66,16 @@ export function bindShalomReceipts(panel: HTMLElement) {
           ? 'Detectamos un dato. Puedes revisarlo y añadir el otro.'
           : 'No pudimos leer los datos. Puedes ingresarlos si los tienes.';
     } catch {
-      if (scans.get(form) === controller) status.textContent = 'No pudimos leer el comprobante. Puedes escribir los datos.';
+      if (scans.get(form) === controller) {
+        status.textContent = signal.aborted
+          ? 'La lectura tardó demasiado. Vuelve a intentarlo o escribe los datos.'
+          : 'No pudimos leer el comprobante. Puedes escribir los datos.';
+      }
     } finally {
       window.clearTimeout(timeout);
       if (scans.get(form) === controller) {
         scans.delete(form);
-        button.disabled = false;
+        setReading(state, false);
       }
     }
   }
@@ -75,7 +89,6 @@ export function bindShalomReceipts(panel: HTMLElement) {
     const file = input.files?.[0];
     scans.get(form)?.abort();
     scans.delete(form);
-    state.button.disabled = false;
     state.button.hidden = !file && !state.button.dataset.readShalom;
     for (const field of [state.number, state.code]) {
       if (!field.value || field.value === field.defaultValue || field.value === field.dataset.scannedValue) {
@@ -83,7 +96,10 @@ export function bindShalomReceipts(panel: HTMLElement) {
       }
     }
     if (file) void scan(form, state, file);
-    else state.status.textContent = hint;
+    else {
+      setReading(state, false);
+      state.status.textContent = hint;
+    }
   });
 
   panel.addEventListener('click', event => {
