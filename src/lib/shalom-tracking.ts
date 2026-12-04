@@ -8,19 +8,6 @@ const orderNumber = new RegExp(`^${shalomNumberPattern}$`);
 const orderCode = new RegExp(`^${shalomCodePattern}$`);
 const trackingId = new RegExp(`^${shalomIdPattern}$`);
 
-export const shalomStages = {
-  origin: 'En origen',
-  transit: 'En tránsito',
-  destination: 'En destino',
-  delivered: 'Entregado',
-} as const;
-
-export type ShalomStage = keyof typeof shalomStages;
-
-export function isShalomStage(value: unknown): value is ShalomStage {
-  return typeof value === 'string' && Object.hasOwn(shalomStages, value);
-}
-
 export function readShalomTrackingId(value: string) {
   if (trackingId.test(value)) return value;
   if (/^[0-9]{7,15}\/[A-Za-z0-9]{4,16}\/[0-9]{1,2}\/?$/.test(value)) return value.split('/')[0];

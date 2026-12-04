@@ -1,18 +1,14 @@
 ---
-import { ArrowUpRight, ChevronDown, Copy } from '@lucide/astro';
-import ShalomCarrierProgress from './ShalomCarrierProgress.astro';
-import { shalomTrackingLink, shalomTrackingUrl, type ShalomStage, type ShalomTracking } from '../lib/shalom-tracking';
+import { ArrowUpRight, Copy } from '@lucide/astro';
+import { shalomTrackingLink, shalomTrackingUrl, type ShalomTracking } from '../lib/shalom-tracking';
 
 interface Props {
-  orderCode: string;
   tracking: ShalomTracking;
   trackingId: string | null;
-  stage: ShalomStage | null;
-  checkedAt: string | null;
   hasReceipt: boolean;
 }
 
-const { orderCode, tracking, trackingId, stage, checkedAt, hasReceipt } = Astro.props;
+const { tracking, trackingId, hasReceipt } = Astro.props;
 const officialLink = shalomTrackingLink(trackingId, tracking.code);
 const values = [
   { label: 'N.º de orden', value: tracking.number, feedback: 'Número de orden copiado.' },
@@ -36,60 +32,12 @@ const values = [
       </dd>
     </div>)}
   </dl>}
-  <div class="shalom-actions">
-    <details class="shalom-details" data-shalom-refresh={`/api/orders/shalom-status/${orderCode}`}>
-      <summary class="button secondary">Consultar estado registrado <ChevronDown size={16} aria-hidden="true" /></summary>
-      <p class="muted shalom-query-message" role="status" data-shalom-query-message></p>
-      <div data-shalom-result>
-        <div data-shalom-skeleton class="shalom-skeleton" hidden aria-hidden="true">
-          {Array.from({ length: 4 }, () => <span><i></i><b></b></span>)}
-        </div>
-        <ShalomCarrierProgress {stage} {checkedAt} />
-      </div>
-    </details>
-    <a class="button secondary" href={officialLink} target="_blank" rel="noopener noreferrer">
-      Rastrear en Shalom <ArrowUpRight size={16} aria-hidden="true" />
-    </a>
-  </div>
+  <a class="button secondary shalom-link" href={officialLink} target="_blank" rel="noopener noreferrer">
+    Rastrear en Shalom <ArrowUpRight size={16} aria-hidden="true" />
+  </a>
   <p class="muted shalom-copy-status" role="status" data-copy-message></p>
   <input aria-label="Dato de rastreo para copiar" readonly data-copy-fallback hidden />
 </section>
-
-<script>
-  const details = document.querySelector<HTMLDetailsElement>('[data-shalom-refresh]');
-  const endpoint = details?.dataset.shalomRefresh;
-  const result = details?.querySelector<HTMLElement>('[data-shalom-result]');
-  const skeleton = result?.querySelector<HTMLElement>('[data-shalom-skeleton]');
-  const message = details?.querySelector<HTMLElement>('[data-shalom-query-message]');
-  let progress = result?.querySelector<HTMLElement>('[data-shalom-progress]');
-
-  if (details && endpoint && result && skeleton && message) {
-    details.addEventListener('toggle', async () => {
-      if (!details.open || !skeleton.hidden || !progress) return;
-      result.setAttribute('aria-busy', 'true');
-      progress.hidden = true;
-      skeleton.hidden = false;
-      message.textContent = 'Consultando el estado registrado…';
-
-      try {
-        const response = await fetch(endpoint, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
-        if (!response.ok) throw new Error();
-        const updated = new DOMParser().parseFromString(await response.text(), 'text/html')
-          .querySelector<HTMLElement>('[data-shalom-progress]');
-        if (!updated) throw new Error();
-        progress.replaceWith(updated);
-        progress = updated;
-        message.textContent = '';
-      } catch {
-        message.textContent = 'No pudimos actualizar el estado registrado. Puedes volver a abrir esta sección o rastrear en Shalom.';
-      } finally {
-        progress.hidden = false;
-        skeleton.hidden = true;
-        result.removeAttribute('aria-busy');
-      }
-    });
-  }
-</script>
 
 <style>
   .shalom-tracking { margin-block: 12px; }
@@ -100,22 +48,7 @@ const values = [
   .shalom-tracking dd { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 0; }
   .shalom-tracking code { font-size: .9375rem; font-weight: 750; user-select: all; }
   .shalom-tracking .icon-button { flex: none; }
-  .shalom-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin-top: 10px; }
-  .shalom-details[open] { flex-basis: 100%; }
-  .shalom-details summary { width: fit-content; list-style: none; }
-  .shalom-details summary::-webkit-details-marker { display: none; }
-  .shalom-details[open] summary svg { transform: rotate(180deg); }
-  .shalom-query-message { margin: 8px 0 0; }
-  .shalom-query-message:empty { margin: 0; }
-  .shalom-skeleton { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 12px 0; }
-  .shalom-skeleton span { display: grid; justify-items: center; gap: 8px; }
-  .shalom-skeleton :is(i, b) { display: block; background: var(--line); border-radius: 100vw; }
-  .shalom-skeleton i { width: 22px; height: 22px; }
-  .shalom-skeleton b { width: 64%; max-width: 4.5rem; height: .65rem; }
-  @media (prefers-reduced-motion: no-preference) {
-    .shalom-skeleton { animation: shalom-loading 1.3s ease-in-out infinite alternate; }
-  }
-  @keyframes shalom-loading { to { opacity: .45; } }
+  .shalom-link { margin-top: 10px; }
   .shalom-copy-status { margin: 6px 0 0; }
   .shalom-copy-status:empty { margin: 0; }
   @media (min-width: 365px) {

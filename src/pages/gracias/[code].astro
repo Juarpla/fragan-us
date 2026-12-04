@@ -13,12 +13,12 @@ import { publicStoreOrigin, storeEnv } from '../../lib/runtime';
 const code = Astro.params.code;
 type OrderStatus = Pick<OrderRow, 'order_code' | 'customer_name' | 'items_json' | 'total_cents' | 'status' | 'is_demo' | 'created_at' | 'preparation_started_at' |
   'shipped_at' | 'pickup_password' | 'shipping_receipt_key' | 'shipping_method' | 'shalom_order_number' | 'shalom_order_code' |
-  'shalom_tracking_id' | 'shalom_carrier_stage' | 'shalom_stage_checked_at'>;
+  'shalom_tracking_id'>;
 const db = storeEnv.DB;
 const order = validCode(code) && db && await expireReservations(db).then(() => db.prepare(
   `SELECT order_code, customer_name, items_json, total_cents, status, is_demo, created_at, preparation_started_at,
     shipped_at, pickup_password, shipping_receipt_key, shipping_method, shalom_order_number, shalom_order_code,
-    shalom_tracking_id, shalom_carrier_stage, shalom_stage_checked_at FROM orders WHERE order_code = ?`,
+    shalom_tracking_id FROM orders WHERE order_code = ?`,
 ).bind(code).first<OrderStatus>());
 if (!order) Astro.response.status = 404;
 Astro.response.headers.set('Cache-Control', 'private, no-store');
@@ -69,8 +69,8 @@ const shareDescription = 'Consulta el estado de tu pedido y los datos de envío 
         <code class="order-code">{order.order_code}</code>
         {order.status !== 'CANCELLED' && <OrderTimeline order={order} />}
         {order.status === 'SHIPPED' && order.shipping_method === 'SHALOM' &&
-          <ShalomTracking orderCode={order.order_code} tracking={{ number: order.shalom_order_number, code: order.shalom_order_code }}
-            trackingId={order.shalom_tracking_id} stage={order.shalom_carrier_stage} checkedAt={order.shalom_stage_checked_at}
+          <ShalomTracking tracking={{ number: order.shalom_order_number, code: order.shalom_order_code }}
+            trackingId={order.shalom_tracking_id}
             hasReceipt={Boolean(order.shipping_receipt_key)} />}
         <details class="order-items">
           <summary>Detalle del pedido</summary>

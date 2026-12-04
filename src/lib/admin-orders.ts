@@ -25,7 +25,7 @@ export function orderWhatsApp(order: OrderRow, origin: string) {
     const destination = carrier && !address.toLowerCase().startsWith(carrier.toLowerCase() + ' · ')
       ? `${carrier} · ${address}` : address;
     const noticeText = `${intro}\n\n${orderCustomerLine(order.customer_name)}\n📍 Destino: ${destination}\n\n${tracking}`;
-    return { label: shipped ? 'Avisar del envío' : 'Avisar de la confirmación', href: link(noticeText), noticeText };
+    return { label: shipped ? 'Avisar del envío al cliente' : 'Avisar de la confirmación', href: link(noticeText), noticeText };
   }
 
   const details = orderShareDetails(code, order.customer_name);

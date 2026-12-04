@@ -1,7 +1,6 @@
 ---
 import { ArrowUpRight, Copy, Truck } from '@lucide/astro';
 import AdminShalomFields from './AdminShalomFields.astro';
-import AdminShalomVerification from './AdminShalomVerification.astro';
 import { adminDate, orderWhatsApp } from '../lib/admin-orders';
 import AdminSupplierQuotes from './AdminSupplierQuotes.astro';
 import { orderProductLabel, type QuoteLine } from '../lib/supplier-quotes';
@@ -10,6 +9,7 @@ import { documentFormat } from '../lib/checkout-document';
 import { shippingLabels } from '../lib/http';
 import { orderItems, orderStatusLabel, type OrderRow } from '../lib/orders';
 import { maxPackingPhotos, packingPhotoKeys, packingPhotoUrl } from '../lib/packing-photos';
+import { shalomTrackingLink } from '../lib/shalom-tracking';
 import { publicStoreOrigin } from '../lib/runtime';
 
 interface Props {
@@ -28,7 +28,6 @@ const origin = publicStoreOrigin(Astro.url);
   {orders.length ? orders.map(order => {
     const whatsApp = orderWhatsApp(order, origin);
     const shipped = order.status === 'SHIPPED';
-    const verifyShalom = shipped && order.shipping_method === 'SHALOM';
     const photoKeys = packingPhotoKeys(order.packing_photo_keys);
     const receiptView = `/api/admin/dispatch-file?code=${order.order_code}`;
     const documentLabel = documentFormat(order.document_type)?.label ?? 'Documento';
@@ -41,7 +40,7 @@ const origin = publicStoreOrigin(Astro.url);
       `Destino: ${order.shipping_address ? `${order.shipping_method === 'SHALOM' ? 'Shalom · ' : ''}${order.shipping_address}` : order.city}`,
       ...perfumes.map(perfume => `Perfume: ${perfume}`),
     ].map(line => `• ${line}`).join('\n');
-    return <article class:list={['admin-record admin-order', verifyShalom && 'has-shalom-verification']} data-copy-region>
+    return <article class="admin-record admin-order" data-copy-region>
       <header class="admin-order-heading">
         <div><h3>{order.order_code}</h3><p class="muted">{adminDate(order.created_at)}{order.is_demo === 1 && ' · Prueba'}</p></div>
         <div><strong>{money(order.total_cents)}</strong>{order.payment_method && <p class="muted">{order.payment_method}</p>}</div>
@@ -61,7 +60,11 @@ const origin = publicStoreOrigin(Astro.url);
         {!shipped && order.receipt_r2_key && <a class="button secondary" href={`/api/admin/receipt?code=${order.order_code}`} rel="noreferrer" target="_blank">Ver comprobante de pago</a>}
         {['PENDING_VERIFICATION', 'PAID', 'PACKING', 'SHIPPED'].includes(order.status) && <button class="button secondary" type="button" data-copy-value={dispatchData} data-copy-success="Datos de envío copiados."><Copy size={16} aria-hidden="true" /> Copiar datos de envío</button>}
         {order.is_demo !== 1 && <a class="button secondary" href={whatsApp.href} rel="noreferrer" target="_blank">{whatsApp.label} <ArrowUpRight size={15} aria-hidden="true" /></a>}
-        {order.is_demo !== 1 && whatsApp.noticeText && <button class="button secondary" type="button" data-copy-value={whatsApp.noticeText} data-copy-success="Aviso copiado."><Copy size={16} aria-hidden="true" /> Copiar aviso</button>}
+        {order.is_demo !== 1 && whatsApp.noticeText && <button class="button secondary" type="button" data-copy-value={whatsApp.noticeText} data-copy-success="Aviso copiado."><Copy size={16} aria-hidden="true" /> Copiar aviso al cliente</button>}
+        {shipped && order.shipping_method === 'SHALOM' && <a class="button secondary"
+          href={shalomTrackingLink(order.shalom_tracking_id, order.shalom_order_code)} target="_blank" rel="noreferrer">
+          Verificar en Shalom <ArrowUpRight size={15} aria-hidden="true" />
+        </a>}
         {['PENDING_CONFIRMATION', 'PENDING_VERIFICATION'].includes(order.status) && <button class="button secondary" data-order={order.order_code} data-action="cancel">Cancelar pedido</button>}
       </div>
       <p class="error-message" role="alert"></p>
@@ -118,7 +121,6 @@ const origin = publicStoreOrigin(Astro.url);
           <p class="error-message" role="alert"></p>
         </form>
       </details>}
-      {verifyShalom && <AdminShalomVerification {order} />}
     </article>;
   }) : <p class="admin-empty">{query ? 'No se encontraron pedidos con estos datos.' : filter === 'ARCHIVE' ? 'Aún no hay pedidos en el historial.' : 'No hay pedidos en esta etapa.'}</p>}
   {(page > 1 || hasNext) && <nav class="checkout-actions" aria-label="Páginas de pedidos">
@@ -128,7 +130,6 @@ const origin = publicStoreOrigin(Astro.url);
 </div>
 
 <style>
-  .has-shalom-verification { grid-template-columns: minmax(0, 1fr); }
   .admin-dispatch-receipt { display: grid; justify-items: start; gap: 8px; }
   .admin-dispatch-receipt img { display: block; width: min(100%, 180px); height: auto; aspect-ratio: 3 / 2; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; }
   .admin-dispatch .admin-packing-gallery { margin-top: 0; }

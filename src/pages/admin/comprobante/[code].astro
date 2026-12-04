@@ -37,8 +37,8 @@ const photos = order ? packingPhotoKeys(order.packing_photo_keys) : [];
         <a class="button primary" href={download} download><Download size={17} aria-hidden="true" /> Descargar comprobante</a>
         <button class="button secondary" type="button" data-copy-value={new URL(download, origin).href} data-copy-success="Enlace copiado."><Link2 size={17} aria-hidden="true" /> Copiar enlace</button>
         <button class="button secondary" type="button" data-copy-proof hidden><ImageIcon size={17} aria-hidden="true" /> Copiar imagen</button>
-        {order.is_demo !== 1 && whatsapp && <a class="button whatsapp-support" href={whatsapp.href} target="_blank" rel="noreferrer"><MessageCircle size={17} aria-hidden="true" /> Avisar del envío</a>}
-        {order.is_demo !== 1 && whatsapp && whatsapp.noticeText && <button class="button secondary" type="button" data-copy-value={whatsapp.noticeText} data-copy-success="Aviso copiado."><Copy size={17} aria-hidden="true" /> Copiar aviso</button>}
+        {order.is_demo !== 1 && whatsapp && <a class="button whatsapp-support" href={whatsapp.href} target="_blank" rel="noreferrer"><MessageCircle size={17} aria-hidden="true" /> {whatsapp.label}</a>}
+        {order.is_demo !== 1 && whatsapp && whatsapp.noticeText && <button class="button secondary" type="button" data-copy-value={whatsapp.noticeText} data-copy-success="Aviso copiado."><Copy size={17} aria-hidden="true" /> Copiar aviso al cliente</button>}
       </div>
       <p class="muted admin-copy-status" role="status" data-copy-message></p>
       <textarea class="admin-copy-fallback" aria-label="Texto para copiar" data-copy-fallback readonly hidden></textarea>
