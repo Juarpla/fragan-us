@@ -43,6 +43,9 @@ export interface OrderRow {
   shipping_receipt_key: string | null;
   shalom_order_number: string | null;
   shalom_order_code: string | null;
+  shalom_tracking_id: string | null;
+  shalom_carrier_stage: import('./shalom-tracking').ShalomStage | null;
+  shalom_stage_checked_at: string | null;
   packing_photo_keys: string;
   pickup_password: string | null;
   archive_at: string | null;

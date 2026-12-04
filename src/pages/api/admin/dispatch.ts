@@ -4,11 +4,12 @@ import { imageFormat, maxImageBytes, readImageForm } from '../../../lib/images';
 import type { OrderRow } from '../../../lib/orders';
 import { maxPackingPhotoBytes, maxPackingPhotos, packingPhotoKeys } from '../../../lib/packing-photos';
 import { storeEnv } from '../../../lib/runtime';
-import { shalomTrackingInput } from '../../../lib/shalom-tracking';
+import { isShalomStage, readShalomTrackingId, shalomTrackingInput } from '../../../lib/shalom-tracking';
 
 const allowed = ['PAID', 'PACKING', 'SHIPPED'];
 type Dispatch = Pick<OrderRow, 'status' | 'shipping_method' | 'shipping_receipt_key' | 'pickup_password' |
-  'packing_photo_keys' | 'shalom_order_number' | 'shalom_order_code'>;
+  'packing_photo_keys' | 'shalom_order_number' | 'shalom_order_code' |
+  'shalom_tracking_id' | 'shalom_carrier_stage' | 'shalom_stage_checked_at'>;
 
 export const POST: APIRoute = async ({ request }) => {
   const denied = await guardAdmin(request, storeEnv);
@@ -31,7 +32,8 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ error: 'Ingresa la clave de recojo tal como aparece en el comprobante.' }, 400);
   }
   const getOrder = () => db.prepare(`SELECT status, shipping_method, shipping_receipt_key, pickup_password,
-    packing_photo_keys, shalom_order_number, shalom_order_code FROM orders WHERE order_code = ?`)
+    packing_photo_keys, shalom_order_number, shalom_order_code,
+    shalom_tracking_id, shalom_carrier_stage, shalom_stage_checked_at FROM orders WHERE order_code = ?`)
     .bind(code).first<Dispatch>();
   const uploaded: { key: string; file: File }[] = [];
   const remove = (keys: string[]) => keys.length ? bucket.delete(keys).catch(() => undefined) : Promise.resolve();
@@ -49,7 +51,10 @@ export const POST: APIRoute = async ({ request }) => {
         form.get('previousPassword') !== (order.pickup_password ?? '') ||
         (form.get('previousPhotos') ?? '[]') !== order.packing_photo_keys ||
         (form.get('previousShalomNumber') ?? '') !== (order.shalom_order_number ?? '') ||
-        (form.get('previousShalomCode') ?? '') !== (order.shalom_order_code ?? '')) {
+        (form.get('previousShalomCode') ?? '') !== (order.shalom_order_code ?? '') ||
+        (form.get('previousShalomTrackingId') ?? '') !== (order.shalom_tracking_id ?? '') ||
+        (form.get('previousShalomStage') ?? '') !== (order.shalom_carrier_stage ?? '') ||
+        (form.get('previousShalomCheckedAt') ?? '') !== (order.shalom_stage_checked_at ?? '')) {
       return json({ error: 'Los datos de envío cambiaron. Actualiza el panel.' }, 409);
     }
     const pickupPassword = entry === null ? order.pickup_password : password;
@@ -60,6 +65,20 @@ export const POST: APIRoute = async ({ request }) => {
       )
       : { number: null, code: null };
     if (!tracking) return json({ error: 'Revisa el número de orden de Shalom y su código de cuatro caracteres.' }, 400);
+
+    const idEntry = order.shipping_method === 'SHALOM' ? form.get('shalomTrackingId') ?? order.shalom_tracking_id : null;
+    const trackingId = typeof idEntry === 'string' ? readShalomTrackingId(idEntry.trim()) : null;
+    if (idEntry && !(typeof idEntry === 'string' && (!idEntry.trim() || trackingId))) {
+      return json({ error: 'Ingresa el identificador del QR o un enlace oficial de Shalom.' }, 400);
+    }
+    const stageEntry = order.shipping_method === 'SHALOM' && order.status === 'SHIPPED'
+      ? form.get('shalomStage') ?? order.shalom_carrier_stage : null;
+    if (stageEntry && !isShalomStage(stageEntry)) return json({ error: 'Selecciona un estado de Shalom válido.' }, 400);
+    const sameShipment = trackingId === order.shalom_tracking_id &&
+      tracking.number === order.shalom_order_number && tracking.code === order.shalom_order_code;
+    const verified = form.get('recheckShalomStage') === 'yes' || stageEntry !== order.shalom_carrier_stage;
+    const carrierStage = isShalomStage(stageEntry) && (sameShipment || verified) ? stageEntry : null;
+    const checkedAt = carrierStage ? verified ? new Date().toISOString() : order.shalom_stage_checked_at : null;
 
     const file = form.get('receipt');
     let key = order.shipping_receipt_key;
@@ -90,17 +109,22 @@ export const POST: APIRoute = async ({ request }) => {
     expected = {
       status, shipping_method: order.shipping_method, shipping_receipt_key: key, pickup_password: pickupPassword,
       packing_photo_keys: photosSnapshot, shalom_order_number: tracking.number, shalom_order_code: tracking.code,
+      shalom_tracking_id: trackingId, shalom_carrier_stage: carrierStage, shalom_stage_checked_at: checkedAt,
     };
 
     for (const entry of uploaded) {
       await bucket.put(entry.key, entry.file, { httpMetadata: { contentType: entry.file.type } });
     }
     const update = await db.prepare(`UPDATE orders SET status = ?, shipping_receipt_key = ?, pickup_password = ?,
-      packing_photo_keys = ?, shalom_order_number = ?, shalom_order_code = ?
+      packing_photo_keys = ?, shalom_order_number = ?, shalom_order_code = ?,
+      shalom_tracking_id = ?, shalom_carrier_stage = ?, shalom_stage_checked_at = ?
       WHERE order_code = ? AND status = ? AND shipping_method = ? AND shipping_receipt_key IS ? AND pickup_password IS ?
-        AND packing_photo_keys = ? AND shalom_order_number IS ? AND shalom_order_code IS ?`)
-      .bind(status, key, pickupPassword, photosSnapshot, tracking.number, tracking.code, code, order.status, order.shipping_method,
-        order.shipping_receipt_key, order.pickup_password, order.packing_photo_keys, order.shalom_order_number, order.shalom_order_code).run();
+        AND packing_photo_keys = ? AND shalom_order_number IS ? AND shalom_order_code IS ?
+        AND shalom_tracking_id IS ? AND shalom_carrier_stage IS ? AND shalom_stage_checked_at IS ?`)
+      .bind(status, key, pickupPassword, photosSnapshot, tracking.number, tracking.code, trackingId, carrierStage, checkedAt,
+        code, order.status, order.shipping_method, order.shipping_receipt_key, order.pickup_password,
+        order.packing_photo_keys, order.shalom_order_number, order.shalom_order_code,
+        order.shalom_tracking_id, order.shalom_carrier_stage, order.shalom_stage_checked_at).run();
     if (!update.meta.changes) {
       await remove(uploaded.map(entry => entry.key));
       return json({ error: 'El pedido cambió. Actualiza el panel.' }, 409);
@@ -112,7 +136,8 @@ export const POST: APIRoute = async ({ request }) => {
     if (expected && saved && saved.status === expected.status && saved.shipping_receipt_key === expected.shipping_receipt_key &&
         saved.pickup_password === expected.pickup_password && saved.packing_photo_keys === expected.packing_photo_keys &&
         saved.shipping_method === expected.shipping_method && saved.shalom_order_number === expected.shalom_order_number &&
-        saved.shalom_order_code === expected.shalom_order_code) {
+        saved.shalom_order_code === expected.shalom_order_code && saved.shalom_tracking_id === expected.shalom_tracking_id &&
+        saved.shalom_carrier_stage === expected.shalom_carrier_stage && saved.shalom_stage_checked_at === expected.shalom_stage_checked_at) {
       await remove(superseded);
       return json({ ok: true });
     }

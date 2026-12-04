@@ -2,9 +2,10 @@ import jsQR from 'jsqr';
 import { createWorker, OEM, PSM } from 'tesseract.js';
 import workerUrl from 'tesseract.js/dist/worker.min.js?url';
 import coreUrl from 'tesseract.js-core/tesseract-core-lstm.wasm.js?url';
-import type { ShalomTracking } from '../lib/shalom-tracking';
+import { readShalomTrackingId, type ShalomTracking } from '../lib/shalom-tracking';
 
 const emptyTracking: ShalomTracking = { number: null, code: null };
+type ReceiptTracking = ShalomTracking & { trackingId: string | null };
 const complete = (tracking: ShalomTracking) => Boolean(tracking.number && tracking.code);
 
 function unique(values: string[]): string | null {
@@ -52,10 +53,9 @@ function crop(source: HTMLCanvasElement, fraction: number, grayscale = false, in
   return { canvas, context };
 }
 
-function qrOrderNumber(canvas: HTMLCanvasElement): string | null {
-  const { canvas: working, context } = crop(canvas, .66);
-  const image = context.getImageData(0, 0, working.width, working.height);
-  const scan = () => jsQR(image.data, working.width, working.height, { inversionAttempts: 'dontInvert' })?.data;
+function qrData({ canvas, context }: ReturnType<typeof makeCanvas>) {
+  const image = context.getImageData(0, 0, canvas.width, canvas.height);
+  const scan = () => jsQR(image.data, canvas.width, canvas.height, { inversionAttempts: 'dontInvert' })?.data;
   let result = scan();
   if (!result) {
     for (let i = 0; i < image.data.length; i += 4) {
@@ -64,7 +64,21 @@ function qrOrderNumber(canvas: HTMLCanvasElement): string | null {
     }
     result = scan();
   }
-  return result ? numberFromQr(result) : null;
+  return result;
+}
+
+function readQr(canvas: HTMLCanvasElement) {
+  const upper = qrData(crop(canvas, .66));
+  if (upper) return upper;
+
+  // Printed Shalom tickets place the QR below the order details, slightly to the right.
+  const width = canvas.width * .32;
+  const height = canvas.height * .19;
+  const focused = makeCanvas(520, Math.ceil(520 * height / width));
+  focused.context.filter = 'grayscale(1)';
+  focused.context.drawImage(canvas, canvas.width * .40, canvas.height * .17,
+    width, height, 0, 0, focused.canvas.width, focused.canvas.height);
+  return qrData(focused) ?? '';
 }
 
 function consensus(values: (string | null)[]) {
@@ -113,7 +127,7 @@ async function readImage(canvas: HTMLCanvasElement, signal: AbortSignal, first =
     const supported = (header.number || centered.number || first.number) && (header.code || centered.code || first.code);
     const last = await recognize(crop(canvas, supported ? .34 : 1, true).canvas);
     return {
-      number: first.number ?? consensus([header.number, centered.number, last.number]) ?? qrOrderNumber(canvas),
+      number: first.number ?? consensus([header.number, centered.number, last.number]),
       code: first.code ?? consensus([header.code, centered.code, last.code]),
     };
   } finally {
@@ -121,7 +135,7 @@ async function readImage(canvas: HTMLCanvasElement, signal: AbortSignal, first =
   }
 }
 
-async function readPdf(file: Blob, signal: AbortSignal): Promise<ShalomTracking> {
+async function readPdf(file: Blob, signal: AbortSignal): Promise<ReceiptTracking> {
   const [{ getDocument, GlobalWorkerOptions }, { default: pdfWorkerUrl }] = await Promise.all([
     import('pdfjs-dist/legacy/build/pdf.mjs'),
     import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url'),
@@ -131,20 +145,22 @@ async function readPdf(file: Blob, signal: AbortSignal): Promise<ShalomTracking>
   const loading = getDocument({ data: new Uint8Array(await file.arrayBuffer()), enableXfa: false, useWasm: false });
   try {
     const pdf = await untilAbort(loading.promise, signal);
-    let partial = emptyTracking;
+    let partial: ReceiptTracking = { ...emptyTracking, trackingId: null };
     for (let index = 1; index <= Math.min(2, pdf.numPages); index++) {
       const page = await untilAbort(pdf.getPage(index), signal);
       const text = await untilAbort(page.getTextContent(), signal);
       const extracted = trackingFromText(text.items.map(item => 'str' in item ? item.str + (item.hasEOL ? '\n' : ' ') : '').join(''));
-      if (complete(extracted)) return extracted;
       const bounds = page.getViewport({ scale: 1 });
       const scale = Math.min(2.5, 720 / Math.min(bounds.width, bounds.height), 2000 / Math.max(bounds.width, bounds.height));
       const viewport = page.getViewport({ scale });
       const { canvas, context } = makeCanvas(Math.ceil(viewport.width), Math.ceil(viewport.height));
       await untilAbort(page.render({ canvas, canvasContext: context, viewport }).promise, signal);
-      const read = await readImage(canvas, signal, extracted);
-      if (complete(read)) return read;
-      if (!partial.number && !partial.code) partial = read;
+      const qr = readQr(canvas);
+      const read = complete(extracted) ? extracted
+        : await readImage(canvas, signal, { ...extracted, number: extracted.number ?? numberFromQr(qr) });
+      const result = { ...read, trackingId: readShalomTrackingId(qr) };
+      if (complete(result)) return result;
+      if (!partial.number && !partial.code && !partial.trackingId) partial = result;
     }
     return partial;
   } finally {
@@ -152,7 +168,7 @@ async function readPdf(file: Blob, signal: AbortSignal): Promise<ShalomTracking>
   }
 }
 
-export async function readShalomReceipt(file: Blob, signal: AbortSignal): Promise<ShalomTracking> {
+export async function readShalomReceipt(file: Blob, signal: AbortSignal): Promise<ReceiptTracking> {
   if (file.type === 'application/pdf') return readPdf(file, signal);
   const bitmap = await createImageBitmap(file);
   try {
@@ -160,7 +176,9 @@ export async function readShalomReceipt(file: Blob, signal: AbortSignal): Promis
     const scale = Math.min(1, 2000 / Math.max(bitmap.width, bitmap.height));
     const { canvas, context } = makeCanvas(Math.ceil(bitmap.width * scale), Math.ceil(bitmap.height * scale));
     context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    return await readImage(canvas, signal);
+    const qr = readQr(canvas);
+    const read = await readImage(canvas, signal, { number: numberFromQr(qr), code: null });
+    return { ...read, trackingId: readShalomTrackingId(qr) };
   } finally {
     bitmap.close();
   }

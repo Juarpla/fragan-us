@@ -1,14 +1,22 @@
 ---
-import { ArrowUpRight, Copy } from '@lucide/astro';
-import type { ShalomTracking } from '../lib/shalom-tracking';
-import { shalomTrackingUrl } from '../lib/shalom-tracking';
+import { ArrowUpRight, Check, ChevronDown, Copy } from '@lucide/astro';
+import { shalomStages, shalomTrackingLink, shalomTrackingUrl, type ShalomStage, type ShalomTracking } from '../lib/shalom-tracking';
 
 interface Props {
   tracking: ShalomTracking;
+  trackingId: string | null;
+  stage: ShalomStage | null;
+  checkedAt: string | null;
   hasReceipt: boolean;
 }
 
-const { tracking, hasReceipt } = Astro.props;
+const { tracking, trackingId, stage, checkedAt, hasReceipt } = Astro.props;
+const officialLink = shalomTrackingLink(trackingId, tracking.code);
+const stages = Object.entries(shalomStages);
+const currentStage = stages.findIndex(([id]) => id === stage);
+const checked = checkedAt && Number.isFinite(Date.parse(checkedAt))
+  ? new Intl.DateTimeFormat('es-PE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Lima' }).format(new Date(checkedAt))
+  : '';
 const values = [
   { label: 'N.º de orden', value: tracking.number, feedback: 'Número de orden copiado.' },
   { label: 'Código de orden', value: tracking.code, feedback: 'Código de orden copiado.' },
@@ -16,8 +24,9 @@ const values = [
 ---
 <section class="order-dispatch shalom-tracking" aria-labelledby="shalom-tracking-title" data-copy-region>
   <h2 id="shalom-tracking-title">Seguimiento con Shalom</h2>
-  <p class="muted">{values.length === 2
-    ? 'Ingresa estos datos en la web de Shalom.'
+  <p class="muted">{officialLink !== shalomTrackingUrl
+    ? 'Abre el rastreo oficial para consultar el estado en vivo.'
+    : values.length === 2 ? 'Ingresa estos datos en la web de Shalom.'
     : hasReceipt
       ? 'Consulta el comprobante de envío para encontrar el número y el código de orden.'
       : 'Shalom solicita el número y el código que figuran en su comprobante.'}</p>
@@ -30,9 +39,24 @@ const values = [
       </dd>
     </div>)}
   </dl>}
-  <a class="button secondary" href={shalomTrackingUrl} target="_blank" rel="noopener noreferrer">
-    Rastrear en Shalom <ArrowUpRight size={16} aria-hidden="true" />
-  </a>
+  <div class="shalom-actions">
+    <details class="shalom-details">
+      <summary class="button secondary">Consultar estado <ChevronDown size={16} aria-hidden="true" /></summary>
+      <ol class="shalom-stages" role="list" aria-label="Progreso del envío con Shalom">
+        {stages.map(([, label], index) => <li class:list={[index < currentStage && 'is-complete', index === currentStage && 'is-current']}
+          aria-current={index === currentStage ? 'step' : undefined}>
+          <span class="shalom-stage-marker" aria-hidden="true">{index < currentStage && <Check size={13} />}</span>
+          <span>{label}</span>
+        </li>)}
+      </ol>
+      <p class="muted shalom-stage-note">{stage && checked
+        ? <>Última verificación en Shalom <time datetime={checkedAt!}>{checked}</time>.</>
+        : 'El estado del transportista sigue pendiente de verificación. Puedes consultarlo directamente en Shalom.'}</p>
+    </details>
+    <a class="button secondary" href={officialLink} target="_blank" rel="noopener noreferrer">
+      Rastrear en Shalom <ArrowUpRight size={16} aria-hidden="true" />
+    </a>
+  </div>
   <p class="muted shalom-copy-status" role="status" data-copy-message></p>
   <input aria-label="Dato de rastreo para copiar" readonly data-copy-fallback hidden />
 </section>
@@ -46,7 +70,20 @@ const values = [
   .shalom-tracking dd { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 0; }
   .shalom-tracking code { font-size: .9375rem; font-weight: 750; user-select: all; }
   .shalom-tracking .icon-button { flex: none; }
-  .shalom-tracking .button { margin-top: 10px; }
+  .shalom-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin-top: 10px; }
+  .shalom-details[open] { flex-basis: 100%; }
+  .shalom-details summary { width: fit-content; list-style: none; }
+  .shalom-details summary::-webkit-details-marker { display: none; }
+  .shalom-details[open] summary svg { transform: rotate(180deg); }
+  .shalom-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; margin: 16px 0 8px; list-style: none; }
+  .shalom-stages li { display: grid; justify-items: center; align-content: start; gap: 6px; position: relative; color: var(--muted); text-align: center; font-size: .75rem; }
+  .shalom-stages li:not(:last-child)::after { content: ""; position: absolute; top: 10px; left: 50%; right: -50%; height: 2px; background: var(--line); }
+  .shalom-stages li.is-complete::after { background: var(--purple); }
+  .shalom-stage-marker { position: relative; z-index: 1; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface, #fff); }
+  .shalom-stages li.is-complete .shalom-stage-marker { border-color: var(--purple); color: var(--purple); }
+  .shalom-stages li.is-current { color: var(--purple-deep); font-weight: 750; }
+  .shalom-stages li.is-current .shalom-stage-marker { border-color: var(--purple); background: var(--purple); }
+  .shalom-stage-note { margin-bottom: 2px; }
   .shalom-copy-status { margin: 6px 0 0; }
   .shalom-copy-status:empty { margin: 0; }
   @media (min-width: 365px) {

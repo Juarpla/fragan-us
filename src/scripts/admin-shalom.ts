@@ -11,6 +11,7 @@ export function bindShalomReceipts(panel: HTMLElement) {
       group,
       number: group.querySelector<HTMLInputElement>('input[name=shalomNumber]')!,
       code: group.querySelector<HTMLInputElement>('input[name=shalomCode]')!,
+      trackingId: group.querySelector<HTMLInputElement>('input[name=shalomTrackingId]')!,
       status: group.querySelector<HTMLElement>('[data-shalom-status]')!,
       button: group.querySelector<HTMLButtonElement>('[data-read-shalom]')!,
     };
@@ -29,7 +30,7 @@ export function bindShalomReceipts(panel: HTMLElement) {
     scans.set(form, controller);
     const { signal } = controller;
     const timeout = window.setTimeout(() => controller.abort(), 35_000);
-    const { number, code, status } = state;
+    const { number, code, trackingId, status } = state;
     setReading(state, true);
     status.textContent = 'Leyendo el comprobante…';
     try {
@@ -50,7 +51,7 @@ export function bindShalomReceipts(panel: HTMLElement) {
       const detected = await readShalomReceipt(file, signal);
       if (scans.get(form) !== controller) return;
       signal.throwIfAborted();
-      const incoming = [[number, detected.number], [code, detected.code]] as const;
+      const incoming = [[number, detected.number], [code, detected.code], [trackingId, detected.trackingId]] as const;
       const disagrees = incoming.some(([field, value]) => value && field.value.trim() && field.value.trim().toUpperCase() !== value);
       for (const [field, value] of incoming) {
         if (!field.value.trim() && value) {
@@ -90,7 +91,7 @@ export function bindShalomReceipts(panel: HTMLElement) {
     scans.get(form)?.abort();
     scans.delete(form);
     state.button.hidden = !file && !state.button.dataset.readShalom;
-    for (const field of [state.number, state.code]) {
+    for (const field of [state.number, state.code, state.trackingId]) {
       if (!field.value || field.value === field.defaultValue || field.value === field.dataset.scannedValue) {
         field.value = file ? '' : field.defaultValue;
       }
