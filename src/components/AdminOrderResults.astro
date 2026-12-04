@@ -28,6 +28,7 @@ const origin = publicStoreOrigin(Astro.url);
   {orders.length ? orders.map(order => {
     const whatsApp = orderWhatsApp(order, origin);
     const shipped = order.status === 'SHIPPED';
+    const verifyShalom = shipped && order.shipping_method === 'SHALOM';
     const photoKeys = packingPhotoKeys(order.packing_photo_keys);
     const receiptView = `/api/admin/dispatch-file?code=${order.order_code}`;
     const documentLabel = documentFormat(order.document_type)?.label ?? 'Documento';
@@ -40,7 +41,7 @@ const origin = publicStoreOrigin(Astro.url);
       `Destino: ${order.shipping_address ? `${order.shipping_method === 'SHALOM' ? 'Shalom · ' : ''}${order.shipping_address}` : order.city}`,
       ...perfumes.map(perfume => `Perfume: ${perfume}`),
     ].map(line => `• ${line}`).join('\n');
-    return <article class="admin-record admin-order" data-copy-region>
+    return <article class:list={['admin-record admin-order', verifyShalom && 'has-shalom-verification']} data-copy-region>
       <header class="admin-order-heading">
         <div><h3>{order.order_code}</h3><p class="muted">{adminDate(order.created_at)}{order.is_demo === 1 && ' · Prueba'}</p></div>
         <div><strong>{money(order.total_cents)}</strong>{order.payment_method && <p class="muted">{order.payment_method}</p>}</div>
@@ -117,7 +118,7 @@ const origin = publicStoreOrigin(Astro.url);
           <p class="error-message" role="alert"></p>
         </form>
       </details>}
-      {shipped && order.shipping_method === 'SHALOM' && <AdminShalomVerification {order} />}
+      {verifyShalom && <AdminShalomVerification {order} />}
     </article>;
   }) : <p class="admin-empty">{query ? 'No se encontraron pedidos con estos datos.' : filter === 'ARCHIVE' ? 'Aún no hay pedidos en el historial.' : 'No hay pedidos en esta etapa.'}</p>}
   {(page > 1 || hasNext) && <nav class="checkout-actions" aria-label="Páginas de pedidos">
@@ -127,6 +128,7 @@ const origin = publicStoreOrigin(Astro.url);
 </div>
 
 <style>
+  .has-shalom-verification { grid-template-columns: minmax(0, 1fr); }
   .admin-dispatch-receipt { display: grid; justify-items: start; gap: 8px; }
   .admin-dispatch-receipt img { display: block; width: min(100%, 180px); height: auto; aspect-ratio: 3 / 2; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; }
   .admin-dispatch .admin-packing-gallery { margin-top: 0; }

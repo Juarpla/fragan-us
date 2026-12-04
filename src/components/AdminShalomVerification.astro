@@ -26,7 +26,7 @@ const verificationDate = verifiedAt && Number.isFinite(Date.parse(verifiedAt))
     <input type="hidden" name="trackingCode" value={order.shalom_order_code ?? ''} />
     <input type="hidden" name="previousStage" value={order.shalom_carrier_stage ?? ''} />
     <input type="hidden" name="previousCheckedAt" value={verifiedAt ?? ''} />
-    <label class="field">Estado verificado en Shalom
+    <label class="field">Estado en Shalom
       <select name="stage">
         <option value="">Sin verificar</option>
         {Object.entries(shalomStages).map(([value, label]) =>
@@ -44,8 +44,9 @@ const verificationDate = verifiedAt && Number.isFinite(Date.parse(verifiedAt))
 </section>
 
 <style>
-  .admin-shalom-verification { border-top: 1px solid var(--line); padding-top: 12px; }
-  .admin-shalom-verification form { display: grid; justify-items: start; gap: 9px; margin-top: 9px; }
-  .admin-shalom-verification form .field { width: min(100%, 280px); }
+  .admin-shalom-verification form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-top: 9px; }
+  .admin-shalom-verification form .field { flex: 0 1 170px; min-width: 0; }
+  .admin-shalom-verification select { width: 100%; min-height: 46px; }
+  .admin-shalom-verification .error-message { flex-basis: 100%; }
   .admin-shalom-verification .error-message:empty { display: none; }
 </style>
