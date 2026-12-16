@@ -33,7 +33,7 @@ def duration(stream):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", type=Path)
-    parser.add_argument("--motor", choices=("procedural", "opuscar"), default="procedural")
+    parser.add_argument("--motor", choices=("procedural", "opuscar"), default="opuscar")
     parser.add_argument("--audio", required=True, type=Path, help="Pista maestra de audio")
     parser.add_argument("--salida", required=True, type=Path)
     parser.add_argument("--workers", type=int, default=3)
@@ -54,8 +54,8 @@ def main():
         options = ["--from", str(first / FPS), "--to", str(end / FPS)]
     audio_stream = next(s for s in streams(audio) if s["codec_type"] == "audio")
     audio_duration = duration(audio_stream)
-    if not 0 < audio_duration <= 58 + Fraction(1, FPS):
-        raise ValueError("La pista maestra excede la duración admisible.")
+    if not 0 < audio_duration <= 58:
+        raise ValueError("La mezcla debe durar entre 0 y 58 s. Ajusta guion, voz y montaje antes de renderizar.")
 
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".render-", dir=out.parent) as temp:

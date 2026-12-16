@@ -34,7 +34,7 @@ En Fraganus se prefiere un acabado realista con escenas y movimiento creados par
 
 ## Clips generados con Agnes
 
-El guion y el storyboard determinan la cantidad de clips y su duración. Usa el conector de Agnes configurado para animar las imágenes de referencia de cada plano. Prepara las imágenes originales con ImageGen cuando la escena lo necesite. Usa referencias de continuidad para personajes, vestuario, objetos e iluminación. Pide una acción visible dentro de cada toma, como un gesto o la manipulación de un objeto, y revisa la continuidad, la anatomía, el encuadre y la acción antes de montar. Conserva los clips aprobados para reediciones de texto y montaje.
+El guion y el storyboard determinan la cantidad de clips y su duración. Usa el [cliente compartido de Agnes](controles.md#agnes) con AGNES_API_KEY para animar las imágenes de referencia de cada plano. Prepara las imágenes originales con ImageGen cuando la escena lo necesite. Usa referencias de continuidad para personajes, vestuario, objetos e iluminación. Pide una acción visible dentro de cada toma, como un gesto o la manipulación de un objeto, y revisa la continuidad, la anatomía, el encuadre y la acción antes de montar. Conserva los clips aprobados para reediciones de texto y montaje.
 
 Guarda el ID de cada generación. Si la API indica un tiempo estimado, úsalo para programar la primera consulta. En ausencia de una estimación, espera 60 a 90 segundos antes de la primera ronda y escalona las consultas de las tareas activas. Si llega un HTTP 429, pausa el seguimiento compartido, respeta `Retry-After` cuando esté disponible e incrementa la espera en su ausencia. Retoma las consultas con los mismos IDs. Registra los tiempos observados para ajustar el siguiente lote.
 
