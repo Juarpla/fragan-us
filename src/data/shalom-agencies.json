@@ -1,6 +1,6 @@
 {
-  "sourceVersion": "4553",
-  "checkedAt": "2026-12-15T07:48:23.951Z",
+  "sourceVersion": "4593",
+  "checkedAt": "2026-12-18T16:24:10.861Z",
   "agencies": [
     {"id":2,"ubigeo":"060701","name":"BAMBAMARCA","address":"AV. TUPAC AMARU 1105, REFERENCIA: AL COSTADO DEL PARADERO AL CUMBE","latitude":-6.677954,"longitude":-78.525601},
     {"id":3,"ubigeo":"010101","name":"CHACHAPOYAS CO DOS DE MAYO","address":"JR. DOS DE MAYO CDRA. 15 S/N CHACHAPOYAS, REFERENCIA: JUNTO A TERMINAL DE COMBIS ETSA","latitude":-6.238673,"longitude":-77.868008},
@@ -206,7 +206,7 @@
     {"id":312,"ubigeo":"250105","name":"PUCALLPA CO FEDERICO BASADRE","address":"CARRETERA FEDERICO BASADRE KM 6.800 YARINACOCHA - CORONEL PORTILLO - UCAYALI, REF. Entrada del Asentamiento Humano Alan Sisley/Al costado de la empresa JVJ Service Oriente SAC","latitude":-8.393748,"longitude":-74.588121},
     {"id":313,"ubigeo":"250105","name":"YARINACOCHA CENTRO","address":"JR. TUPAC AMARU, MZ. 50, LT. 07, REFERENCIA: A ESPALDA DE MAESTRANZA DE YARINACOCHA","latitude":-8.357749,"longitude":-74.57631},
     {"id":314,"ubigeo":"120302","name":"PERENE","address":"AV. MARGINAL S/N AA.VV SAN JACINTO - PERENE - CHANCHAMAYO - JUNIN, REF. ANTES DEL ULTIMO ROMPEMUELLE DE SAN JACINTO","latitude":-10.949522,"longitude":-75.223239},
-    {"id":315,"ubigeo":"060301","name":"CELENDIN","address":"JR. PEDRO ORTIZ MONTOYA 148, REFERENCIA: ESQUINA CON AV. AMAZONAS","latitude":-6.87148,"longitude":-78.143727},
+    {"id":315,"ubigeo":"060301","name":"CELENDIN","address":"JIRÓN SAN JUAN N.° 623. REF. ESQUINA CON JIRÓN JOSÉ GÁLVEZ Y A UNA CDRA. DEL PEDAGÓGICO.","latitude":-6.859815,"longitude":-78.144459},
     {"id":317,"ubigeo":"220909","name":"TARAPOTO LA BANDA DE SHILCAYO","address":"JR. PERÚ N°186, REFERENCIA: A 2 CDRS. DE LA PLAZA DE LA BANDA DE SHILCAYO","latitude":-6.49147,"longitude":-76.35514},
     {"id":318,"ubigeo":"220501","name":"LAMAS","address":"JR. 16 DE OCTUBRE N°1137, REFERENCIA: A LA ESPALDA DEL GRIFO VARGAS TELLO","latitude":-6.418743,"longitude":-76.51749},
     {"id":319,"ubigeo":"220910","name":"TARAPOTO JR. SARGENTO LOREZ","address":"JR. SARGENTO LOREZ N° 264, MORALES - SAN MARTIN, REF. A UNA CDRA. Y MEDIA DE LA PLAZA DE MORALES, FRENTE A VULCANO GAS","latitude":-6.477416,"longitude":-76.385222},
@@ -503,6 +503,7 @@
     {"id":736,"ubigeo":"080108","name":"AV. HUAYRUROPATA","address":"AV. TOMASA TITO CONDEMAYTA N1706, REF. AL COSTADO DEL TERMINAL DE SICUANI DE BUSES RÁPIDOS POR LA VIA DEL IPD","latitude":-13.527112,"longitude":-71.957251},
     {"id":741,"ubigeo":"080101","name":"COLLASUYO","address":"FRACCIÓN A, MZ. O - LT. 12. URB. UCCHULLO. REF. INGRESA POR LA AV. UNIVERSITARIA Y AVANZA UNA CDRA. DESDE LA PUERTA N.° 6 DE LA UNSAAC, EN DIRECCIÓN A LA AV. COLLASUYO.","latitude":-13.519445,"longitude":-71.960971},
     {"id":742,"ubigeo":"021001","name":"HUARI","address":"AV. CIRCUNVALACIÓN BAJA N.° 865. REF: FRENTE A LA PLAZA DE TOROS.","latitude":-9.346706,"longitude":-77.168945},
+    {"id":743,"ubigeo":"120101","name":"AV PALIAN","address":"AV. PALIÁN MZ. G - LT. 22, REF. A DOS CDRAS. DEL COLEGIO ASUNCIÓN DE PALIÁN","latitude":-12.032964,"longitude":-75.189687},
     {"id":745,"ubigeo":"140305","name":"MOCHUMI","address":"CALLE SAN MARTÍN N°448, REF. ALTURA DE LA COMISARÍA DE MOCHUMÍ.","latitude":-6.550806,"longitude":-79.86639},
     {"id":747,"ubigeo":"020105","name":"PALMIRA","address":"AV. CENTENARIO N°2371 – BARRIO PALMIRA, REF. AL COSTADO DE VENTA DE COMIDAS PLAZA NORTE","latitude":-9.501917,"longitude":-77.534778},
     {"id":752,"ubigeo":"100111","name":"CAYHUAYNA","address":"AV. PILCOMARCA N.° 133 - CAYHUAYNA - HUÁNUCO REFERENCIA: FRENTE AL GRIFO DELTA.","latitude":-9.95464,"longitude":-76.248556}
