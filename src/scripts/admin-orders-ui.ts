@@ -1,5 +1,6 @@
 import { save } from './admin-ui';
 import { bindSupplierQuotes } from './admin-supplier-quotes';
+import { maxPackingPhotoBytes, maxPackingPhotos } from '../lib/packing-photos';
 
 const panel = document.querySelector<HTMLElement>('[data-admin-orders]');
 
@@ -86,9 +87,18 @@ if (panel) {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-dispatch-form')) return;
     event.preventDefault();
-    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
-    void changeOrder(button, form.querySelector('[role=alert]')!, form.action, {
-      method: 'POST', body: new FormData(form),
-    }, 'Datos de envío guardados.');
+    const button = event.submitter instanceof HTMLButtonElement
+      ? event.submitter : form.querySelector<HTMLButtonElement>('button[value=ship]')!;
+    const alert = form.querySelector<HTMLElement>('[role=alert]')!;
+    const input = form.querySelector<HTMLInputElement>('[name=packingPhotos]')!;
+    const photos = Array.from(input.files ?? []);
+    if (photos.length > maxPackingPhotos || photos.some(photo => photo.size > maxPackingPhotoBytes)) {
+      alert.textContent = `Adjunta hasta ${maxPackingPhotos} fotos de 5 MB cada una.`;
+      input.focus();
+      return;
+    }
+    void changeOrder(button, alert, form.action, {
+      method: 'POST', body: new FormData(form, button),
+    }, button.value === 'save' ? 'Datos guardados. El pedido sigue en preparación.' : 'Datos de envío guardados.');
   });
 }

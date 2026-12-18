@@ -42,6 +42,7 @@ export interface OrderRow {
   shipped_at: string | null;
   shipping_receipt_key: string | null;
   pickup_password: string | null;
+  packing_photo_keys: string;
   archive_at: string | null;
   payment_method: string | null;
   receipt_r2_key: string | null;

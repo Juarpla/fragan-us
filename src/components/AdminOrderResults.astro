@@ -7,6 +7,7 @@ import { money } from '../lib/catalog';
 import { documentFormat } from '../lib/checkout-document';
 import { shippingLabels } from '../lib/http';
 import { orderItems, orderStatusLabel, type OrderRow } from '../lib/orders';
+import { maxPackingPhotos, packingPhotoKeys, packingPhotoUrl } from '../lib/packing-photos';
 
 interface Props {
   orders: OrderRow[];
@@ -25,6 +26,9 @@ const { orders, supplierQuotes, filter, query, page, hasNext } = Astro.props;
     const documentLabel = documentFormat(order.document_type)?.label ?? 'Documento';
     const perfumes = orderItems(order.items_json).map(orderProductLabel);
     const quotes = supplierQuotes.get(order.order_code);
+    const shipped = order.status === 'SHIPPED';
+    const photos = packingPhotoKeys(order.packing_photo_keys);
+    const receiptView = `/api/admin/dispatch-file?code=${order.order_code}`;
     const dispatchData = [
       `Cliente: ${order.customer_name}`,
       `Celular: +51 ${order.customer_phone}`,
@@ -64,16 +68,29 @@ const { orders, supplierQuotes, filter, query, page, hasNext } = Astro.props;
           <input type="hidden" name="code" value={order.order_code} />
           <input type="hidden" name="previousReceipt" value={order.shipping_receipt_key ?? ''} />
           <input type="hidden" name="previousPassword" value={order.pickup_password ?? ''} />
+          <input type="hidden" name="previousPhotos" value={order.packing_photo_keys} />
           <label class="field">Comprobante del transportista
-            <input name="receipt" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" required={!order.shipping_receipt_key} />
+            <input name="receipt" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" required={!shipped && !order.shipping_receipt_key} />
             <span class="muted">PDF, JPG, PNG o WebP, hasta 8 MB.</span>
           </label>
           <label class="field">Clave de recojo
-            <input name="password" maxlength="80" value={order.pickup_password ?? ''} autocomplete="off" required />
+            <input name="password" maxlength="80" value={order.pickup_password ?? ''} autocomplete="off" required={!shipped} />
           </label>
+          <label class="field">Fotos del embalaje
+            <input name="packingPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+            <span class="muted">Hasta {maxPackingPhotos} fotos en JPG, PNG o WebP, de 5 MB cada una.{photos.length > 0 && ' Si eliges fotos nuevas, reemplazarán a las guardadas.'}</span>
+          </label>
+          {photos.length > 0 && <div class="admin-packing-gallery">
+            <p class="muted">Fotos guardadas</p>
+            <ul>{photos.map((_, index) => {
+              const href = packingPhotoUrl(order.order_code, index + 1);
+              return <li><a href={href} target="_blank" rel="noreferrer"><img src={href} alt={`Ampliar foto del embalaje ${index + 1}`} width="180" height="135" loading="lazy" /></a></li>;
+            })}</ul>
+          </div>}
           <div class="admin-editor-actions">
-            {order.shipping_receipt_key && <a class="button secondary" href={`/api/orders/shipping-receipt?code=${order.order_code}`} download>Descargar comprobante actual</a>}
-            <button class="button primary" type="submit">{order.status === 'SHIPPED' ? 'Guardar datos de envío' : 'Marcar como enviado'}</button>
+            {order.shipping_receipt_key && <a class="button secondary" href={shipped ? `/api/orders/shipping-receipt?code=${order.order_code}` : receiptView} download>Descargar comprobante actual</a>}
+            {!shipped && <button class="button secondary" type="submit" name="intent" value="save" formnovalidate>Guardar en preparación</button>}
+            <button class="button primary" type="submit" name="intent" value="ship">{shipped ? 'Guardar datos de envío' : 'Marcar como enviado'}</button>
           </div>
           <p class="error-message" role="alert"></p>
         </form>

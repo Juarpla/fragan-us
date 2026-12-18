@@ -1,8 +1,7 @@
-const maxImage = 8 * 1024 * 1024;
-const maxRequest = maxImage + 64 * 1024;
+export const maxImageBytes = 8 * 1024 * 1024;
 
-export async function imageFormat(file: File) {
-  if (!file.size || file.size > maxImage) return null;
+export async function imageFormat(file: File, maxSize = maxImageBytes) {
+  if (!file.size || file.size > maxSize) return null;
   const b = new Uint8Array(await file.slice(0, 12).arrayBuffer());
   if (file.type === 'image/jpeg' && b[0] === 255 && b[1] === 216 && b[2] === 255) return 'jpg';
   if (file.type === 'image/png' && [137, 80, 78, 71, 13, 10, 26, 10].every((byte, index) => b[index] === byte)) return 'png';
@@ -10,7 +9,8 @@ export async function imageFormat(file: File) {
   return null;
 }
 
-export async function readImageForm(request: Request) {
+export async function readImageForm(request: Request, maxFilesBytes = maxImageBytes) {
+  const maxRequest = maxFilesBytes + 64 * 1024;
   const type = request.headers.get('Content-Type') ?? '';
   const length = Number(request.headers.get('Content-Length') ?? 0);
   if (!type.toLowerCase().startsWith('multipart/form-data;') || length > maxRequest || !request.body) return null;

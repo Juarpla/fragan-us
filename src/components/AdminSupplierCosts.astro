@@ -1,0 +1,35 @@
+---
+import { suppliersPath, type ProductSupplierQuote, type SupplierChoice } from '../lib/admin-suppliers';
+import { money } from '../lib/catalog';
+
+interface Props {
+  productName: string;
+  suppliers: SupplierChoice[];
+  quotes?: ProductSupplierQuote[];
+  assigned?: Set<string>;
+}
+
+const { productName, suppliers, quotes = [], assigned } = Astro.props;
+const bySupplier = new Map(quotes.map(quote => [quote.supplier_id, quote]));
+const rows = suppliers.filter(supplier => assigned?.has(supplier.id) || bySupplier.has(supplier.id));
+---
+
+{rows.length > 0 && <ul class="supplier-costs" aria-label={`Precios de proveedores para ${productName}`}>
+  {rows.map(supplier => {
+    const quote = bySupplier.get(supplier.id);
+    return <li>
+      <a href={`${suppliersPath}#proveedor-${supplier.id}`}>{supplier.name}</a>
+      <span class={quote ? 'supplier-cost-amount' : 'muted'}>{quote ? money(quote.unit_cost_cents) : 'Sin precio registrado'}</span>
+      {quote?.terms && <small class="muted">{quote.terms}</small>}
+    </li>;
+  })}
+</ul>}
+
+<style>
+  .supplier-costs { display: grid; width: min(100%, 345px); margin: 6px 0 3px; padding: 0; list-style: none; }
+  .supplier-costs li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 12px; align-items: baseline; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: .875rem; }
+  .supplier-costs a { color: var(--purple-deep); font-weight: 650; overflow-wrap: anywhere; }
+  .supplier-costs a:hover { text-decoration: underline; }
+  .supplier-costs small { grid-column: 1 / -1; overflow-wrap: anywhere; }
+  .supplier-cost-amount { font-weight: 750; white-space: nowrap; }
+</style>
