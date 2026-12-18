@@ -19,9 +19,10 @@ export interface ProductSupplierQuote {
   terms: string;
 }
 
-export async function productSupplierQuotes(db: D1Database) {
-  const { results } = await db.prepare(`SELECT product_slug, supplier_id, unit_cost_cents, quoted_on, terms
-    FROM product_supplier_quotes ORDER BY unit_cost_cents, supplier_id`).all<ProductSupplierQuote>();
+export async function productSupplierQuotes(db: D1Database, slug?: string) {
+  const query = 'SELECT product_slug, supplier_id, unit_cost_cents, quoted_on, terms FROM product_supplier_quotes';
+  const statement = slug ? db.prepare(`${query} WHERE product_slug = ?`).bind(slug) : db.prepare(query);
+  const { results } = await statement.all<ProductSupplierQuote>();
   const byProduct = new Map<string, ProductSupplierQuote[]>();
   for (const quote of results) {
     const quotes = byProduct.get(quote.product_slug) ?? [];
