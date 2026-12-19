@@ -772,7 +772,7 @@ textarea.admin-copy-fallback { min-height: 9em; }
 .admin-proof img { display: block; max-width: 100%; width: auto; max-height: 70vh; object-fit: contain; border-radius: 4px; }
 .admin-proof iframe { width: 100%; height: min(62vh, 720px); border: 0; }
 .admin-packing-gallery { margin-top: 16px; }
-.admin-packing-gallery ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; margin-top: 8px; list-style: none; }
+.admin-packing-gallery ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; margin-top: 8px; padding: 0; list-style: none; }
 .admin-packing-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #f4eef7; border: 1px solid var(--line); border-radius: 8px; }
 
 @media (max-width: 900px) {

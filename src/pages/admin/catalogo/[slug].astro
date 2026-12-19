@@ -5,7 +5,7 @@ import AdminProductDelete from '../../../components/AdminProductDelete.astro';
 import AdminProductForm from '../../../components/AdminProductForm.astro';
 import AdminProductSuppliers from '../../../components/AdminProductSuppliers.astro';
 import AdminLayout from '../../../layouts/AdminLayout.astro';
-import { productSupplierIds, supplierChoices } from '../../../lib/admin-suppliers';
+import { productSupplierIds, productSupplierQuotes, supplierChoices } from '../../../lib/admin-suppliers';
 import type { Product } from '../../../lib/catalog';
 import { guardAdmin } from '../../../lib/http';
 import { expireReservations } from '../../../lib/orders';
@@ -24,7 +24,11 @@ const record = await db.prepare('SELECT * FROM products WHERE slug = ? AND delet
 const product = record && {
   ...record, climate: JSON.parse(record.climate), occasions: JSON.parse(record.occasions), notes: JSON.parse(record.notes),
 };
-const supplierData = product && await Promise.all([supplierChoices(db), productSupplierIds(db, product.slug)]);
+const supplierData = product && await Promise.all([
+  supplierChoices(db),
+  productSupplierIds(db, product.slug),
+  productSupplierQuotes(db, product.slug),
+]);
 if (!product) Astro.response.status = 404;
 const inventoryPage = `/admin/catalogo${Astro.url.search}`;
 const returnToInventory = `${inventoryPage}#stock`;
@@ -37,7 +41,7 @@ const returnToInventory = `${inventoryPage}#stock`;
       <h2 id="product-editor-title">{product ? `Editar ${product.name}` : 'No se encontró el perfume'}</h2>
       {product && supplierData && <>
         <AdminProductForm product={product} />
-        <div class="product-supplier-actions"><AdminProductSuppliers slug={product.slug} name={product.name} suppliers={supplierData[0].results} assigned={supplierData[1].get(product.slug)} /></div>
+        <div class="product-supplier-actions"><AdminProductSuppliers slug={product.slug} name={product.name} suppliers={supplierData[0].results} assigned={supplierData[1].get(product.slug)} quotes={supplierData[2].get(product.slug)} /></div>
         <AdminProductDelete product={product} />
       </>}
     </section>
