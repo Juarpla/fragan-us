@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { parsePriceCents } from '../../../lib/admin-products';
 import { supplierPhone, supplierSocial } from '../../../lib/admin-suppliers';
 import { guardAdmin, isSameOrigin, json, validId } from '../../../lib/http';
 import { storeEnv } from '../../../lib/runtime';
@@ -36,7 +37,10 @@ async function assignSupplier(db: D1Database, form: FormData, attach: boolean) {
   const id = value(form, 'supplier');
   if (!/^[a-z0-9-]{1,80}$/.test(slug) || !validId(id)) return json({ error: 'Selecciona un proveedor válido.' }, 400);
   if (!attach) {
-    await db.prepare('DELETE FROM product_suppliers WHERE product_slug = ? AND supplier_id = ?').bind(slug, id).run();
+    await db.batch([
+      db.prepare('DELETE FROM product_suppliers WHERE product_slug = ? AND supplier_id = ?').bind(slug, id),
+      db.prepare('DELETE FROM product_supplier_quotes WHERE product_slug = ? AND supplier_id = ?').bind(slug, id),
+    ]);
     return json({ ok: true });
   }
   const result = await db.prepare(`INSERT INTO product_suppliers (product_slug, supplier_id)
@@ -46,6 +50,27 @@ async function assignSupplier(db: D1Database, form: FormData, attach: boolean) {
   if (result.meta.changes || await db.prepare('SELECT 1 FROM product_suppliers WHERE product_slug = ? AND supplier_id = ?')
     .bind(slug, id).first()) return json({ ok: true });
   return json({ error: 'El perfume o el proveedor ya no está disponible. Actualiza el panel.' }, 409);
+}
+
+async function saveQuote(db: D1Database, form: FormData) {
+  const slug = value(form, 'slug');
+  const supplier = value(form, 'supplier');
+  const cost = parsePriceCents(value(form, 'cost'));
+  const quotedOn = value(form, 'quotedOn');
+  const terms = value(form, 'terms');
+  const date = new Date(`${quotedOn}T00:00:00Z`);
+  if (!/^[a-z0-9-]{1,80}$/.test(slug) || !validId(supplier) || cost === null || terms.length > 250 ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(quotedOn) || !Number.isFinite(date.valueOf()) || date.toISOString().slice(0, 10) !== quotedOn) {
+    return json({ error: 'Revisa el producto, el costo unitario y la fecha de la cotización.' }, 400);
+  }
+  const result = await db.prepare(`INSERT INTO product_supplier_quotes (product_slug, supplier_id, unit_cost_cents, quoted_on, terms)
+    SELECT p.slug, s.id, ?, ?, ? FROM products p CROSS JOIN suppliers s
+    WHERE p.slug = ? AND p.deleted_at IS NULL AND s.id = ?
+    ON CONFLICT(product_slug, supplier_id) DO UPDATE SET
+      unit_cost_cents = excluded.unit_cost_cents, quoted_on = excluded.quoted_on, terms = excluded.terms
+    WHERE excluded.quoted_on >= product_supplier_quotes.quoted_on`).bind(cost, quotedOn, terms, slug, supplier).run();
+  return result.meta.changes ? json({ ok: true }) :
+    json({ error: 'El perfume o proveedor ya no está disponible, o existe una cotización más reciente.' }, 409);
 }
 
 export const POST: APIRoute = async ({ request }) => {
@@ -63,6 +88,7 @@ export const POST: APIRoute = async ({ request }) => {
       case 'update': return await saveSupplier(db, form, true);
       case 'attach': return await assignSupplier(db, form, true);
       case 'detach': return await assignSupplier(db, form, false);
+      case 'quote': return await saveQuote(db, form);
       default: return json({ error: 'Solicitud no válida.' }, 400);
     }
   } catch {

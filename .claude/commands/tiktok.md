@@ -1,7 +1,7 @@
 ---
-description: Opens the FraganUS TikTok workflow
+description: Opens the Fraganus TikTok workflow
 ---
 
-From the project root, read `.agents/skills/tiktok-fraganus/SKILL.md` and follow “Start and choose a topic”.
+From the project root, read `.agents/skills/tiktok-fraganus/SKILL.md` and follow its workflow. When the user requests a video, continue through production and delivery.
 
 Optional user topic or brief: $ARGUMENTS

@@ -34,7 +34,10 @@ const stageIcons = [FileCheck, PackageCheck, Truck];
     </nav>
     <section class="panel admin-section" aria-labelledby="order-list" data-admin-orders>
       <div class="admin-orders-heading">
-        <div><h2 id="order-list" tabindex="-1">Pedidos</h2><p class="muted">{query ? 'Resultados en todas las etapas' : label}</p></div>
+        <div>
+          <h2 id="order-list" tabindex="-1">Pedidos</h2>
+          <p class="muted">{query ? 'Resultados en todas las etapas' : label}</p>
+        </div>
         <form id="order-search" class="admin-order-search" method="post" action={`/admin/pedidos?estado=${filter}`}>
           <label class="field" for="customer-search">Buscar pedidos</label>
           <div>

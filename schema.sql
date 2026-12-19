@@ -3,8 +3,7 @@ CREATE TABLE IF NOT EXISTS products (
   slug TEXT PRIMARY KEY,
   name TEXT NOT NULL,
   brand TEXT NOT NULL,
-  price_cents INTEGER NOT NULL CHECK (price_cents BETWEEN 1 AND CASE slug
-    WHEN 'summer-hammer-lorenzo-pazzaglia' THEN 66000 ELSE 22000 END),
+  price_cents INTEGER NOT NULL CHECK (typeof(price_cents) = 'integer' AND price_cents > 0),
   stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
   image_url TEXT NOT NULL,
   volume INTEGER NOT NULL,

@@ -7,8 +7,9 @@ import AdminCatalogNav from '../../components/AdminCatalogNav.astro';
 import AdminProductForm from '../../components/AdminProductForm.astro';
 import AdminProductDelete from '../../components/AdminProductDelete.astro';
 import AdminProductSuppliers from '../../components/AdminProductSuppliers.astro';
-import { maxProductPriceCents } from '../../lib/admin-products';
-import { productSupplierIds, supplierChoices } from '../../lib/admin-suppliers';
+import AdminSupplierCosts from '../../components/AdminSupplierCosts.astro';
+import { priceInputValue } from '../../lib/admin-products';
+import { productSupplierIds, productSupplierQuotes, supplierChoices } from '../../lib/admin-suppliers';
 import { productPhotoPlaceholder, type Product } from '../../lib/catalog';
 import { searchableText } from '../../lib/catalog-filters';
 import { expireReservations } from '../../lib/orders';
@@ -21,11 +22,12 @@ const db = storeEnv.DB;
 if (!db) return new Response('Base de datos no disponible.', { status: 503 });
 type StockRow = Pick<Product, 'slug' | 'name' | 'brand' | 'stock' | 'price_cents' | 'inspiration_name' | 'inspiration_image_url' | 'image_url' | 'tone'> & { active: number; edit_version: number };
 await expireReservations(db);
-const [{ results: inventory }, { results: suppliers }, assignments] = await Promise.all([
+const [{ results: inventory }, { results: suppliers }, assignments, quotes] = await Promise.all([
   db.prepare(`SELECT slug, name, brand, stock, active, price_cents, inspiration_name, inspiration_image_url, image_url, tone, edit_version
     FROM products WHERE deleted_at IS NULL ORDER BY active DESC, position, name`).all<StockRow>(),
   supplierChoices(db),
   productSupplierIds(db),
+  productSupplierQuotes(db),
 ]);
 
 const params = Astro.url.searchParams;
@@ -91,10 +93,15 @@ const inventorySearch = applied.size ? `?${applied}` : '';
         <article class="admin-record">
           <div class="admin-stock-product">
             <img src={product.image_url} alt="" width="52" height="56" class={product.tone} loading="lazy" />
-            <div><strong>{product.name}</strong><p>{product.brand} · {product.stock ? 'Disponible' : 'Agotado'}{!product.active && ' · Oculto'}{product.image_url === productPhotoPlaceholder && ' · Foto pendiente'}</p><a class="inline-link" href={`/admin/catalogo/${product.slug}${inventorySearch}`}>Editar perfume <ArrowUpRight size={13} aria-hidden="true" /></a></div>
+            <div>
+              <strong>{product.name}</strong>
+              <p>{product.brand} · {product.stock ? 'Disponible' : 'Agotado'}{!product.active && ' · Oculto'}{product.image_url === productPhotoPlaceholder && ' · Foto pendiente'}</p>
+              <AdminSupplierCosts name={product.name} {suppliers} quotes={quotes.get(product.slug)} assigned={assignments.get(product.slug)} />
+              <a class="inline-link" href={`/admin/catalogo/${product.slug}${inventorySearch}`}>Editar perfume <ArrowUpRight size={13} aria-hidden="true" /></a>
+            </div>
           </div>
           <form class="admin-stock-form" data-stock={product.slug} data-previous-stock={product.stock} data-previous-active={product.active} data-previous-price={product.price_cents} data-version={product.edit_version}>
-            <label class="field">Precio (S/)<input name="price" type="number" inputmode="decimal" min=".01" max={maxProductPriceCents(product.slug) / 100} step=".01" value={(product.price_cents / 100).toFixed(2)} required /></label>
+            <label class="field">Precio (S/)<input name="price" type="number" inputmode="decimal" min=".01" step=".01" value={priceInputValue(product.price_cents)} required /></label>
             <label class="field">Unidades disponibles<input name="stock" type="number" min="0" max="10000" step="1" value={product.stock} required /></label>
             <label class="stock-visible"><input name="active" type="checkbox" checked={Boolean(product.active)} /> Mostrar en catálogo</label>
             <button class="button secondary" type="submit">Guardar cambios</button>

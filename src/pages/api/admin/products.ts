@@ -1,12 +1,10 @@
 import type { APIRoute } from 'astro';
 import { climateLabel, occasionLabel, productPhotoPlaceholder } from '../../../lib/catalog';
-import { maxProductPriceCents, parseProduct, productSlug } from '../../../lib/admin-products';
+import { parseProduct } from '../../../lib/admin-products';
 import { guardAdmin, isSameOrigin, json } from '../../../lib/http';
 import { imageFormat, readImageForm } from '../../../lib/images';
 import { expireReservations } from '../../../lib/orders';
 import { storeEnv } from '../../../lib/runtime';
-
-const maxPriceMessage = (slug: string) => `El precio máximo es S/ ${maxProductPriceCents(slug) / 100}.`;
 
 export const POST: APIRoute = async ({ request }) => {
   const denied = await guardAdmin(request, storeEnv);
@@ -17,10 +15,7 @@ export const POST: APIRoute = async ({ request }) => {
   const form = await readImageForm(request).catch(() => null);
   if (!form) return json({ error: 'Revisa los datos y el límite de 8 MB para la foto.' }, 400);
   const product = parseProduct(form);
-  if (!product) {
-    const slug = productSlug(String(form.get('name') ?? ''), String(form.get('brand') ?? ''));
-    return json({ error: `Revisa los datos del perfume. ${maxPriceMessage(slug)}` }, 400);
-  }
+  if (!product) return json({ error: 'Revisa los datos del perfume.' }, 400);
   const image = form.get('photo');
   let key: string | undefined;
   if (image instanceof File && (image.size || image.name)) {
@@ -86,9 +81,9 @@ export const PATCH: APIRoute = async ({ request }) => {
     return json({ error: 'Revisa el número de unidades.' }, 400);
   }
   const updatesPrice = priceCents !== undefined;
-  if (updatesPrice && (typeof priceCents !== 'number' || !Number.isInteger(priceCents) ||
-      priceCents < 1 || priceCents > maxProductPriceCents(slug) || !Number.isInteger(previousPriceCents))) {
-    return json({ error: `Revisa el precio. ${maxPriceMessage(slug)}` }, 400);
+  if (updatesPrice && (typeof priceCents !== 'number' || !Number.isSafeInteger(priceCents) ||
+      priceCents < 1 || !Number.isSafeInteger(previousPriceCents))) {
+    return json({ error: 'Revisa el precio.' }, 400);
   }
   try {
     await expireReservations(db);
@@ -121,7 +116,7 @@ export const PUT: APIRoute = async ({ request }) => {
     return json({ error: 'Revisa los datos del perfume.' }, 400);
   }
   const product = parseProduct(form, slug);
-  if (!product) return json({ error: `Revisa los datos del perfume. ${maxPriceMessage(slug)}` }, 400);
+  if (!product) return json({ error: 'Revisa los datos del perfume.' }, 400);
 
   const file = form.get('photo');
   let photo: { key: string; url: string; file: File } | undefined;

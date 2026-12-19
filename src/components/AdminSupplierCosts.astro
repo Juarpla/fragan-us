@@ -1,0 +1,39 @@
+---
+import { suppliersPath, type ProductSupplierQuote, type SupplierChoice } from '../lib/admin-suppliers';
+import { money } from '../lib/catalog';
+
+interface Props {
+  name: string;
+  suppliers: SupplierChoice[];
+  quotes?: ProductSupplierQuote[];
+  assigned?: Set<string>;
+}
+const { name, suppliers, quotes = [], assigned } = Astro.props;
+const quotesBySupplier = new Map(quotes.map(quote => [quote.supplier_id, quote]));
+const rows = suppliers
+  .filter(supplier => assigned?.has(supplier.id) || quotesBySupplier.has(supplier.id))
+  .map(supplier => ({ ...supplier, quote: quotesBySupplier.get(supplier.id) }))
+  .sort((a, b) => (a.quote?.unit_cost_cents ?? Infinity) - (b.quote?.unit_cost_cents ?? Infinity));
+---
+
+{rows.length > 0 && <ul class="supplier-costs" aria-label={`Costos de proveedor para ${name}`}>
+  {rows.map(supplier => {
+    const quote = supplier.quote;
+    const price = quote ? money(quote.unit_cost_cents) : 'Sin costo';
+    const label = `${supplier.name} ${price}`;
+    const detail = quote && `${quote.quoted_on}${quote.terms ? ` · ${quote.terms}` : ''}`;
+    return <li>
+      <a href={`${suppliersPath}#proveedor-${supplier.id}`} title={detail}
+        aria-label={detail ? `${label} · ${detail}` : label}>
+        {label}{quote?.terms.startsWith('Pack') && <small> · pack</small>}
+      </a>
+    </li>;
+  })}
+</ul>}
+
+<style>
+  .supplier-costs { display: flex; flex-wrap: wrap; gap: 4px; margin: 5px 0 2px; padding: 0; list-style: none; }
+  .supplier-costs a { display: inline-block; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; font-size: .8rem; text-decoration: none; }
+  .supplier-costs a:hover, .supplier-costs a:focus-visible { text-decoration: underline; }
+  .supplier-costs small { font-size: inherit; }
+</style>

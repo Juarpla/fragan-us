@@ -56,6 +56,7 @@ def generate(blocks, language, output):
             sf.write(staging / filename, audio, sample_rate)
             durations.append({
                 "archivo": filename,
+                "texto": text,
                 "voz": voice,
                 "muestras": len(audio),
                 "frecuencia_hz": sample_rate,

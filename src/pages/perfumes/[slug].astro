@@ -23,7 +23,7 @@ const notes = product ? [
   { label: 'Fondo', Icon: Layers, notes: product.notes.base, tone: 'lilac' },
 ].filter(note => note.notes) : [];
 const specs = product && productSpecs(product);
-const related = products.filter(item => item.slug !== product?.slug).slice(0, 4);
+const related = products.filter(item => item.slug !== product?.slug && item.stock > 0).slice(0, 4);
 const productOrigin = publicStoreOrigin(Astro.url);
 const canonicalPath = product && `/perfumes/${encodeURIComponent(product.slug)}`;
 const canonicalUrl = canonicalPath && new URL(canonicalPath, productOrigin).href;
@@ -124,11 +124,39 @@ const shareImage = product && product.image_url !== productPhotoPlaceholder && n
 
   const appLink = document.querySelector<HTMLAnchorElement>('[data-tiktok-search]');
   const query = appLink?.dataset.tiktokSearch;
-  if (appLink && query && /Android/i.test(navigator.userAgent)) {
+  if (appLink && query) {
     const searchRoute = `search?keyword=${encodeURIComponent(query)}`;
-    const fallback = encodeURIComponent(appLink.href);
-    appLink.href = `intent://${searchRoute}#Intent;scheme=snssdk1233;package=com.zhiliaoapp.musically;S.browser_fallback_url=${fallback};end`;
-    appLink.removeAttribute('target');
+    const webSearch = appLink.href;
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+    if (isAndroid) {
+      appLink.href = `intent://${searchRoute}#Intent;scheme=snssdk1233;package=com.zhiliaoapp.musically;S.browser_fallback_url=${encodeURIComponent(webSearch)};end`;
+      appLink.removeAttribute('target');
+    } else if (isAppleMobile) {
+      appLink.addEventListener('click', event => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+
+        const stopFallback = () => {
+          window.clearTimeout(fallback);
+          window.removeEventListener('pagehide', stopFallback);
+          document.removeEventListener('visibilitychange', onVisibilityChange);
+        };
+        const onVisibilityChange = () => {
+          if (document.hidden) stopFallback();
+        };
+        const fallback = window.setTimeout(() => {
+          stopFallback();
+          if (!document.hidden) window.location.assign(webSearch);
+        }, 1800);
+
+        window.addEventListener('pagehide', stopFallback);
+        document.addEventListener('visibilitychange', onVisibilityChange);
+        window.location.assign(`snssdk1233://${searchRoute}`);
+      });
+    }
   }
 </script>
 

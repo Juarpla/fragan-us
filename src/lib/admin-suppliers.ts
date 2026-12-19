@@ -11,6 +11,26 @@ export interface Supplier {
 
 export type SupplierChoice = Pick<Supplier, 'id' | 'name'>;
 
+export interface ProductSupplierQuote {
+  product_slug: string;
+  supplier_id: string;
+  unit_cost_cents: number;
+  quoted_on: string;
+  terms: string;
+}
+
+export async function productSupplierQuotes(db: D1Database) {
+  const { results } = await db.prepare(`SELECT product_slug, supplier_id, unit_cost_cents, quoted_on, terms
+    FROM product_supplier_quotes ORDER BY unit_cost_cents, supplier_id`).all<ProductSupplierQuote>();
+  const byProduct = new Map<string, ProductSupplierQuote[]>();
+  for (const quote of results) {
+    const quotes = byProduct.get(quote.product_slug) ?? [];
+    quotes.push(quote);
+    byProduct.set(quote.product_slug, quotes);
+  }
+  return byProduct;
+}
+
 export function supplierChoices(db: D1Database) {
   return db.prepare('SELECT id, name FROM suppliers ORDER BY name COLLATE NOCASE, id').all<SupplierChoice>();
 }

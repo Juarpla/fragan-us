@@ -6,7 +6,7 @@ import sys
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-MAX_SECONDS = Decimal("55")
+MAX_SECONDS = Decimal("58")
 
 
 def main():
