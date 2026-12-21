@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, PackagePlus, Truck } from '@lucide/astro';
+import { ArrowUpRight, ChevronDown, Plus, Truck } from '@lucide/astro';
 import AdminShalomFields from './AdminShalomFields.astro';
 import { shipmentFileUrl, type OrderShipment } from '../lib/order-shipments';
 import { maxPackingPhotos, packingPhotoKeys } from '../lib/packing-photos';
@@ -9,87 +9,131 @@ import type { OrderRow } from '../lib/orders';
 interface Props { order: OrderRow; shipments: OrderShipment[] }
 const { order, shipments } = Astro.props;
 const shipped = order.status === 'SHIPPED';
-const entries = shipped ? shipments : [...shipments, null];
+const shalom = order.shipping_method === 'SHALOM';
 const code = order.order_code;
+const newId = shipped ? '' : crypto.randomUUID();
+const entries = shipments.map((shipment, index) => {
+  const photos = packingPhotoKeys(shipment.packing_photo_keys);
+  const summary = [
+    shipment.shipping_receipt_key && 'Comprobante',
+    photos.length > 0 && (photos.length === 1 ? '1 foto' : `${photos.length} fotos`),
+    (shipment.shalom_order_number || shipment.shalom_order_code || shipment.shalom_tracking_id) && 'Rastreo',
+    shipment.pickup_password && 'Clave de recojo',
+  ].filter(Boolean).join(' · ');
+  return { shipment, photos, id: shipment.id, title: `Paquete ${index + 1}`, summary };
+});
+const editors = shipped ? entries : [...entries, { shipment: null, photos: [], id: newId, title: 'Nuevo paquete' }];
 ---
 <details class="admin-editor admin-dispatch" data-dispatch-code={code}>
-  <summary><Truck size={18} aria-hidden="true" /> {shipped ? 'Envíos del pedido' : 'Registrar envíos'}{shipments.length > 0 && ` (${shipments.length})`}</summary>
+  <summary>
+    <Truck size={18} aria-hidden="true" />
+    Envíos del pedido {shipments.length > 0 && `(${shipments.length})`}
+    <ChevronDown class="dispatch-chevron" size={16} aria-hidden="true" />
+  </summary>
   <div class="dispatch-packages">
-    {entries.map((shipment, index) => {
-      const id = shipment?.id ?? crypto.randomUUID();
-      const receiptView = shipment?.shipping_receipt_key ? shipmentFileUrl(code, id) : undefined;
-      const photos = packingPhotoKeys(shipment?.packing_photo_keys ?? '[]');
-      return <details class="admin-editor dispatch-package" data-dispatch-shipment={id} open={!shipment && !shipments.length}>
-        <summary>
-          {!shipment && <PackagePlus size={17} aria-hidden="true" />}
-          {shipment ? `Envío ${index + 1}${shipment.reference ? ` · ${shipment.reference}` : ''}` : 'Agregar envío parcial'}
-        </summary>
-        <form data-dispatch-form class="admin-editor-form" action="/api/admin/dispatch" method="post" enctype="multipart/form-data">
-          <input type="hidden" name="intent" value="save-package" />
+    <p class="dispatch-feedback" role="status" data-dispatch-feedback></p>
+    <div data-dispatch-overview>
+      {entries.length ? <ul class="dispatch-list" aria-label="Paquetes registrados">
+        {entries.map(({ id, title, summary }) => <li>
+          <div><strong>{title}</strong><p class="muted">{summary || 'Datos pendientes'}</p></div>
+          <button class="button secondary" type="button" data-dispatch-open={id} aria-label={`Editar ${title.toLowerCase()}`}>Editar</button>
+        </li>)}
+      </ul> : <p class="dispatch-empty muted">Aún no hay paquetes registrados.</p>}
+      {!shipped && <>
+        <button class={`button ${entries.length ? 'secondary' : 'primary'}`} type="button" data-dispatch-open={newId}>
+          <Plus size={17} aria-hidden="true" /> Agregar paquete
+        </button>
+        {entries.length > 0 && <form class="dispatch-complete" data-dispatch-form action="/api/admin/dispatch" method="post" enctype="multipart/form-data">
+          <input type="hidden" name="intent" value="complete" />
           <input type="hidden" name="code" value={code} />
-          <input type="hidden" name="shipment" value={id} />
-          <input type="hidden" name="version" value={shipment?.version ?? 0} />
-          <label class="field">Proveedor o referencia
-            <input name="reference" value={shipment?.reference ?? ''} maxlength="100" placeholder="Ej. Luxury o paquete de Trujillo" />
-            <span class="muted">Puedes escribir cualquier proveedor. Esta referencia es interna.</span>
-          </label>
-          <label class="field">Comprobante del transportista
-            <input name="receipt" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" />
-            <span class="muted">PDF, JPG, PNG o WebP, hasta 8 MB.{receiptView && ' Adjunta un archivo para reemplazar el comprobante guardado.'}</span>
-          </label>
-          {receiptView && <div class="admin-dispatch-receipt">
-            <a class="inline-link" href={shipped ? `/admin/comprobante/${code}?envio=${id}` : receiptView} target="_blank" rel="noreferrer">
-              Ver comprobante guardado <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-            {!shipment?.shipping_receipt_key?.endsWith('.pdf') && <a href={receiptView} target="_blank" rel="noreferrer">
-              <img src={receiptView} alt="Ampliar comprobante del transportista" width="180" height="120" loading="lazy" />
-            </a>}
-          </div>}
-          {order.shipping_method === 'SHALOM' && <AdminShalomFields {shipment} {receiptView} {shipped} />}
-          <label class="field">Fotos del embalaje
-            <input name="packingPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple />
-            <span class="muted">Hasta {maxPackingPhotos} fotos en JPG, PNG o WebP, de 5 MB cada una.{photos.length > 0 && ' Si eliges nuevas fotos, reemplazarán las de este envío.'}</span>
-          </label>
-          {photos.length > 0 && <div class="admin-packing-gallery">
-            <p class="muted">Fotos guardadas</p>
-            <ul>{photos.map((_, index) => {
-              const url = shipmentFileUrl(code, id, index + 1);
-              return <li><a href={url} target="_blank" rel="noreferrer">
-                <img src={url} alt={`Ampliar foto del embalaje ${index + 1}`} width="180" height="135" loading="lazy" />
-              </a></li>;
-            })}</ul>
-          </div>}
-          <label class="field">Clave de recojo
-            <input name="password" maxlength="80" value={shipment?.pickup_password ?? ''} autocomplete="off" />
-          </label>
-          <div class="admin-editor-actions">
-            {shipped && order.shipping_method === 'SHALOM' && shipment && <a class="button secondary"
-              href={shalomTrackingLink(shipment.shalom_tracking_id, shipment.shalom_order_code)} target="_blank" rel="noreferrer">
-              Verificar en Shalom <ArrowUpRight size={15} aria-hidden="true" />
-            </a>}
-            <button class="button secondary" type="submit">{shipment ? 'Guardar cambios del envío' : 'Guardar envío parcial'}</button>
-          </div>
+          <p class="muted">Al completar el envío, el cliente podrá consultar los datos de todos los paquetes.</p>
+          <button class="button primary" type="submit">Marcar pedido como enviado</button>
           <p class="error-message" role="alert"></p>
-        </form>
-      </details>;
+        </form>}
+      </>}
+    </div>
+    {editors.map(({ id, title, shipment, photos }) => {
+      const receiptView = shipment?.shipping_receipt_key ? shipmentFileUrl(code, id) : undefined;
+      return <form data-dispatch-form data-dispatch-editor={id} class="dispatch-form" action="/api/admin/dispatch"
+        method="post" enctype="multipart/form-data" aria-labelledby={`titulo-envio-${code}-${id}`} hidden>
+        <h4 id={`titulo-envio-${code}-${id}`} tabindex="-1">{shipment ? `Editar ${title.toLowerCase()}` : title}</h4>
+        <input type="hidden" name="intent" value="save-package" />
+        <input type="hidden" name="code" value={code} />
+        <input type="hidden" name="shipment" value={id} />
+        <input type="hidden" name="version" value={shipment?.version ?? 0} />
+        <div class="dispatch-attachments">
+          <div class="dispatch-attachment">
+            <label class="field">Comprobante del transportista
+              <input name="receipt" type="file" accept="application/pdf,image/jpeg,image/png,image/webp"
+                aria-describedby={`ayuda-comprobante-${id}-${code}`} />
+            </label>
+            <p class="muted dispatch-hint" id={`ayuda-comprobante-${id}-${code}`}>PDF, JPG, PNG o WebP, hasta 8 MB.</p>
+            {receiptView && <a class="inline-link" href={shipped ? `/admin/comprobante/${code}?envio=${id}` : receiptView} target="_blank" rel="noreferrer">
+              Ver comprobante guardado <ArrowUpRight size={15} aria-hidden="true" />
+            </a>}
+            {receiptView && <p class="muted dispatch-hint">Un archivo nuevo reemplaza al actual.</p>}
+          </div>
+          <div class="dispatch-attachment">
+            <label class="field">Fotos del embalaje
+              <input name="packingPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple
+                aria-describedby={`ayuda-fotos-${id}-${code}`} />
+            </label>
+            <p class="muted dispatch-hint" id={`ayuda-fotos-${id}-${code}`}>Hasta {maxPackingPhotos} fotos JPG, PNG o WebP, de 5 MB cada una.</p>
+            {photos.length > 0 && <div class="admin-packing-gallery">
+              <p class="muted dispatch-hint">Las fotos nuevas reemplazan a las guardadas.</p>
+              <ul>{photos.map((_, index) => {
+                const url = shipmentFileUrl(code, id, index + 1);
+                return <li><a href={url} target="_blank" rel="noreferrer">
+                  <img src={url} alt={`Ampliar foto del embalaje ${index + 1}`} width="180" height="135" loading="lazy" />
+                </a></li>;
+              })}</ul>
+            </div>}
+          </div>
+        </div>
+        {shalom
+          ? <AdminShalomFields {shipment} {receiptView}>
+              {shipped && shipment && <a class="inline-link" href={shalomTrackingLink(shipment.shalom_tracking_id, shipment.shalom_order_code)} target="_blank" rel="noreferrer">
+                Verificar en Shalom <ArrowUpRight size={15} aria-hidden="true" />
+              </a>}
+            </AdminShalomFields>
+          : <label class="field">Clave de recojo
+              <input name="password" maxlength="80" value={shipment?.pickup_password ?? ''} autocomplete="off" />
+            </label>}
+        <p class="error-message" role="alert"></p>
+        <div class="dispatch-form-actions">
+          <button class="button primary" type="submit">{shipment ? 'Guardar cambios' : 'Guardar paquete'}</button>
+          <button class="button secondary" type="button" data-dispatch-cancel>Cancelar</button>
+        </div>
+      </form>;
     })}
-    {!shipped && shipments.length > 0 && <form class="dispatch-complete" data-dispatch-form action="/api/admin/dispatch" method="post" enctype="multipart/form-data">
-      <input type="hidden" name="intent" value="complete" />
-      <input type="hidden" name="code" value={code} />
-      <p class="muted">Cuando hayas registrado todos los paquetes, marca el pedido como enviado. El cliente podrá consultar sus datos de recojo y rastreo.</p>
-      <button class="button primary" type="submit">Marcar pedido como enviado</button>
-      <p class="error-message" role="alert"></p>
-    </form>}
   </div>
 </details>
 
 <style>
-  .dispatch-packages { display: grid; gap: 8px; max-width: 670px; }
-  .dispatch-package summary { background: #f7f2fa; overflow-wrap: anywhere; }
-  .dispatch-package .admin-editor-form { max-width: none; }
-  .admin-dispatch-receipt { display: grid; justify-items: start; gap: 8px; }
-  .admin-dispatch-receipt img { display: block; width: min(100%, 180px); height: auto; aspect-ratio: 3 / 2; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; }
-  .admin-packing-gallery { margin-top: 0; }
-  .dispatch-complete { display: grid; justify-items: start; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
-  .dispatch-complete .muted { font-size: .875rem; }
+  .admin-dispatch > summary { width: 100%; }
+  .dispatch-chevron { margin-inline-start: auto; }
+  .admin-dispatch[open] .dispatch-chevron { transform: rotate(180deg); }
+  .dispatch-packages { max-width: 670px; container-type: inline-size; }
+  .dispatch-list { margin: 0 0 12px; padding: 0; list-style: none; }
+  .dispatch-list li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 10px; border-bottom: 1px solid var(--line); }
+  .dispatch-list strong, .dispatch-form h4 { font-weight: 750; }
+  .dispatch-list p, .dispatch-empty, .dispatch-complete p, .dispatch-hint, .dispatch-feedback { font-size: .875rem; }
+  .dispatch-empty { margin-bottom: 12px; }
+  .dispatch-feedback { margin-block: 0 8px; color: var(--purple-deep); }
+  .dispatch-feedback:empty { display: none; }
+  .dispatch-form { display: grid; gap: 16px; padding: 14px 0 0; }
+  .dispatch-form h4, .dispatch-list button { scroll-margin-top: calc(var(--admin-bar-height) + 12px); }
+  .dispatch-form h4 { font-size: 1.0625rem; }
+  .dispatch-attachments { display: grid; gap: 14px; }
+  .dispatch-attachment { min-width: 0; }
+  .dispatch-attachment input { width: 100%; }
+  .dispatch-attachment input::file-selector-button { margin-right: 8px; padding: 4px 8px; color: var(--purple-deep); background: #f4eaf9; border: 0; border-radius: 5px; font: inherit; font-size: .875rem; cursor: pointer; }
+  .dispatch-hint { margin-block: 4px; }
+  .admin-packing-gallery { margin-top: 8px; }
+  .admin-packing-gallery ul { grid-template-columns: repeat(3, minmax(0, 76px)); }
+  .dispatch-form-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .dispatch-complete { display: grid; justify-items: start; gap: 8px; margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+  @container (min-width: 31rem) {
+    .dispatch-attachments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 </style>

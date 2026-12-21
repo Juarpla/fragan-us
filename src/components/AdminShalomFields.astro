@@ -6,19 +6,21 @@ import { shalomCodePattern, shalomNumberPattern } from '../lib/shalom-tracking';
 interface Props {
   shipment: OrderShipment | null;
   receiptView?: string;
-  shipped: boolean;
 }
 
-const { shipment, receiptView, shipped } = Astro.props;
+const { shipment, receiptView } = Astro.props;
 ---
 <fieldset data-shalom-fields>
-  <legend>Rastreo de Shalom</legend>
+  <legend>Rastreo y recojo en Shalom</legend>
   <div class="shalom-inputs">
     <label class="field">N.º de orden
       <input name="shalomNumber" value={shipment?.shalom_order_number ?? ''} maxlength="10" pattern={shalomNumberPattern} inputmode="numeric" autocomplete="off" />
     </label>
     <label class="field">Código de orden
       <input name="shalomCode" value={shipment?.shalom_order_code ?? ''} maxlength="4" pattern={shalomCodePattern} autocomplete="off" autocapitalize="characters" spellcheck="false" />
+    </label>
+    <label class="field">Clave de recojo
+      <input name="password" maxlength="80" value={shipment?.pickup_password ?? ''} autocomplete="off" />
     </label>
   </div>
   <button class="button secondary" type="button" data-read-shalom={receiptView ?? ''} hidden={!receiptView}>
@@ -29,7 +31,7 @@ const { shipment, receiptView, shipped } = Astro.props;
     <span data-shalom-status>Al adjuntar el comprobante, revisa los datos detectados o escríbelos aquí.</span>
   </p>
   <details>
-    <summary>Enlace del transportista</summary>
+    <summary>Enlace de rastreo {shipment?.shalom_tracking_id && '· Guardado'}</summary>
     <div class="shalom-carrier-fields">
       <label class="field">Enlace oficial o ID del QR
         <input name="shalomTrackingId" value={shipment?.shalom_tracking_id ?? ''} maxlength="160" autocomplete="off" spellcheck="false" />
@@ -37,14 +39,15 @@ const { shipment, receiptView, shipped } = Astro.props;
       </label>
     </div>
   </details>
-  {!shipped && <p class="muted shalom-reading">El rastreo se muestra al cliente al marcar el pedido completo como enviado.</p>}
+  <slot />
 </fieldset>
 
 <style>
-  fieldset { min-width: 0; display: grid; gap: 9px; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px 11px; }
-  legend { padding-inline: 5px; color: var(--purple-deep); font-weight: 750; font-size: .875rem; }
-  .shalom-inputs { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 9px; }
+  fieldset { min-width: 0; display: grid; gap: 9px; border: 0; margin: 0; padding: 0; }
+  legend { padding: 0 0 7px; color: var(--purple-deep); font-weight: 750; font-size: .9375rem; }
+  .shalom-inputs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .shalom-inputs input { width: 100%; min-width: 0; }
+  details > summary { width: fit-content; background: none; padding-inline: 0; text-decoration: underline; text-underline-offset: .17em; }
   .shalom-reading { font-size: .8rem; margin: 0; }
   .shalom-carrier-fields { display: grid; gap: 8px; margin-top: 8px; }
   .shalom-status { display: flex; align-items: flex-start; gap: 7px; }
@@ -55,5 +58,12 @@ const { shipment, receiptView, shipped } = Astro.props;
   }
   @keyframes shalom-spin { to { transform: rotate(1turn); } }
   .button { justify-self: start; }
-  @media (max-width: 420px) { .shalom-inputs { grid-template-columns: minmax(0, 1fr); } }
+  @container (min-width: 17rem) {
+    .shalom-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .shalom-inputs label:last-child { grid-column: 1 / -1; }
+  }
+  @container (min-width: 28rem) {
+    .shalom-inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .shalom-inputs label:last-child { grid-column: auto; }
+  }
 </style>

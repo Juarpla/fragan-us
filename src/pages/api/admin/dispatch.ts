@@ -41,7 +41,7 @@ export const POST: APIRoute = async ({ request }) => {
   const version = Number(inputVersion);
   const reference = form.get('reference');
   const pickup = form.get('password');
-  if (typeof reference !== 'string' || reference.trim().length > 100 || /[\p{Cc}\p{Cf}]/u.test(reference)) {
+  if (reference !== null && (typeof reference !== 'string' || reference.trim().length > 100 || /[\p{Cc}\p{Cf}]/u.test(reference))) {
     return json({ error: 'Revisa el nombre del proveedor o la referencia del envío.' }, 400);
   }
   if (typeof pickup !== 'string' || pickup.trim().length > 80 || /[\p{Cc}\p{Cf}]/u.test(pickup)) {
@@ -97,10 +97,7 @@ export const POST: APIRoute = async ({ request }) => {
     const previousPhotos = previous?.packing_photo_keys ?? '[]';
     const photoSnapshot = photoKeys.length ? JSON.stringify(photoKeys) : previousPhotos;
     const pickupPassword = pickup.trim() || null;
-    const shipmentReference = reference.trim();
-    if (!previous && !shipmentReference && !pickupPassword && !receipt && !photoKeys.length && !tracking.number && !tracking.code && !trackingId) {
-      return json({ error: 'Agrega una referencia o algún dato para identificar este envío.' }, 400);
-    }
+    const shipmentReference = reference?.trim() ?? previous?.reference ?? '';
     expected = {
       order_code: code, id, version: version + 1, reference: shipmentReference, shipping_receipt_key: receipt,
       pickup_password: pickupPassword, packing_photo_keys: photoSnapshot, shalom_order_number: tracking.number,

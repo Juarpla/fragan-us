@@ -31,13 +31,15 @@ if (panel) {
     const dispatch = dispatchFocus
       ? next.querySelector<HTMLDetailsElement>(`[data-dispatch-code="${CSS.escape(dispatchFocus.code)}"]`)
       : null;
-    if (dispatch) dispatch.open = true;
-    const shipment = dispatchFocus && dispatch?.querySelector<HTMLDetailsElement>(`[data-dispatch-shipment="${CSS.escape(dispatchFocus.shipment)}"]`);
-    if (shipment) shipment.open = true;
+    if (dispatch) {
+      dispatch.open = true;
+      dispatch.querySelector<HTMLElement>('[data-dispatch-feedback]')!.textContent = success;
+    }
+    const shipment = dispatchFocus && dispatch?.querySelector<HTMLButtonElement>(`[data-dispatch-open="${CSS.escape(dispatchFocus.shipment)}"]`);
     results.replaceWith(next);
     results = next;
-    feedback.textContent = success;
-    return (shipment ?? dispatch)?.querySelector<HTMLElement>('summary');
+    if (!dispatch) feedback.textContent = success;
+    return shipment ?? dispatch?.querySelector<HTMLElement>('summary');
   }
 
   function setBusy(active: boolean) {
@@ -61,9 +63,8 @@ if (panel) {
       }
     } finally {
       setBusy(false);
-      if (focused && document.activeElement === document.body) {
-        (reopened ?? (button.disabled ? heading : button)).focus({ preventScroll: true });
-      }
+      if (reopened && focused) reopened.focus();
+      else if (focused && document.activeElement === document.body) (button.disabled ? heading : button).focus({ preventScroll: true });
     }
   }
 
@@ -92,6 +93,32 @@ if (panel) {
     }, success);
   });
 
+  panel.addEventListener('click', event => {
+    const control = (event.target as Element).closest<HTMLButtonElement>('[data-dispatch-open], [data-dispatch-cancel]');
+    const dispatch = control?.closest<HTMLElement>('[data-dispatch-code]');
+    if (!control || !dispatch || busy) return;
+    const overview = dispatch.querySelector<HTMLElement>('[data-dispatch-overview]')!;
+    dispatch.querySelector<HTMLElement>('[data-dispatch-feedback]')!.textContent = '';
+
+    if (control.dataset.dispatchOpen) {
+      const editor = dispatch.querySelector<HTMLFormElement>(`[data-dispatch-editor="${CSS.escape(control.dataset.dispatchOpen)}"]`)!;
+      overview.hidden = true;
+      editor.hidden = false;
+      const title = editor.querySelector('h4')!;
+      title.focus({ preventScroll: true });
+      title.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+
+    const editor = control.closest<HTMLFormElement>('[data-dispatch-editor]')!;
+    editor.reset();
+    editor.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(details => { details.open = false; });
+    editor.querySelector<HTMLElement>('[role=alert]')!.textContent = '';
+    editor.hidden = true;
+    overview.hidden = false;
+    dispatch.querySelector<HTMLButtonElement>(`[data-dispatch-open="${CSS.escape(editor.dataset.dispatchEditor!)}"]`)?.focus();
+  });
+
   panel.addEventListener('submit', event => {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || !form.hasAttribute('data-dispatch-form')) return;
@@ -109,7 +136,7 @@ if (panel) {
     const data = new FormData(form, button);
     const complete = data.get('intent') === 'complete';
     if (complete && !window.confirm('¿Marcar el pedido completo como enviado?')) return;
-    const message = complete ? 'Pedido marcado como enviado.' : 'Datos del envío guardados.';
+    const message = complete ? 'Pedido marcado como enviado.' : 'Paquete guardado.';
     void changeOrder(button, alert, form.action, { method: 'POST', body: data }, message, complete ? undefined : {
       code: String(data.get('code')),
       shipment: String(data.get('shipment')),

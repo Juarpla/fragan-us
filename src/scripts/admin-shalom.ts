@@ -112,4 +112,17 @@ export function bindShalomReceipts(panel: HTMLElement) {
     const source = file ?? button.dataset.readShalom;
     if (state && source) void scan(form, state, source);
   });
+
+  panel.addEventListener('reset', event => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement)) return;
+    const state = fields(form);
+    if (!state) return;
+    scans.get(form)?.abort();
+    scans.delete(form);
+    for (const field of [state.number, state.code, state.trackingId]) delete field.dataset.scannedValue;
+    state.button.hidden = !state.button.dataset.readShalom;
+    state.status.textContent = hint;
+    setReading(state, false);
+  });
 }
