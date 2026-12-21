@@ -3,6 +3,7 @@ import { MapPin } from '@lucide/astro';
 import Brand from '../components/Brand.astro';
 import Header from '../components/Header.astro';
 import CartDrawer from '../components/CartDrawer.astro';
+import TikTok from '../components/icons/TikTok.astro';
 import { storeEnv } from '../lib/runtime';
 import '../styles/global.css';
 
@@ -35,6 +36,8 @@ const preview = storeEnv.STOREFRONT_PREVIEW === 'true';
         <div>
           <Brand placement="footer" />
           <p>Perfumes elegidos para tus planes en Perú.</p>
+          <a class="footer-social" href="https://www.tiktok.com/@fraganus.link" target="_blank" rel="noopener noreferrer"
+            aria-label="TikTok de Fraganus, @fraganus.link"><TikTok size={16} /> <span>@fraganus.link</span></a>
         </div>
         <nav aria-label="Explorar Fraganus"><strong>Explora</strong><a href="/perfumes">Perfumes</a><a href="/nosotros">Nosotros</a></nav>
         <nav aria-label="Información de compra"><strong>Tu compra</strong><a href="/envios">Envíos</a><a href="/privacidad">Privacidad</a></nav>
