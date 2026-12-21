@@ -1,6 +1,6 @@
 {
-  "sourceVersion": "4593",
-  "checkedAt": "2026-12-18T16:24:10.861Z",
+  "sourceVersion": "4658",
+  "checkedAt": "2026-12-21T19:52:43.037Z",
   "agencies": [
     {"id":2,"ubigeo":"060701","name":"BAMBAMARCA","address":"AV. TUPAC AMARU 1105, REFERENCIA: AL COSTADO DEL PARADERO AL CUMBE","latitude":-6.677954,"longitude":-78.525601},
     {"id":3,"ubigeo":"010101","name":"CHACHAPOYAS CO DOS DE MAYO","address":"JR. DOS DE MAYO CDRA. 15 S/N CHACHAPOYAS, REFERENCIA: JUNTO A TERMINAL DE COMBIS ETSA","latitude":-6.238673,"longitude":-77.868008},
@@ -18,7 +18,7 @@
     {"id":16,"ubigeo":"150201","name":"BARRANCA","address":"JR. ANDRES REYES BUITRON 416. BARRANCA - BARRANCA – LIMA, REF. A 2 CDRS. DEL PARQUE EL OLVIVAR / A MTRS. DE LA CASA DEL MAESTRO","latitude":-10.752973,"longitude":-77.755445},
     {"id":17,"ubigeo":"021801","name":"AV ENRIQUE MEIGGS","address":"Av. Enrique Meiggs N° 2457.","latitude":-9.09395,"longitude":-78.568466},
     {"id":18,"ubigeo":"080108","name":"CUSCO PARQUE INDUSTRIAL","address":"AV. LAS AMERICAS MZ. E LT. 20, 2DA ETAPA, URB. PARQUE INDUSTRIAL, WANCHAQ - CUSCO, REF. AL FRENTE DE TALLERES PFURO, AL FRENTE DE MEDERERA URPI, PARALELA A LA AV VIA EXPRESA.","latitude":-13.532972,"longitude":-71.944028},
-    {"id":19,"ubigeo":"150801","name":"SALAVERRY HUACHO CO","address":"PROLONGACIÓN salaverry n° 764 huacho - referencia : cruce con la av la paz","latitude":-11.10942,"longitude":-77.599107},
+    {"id":19,"ubigeo":"150801","name":"SAN MARTÍN HUACHO CO","address":"PROLONGACIÓN SAN MARTÍN N.° 1087, REF. AL FRENTE DE LA PAZUELA VÍCTOR RAÚL HAYA DE LA TORRE.","latitude":-11.105487,"longitude":-77.600224},
     {"id":20,"ubigeo":"180301","name":"ILO CO PAMPA INALAMBRICA","address":"URB. CIUDAD DEL PESCADOR, MZ. J LT. 18-19, REFERENCIA: A DOS CUADRAS DEL PODER JUDICIAL","latitude":-17.646727,"longitude":-71.332509},
     {"id":21,"ubigeo":"050101","name":"AYACUCHO CO","address":"AA.HH COMPLEJO ARTESANAL T1 LT1 - ayacucho - rEFERENCIA : a una cuadra de la puerta 2 del terminal terrestre libertadores de AMÉRICA","latitude":-13.134925,"longitude":-74.23266},
     {"id":22,"ubigeo":"150501","name":"CAÑETE SAN VICENTE","address":"AA.HH. VÍCTOR ANDRÉS BELAUNDE MZ. B LT. 12, SAN VICENTE DE CAÑETE - CAÑETE - LIMA","latitude":-13.076518,"longitude":-76.391289},
@@ -505,7 +505,9 @@
     {"id":742,"ubigeo":"021001","name":"HUARI","address":"AV. CIRCUNVALACIÓN BAJA N.° 865. REF: FRENTE A LA PLAZA DE TOROS.","latitude":-9.346706,"longitude":-77.168945},
     {"id":743,"ubigeo":"120101","name":"AV PALIAN","address":"AV. PALIÁN MZ. G - LT. 22, REF. A DOS CDRAS. DEL COLEGIO ASUNCIÓN DE PALIÁN","latitude":-12.032964,"longitude":-75.189687},
     {"id":745,"ubigeo":"140305","name":"MOCHUMI","address":"CALLE SAN MARTÍN N°448, REF. ALTURA DE LA COMISARÍA DE MOCHUMÍ.","latitude":-6.550806,"longitude":-79.86639},
+    {"id":746,"ubigeo":"130102","name":"AV MANCO INCA","address":"CALLE MANCO INCA 0522 PP .JJ, REF. CRUCE CON AV. PUMACAHUA Y A 1 CDRA. DE SEDALIB","latitude":-8.086056,"longitude":-78.999446},
     {"id":747,"ubigeo":"020105","name":"PALMIRA","address":"AV. CENTENARIO N°2371 – BARRIO PALMIRA, REF. AL COSTADO DE VENTA DE COMIDAS PLAZA NORTE","latitude":-9.501917,"longitude":-77.534778},
+    {"id":751,"ubigeo":"070102","name":"AV. JOSÉ GALVEZ BELLAVISTA","address":"AV. JOSE GALVEZ 1383 - BELLAVISTA, CALLAO - CALLAO, REF. A 2 CDRS. DE FARENET DEL ÓVALO LA PERLA","latitude":-12.065984,"longitude":-77.123316},
     {"id":752,"ubigeo":"100111","name":"CAYHUAYNA","address":"AV. PILCOMARCA N.° 133 - CAYHUAYNA - HUÁNUCO REFERENCIA: FRENTE AL GRIFO DELTA.","latitude":-9.95464,"longitude":-76.248556}
   ]
 }
