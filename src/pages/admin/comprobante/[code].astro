@@ -3,6 +3,7 @@ import { ArrowLeft, Copy, Download, Image as ImageIcon, Link2, MessageCircle } f
 import AdminLayout from '../../../layouts/AdminLayout.astro';
 import { guardAdmin, validCode } from '../../../lib/http';
 import { orderWhatsApp } from '../../../lib/admin-orders';
+import { orderTrackingUrl } from '../../../lib/order-sharing';
 import type { OrderRow } from '../../../lib/orders';
 import { shipmentForFile, shipmentFileUrl, shipmentReceiptUrl, validShipmentId } from '../../../lib/order-shipments';
 import { packingPhotoKeys } from '../../../lib/packing-photos';
@@ -22,8 +23,8 @@ const shipment = order && db && await shipmentForFile(db, order.order_code, id, 
 if (!shipment) Astro.response.status = 404;
 const preview = shipment ? shipmentFileUrl(shipment.order_code, shipment.id) : '';
 const download = shipment ? shipmentReceiptUrl(shipment.order_code, shipment.id) : '';
-const trackingLink = shipment ? `/gracias/${shipment.order_code}` : '';
 const origin = publicStoreOrigin(Astro.url);
+const trackingLink = shipment ? orderTrackingUrl(shipment.order_code, origin) : '';
 const whatsapp = order && orderWhatsApp(order, origin);
 const photos = shipment ? packingPhotoKeys(shipment.packing_photo_keys) : [];
 ---
@@ -40,7 +41,7 @@ const photos = shipment ? packingPhotoKeys(shipment.packing_photo_keys) : [];
       </div>
       <div class="checkout-actions">
         <a class="button primary" href={download} download><Download size={17} aria-hidden="true" /> Descargar comprobante</a>
-        <button class="button secondary" type="button" data-copy-value={new URL(trackingLink, origin).href} data-copy-success="Enlace copiado."><Link2 size={17} aria-hidden="true" /> Copiar enlace de seguimiento</button>
+        <button class="button secondary" type="button" data-copy-value={trackingLink} data-copy-success="Enlace copiado."><Link2 size={17} aria-hidden="true" /> Copiar enlace de seguimiento</button>
         <button class="button secondary" type="button" data-copy-proof hidden><ImageIcon size={17} aria-hidden="true" /> Copiar imagen</button>
         {order.is_demo !== 1 && whatsapp && <a class="button whatsapp-support" href={whatsapp.href} target="_blank" rel="noreferrer"><MessageCircle size={17} aria-hidden="true" /> {whatsapp.label}</a>}
         {order.is_demo !== 1 && whatsapp && whatsapp.noticeText && <button class="button secondary" type="button" data-copy-value={whatsapp.noticeText} data-copy-success="Aviso copiado."><Copy size={17} aria-hidden="true" /> Copiar aviso al cliente</button>}

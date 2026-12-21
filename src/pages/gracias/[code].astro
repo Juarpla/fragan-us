@@ -7,7 +7,7 @@ import Base from '../../layouts/Base.astro';
 import { money } from '../../lib/catalog';
 import { checkoutMode, validCode } from '../../lib/http';
 import { shipmentsForOrders } from '../../lib/order-shipments';
-import { orderShareDetails, orderShareTitle, orderTrackingLabel, orderTrackingUrl } from '../../lib/order-sharing';
+import { orderShareDetails, orderShareTitle, orderTrackingCanonicalUrl, orderTrackingLabel, orderTrackingPath, orderTrackingUrl } from '../../lib/order-sharing';
 import { canSubmitReceipt, expireReservations, isPayable, orderItems, type OrderRow } from '../../lib/orders';
 import { publicStoreOrigin, storeEnv } from '../../lib/runtime';
 
@@ -48,6 +48,7 @@ const payable = order && isPayable(order, mode);
 const submitReceipt = order && canSubmitReceipt(order, mode);
 const origin = publicStoreOrigin(Astro.url);
 const trackingUrl = order ? orderTrackingUrl(order.order_code, origin) : '';
+const canonicalUrl = order ? orderTrackingCanonicalUrl(order.order_code, origin) : '';
 const shareText = order ? `${orderShareTitle}\n\n${orderShareDetails(order.order_code, order.customer_name)}\n\n${orderTrackingLabel}` : '';
 const shareDescription = 'Consulta el estado de tu pedido y los datos de envío en Fraganus.';
 const shareImage = new URL('/brand/seguimiento-pedido.jpg', origin).href;
@@ -56,11 +57,11 @@ const shareImageAlt = 'Fraganus. Estamos gestionando tu pedido. Van de reparto m
 ---
 <Base title="Estado del pedido" description={shareDescription} minimal privatePage>
   <Fragment slot="head">{order && <>
-    <link rel="canonical" href={trackingUrl} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={orderShareTitle} />
     <meta property="og:description" content={shareDescription} />
-    <meta property="og:url" content={trackingUrl} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={shareImage} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
@@ -102,7 +103,7 @@ const shareImageAlt = 'Fraganus. Estamos gestionando tu pedido. Van de reparto m
       <div class="checkout-actions">
         {submitReceipt && <a class="button primary" href={`/pago/${order.order_code}`}>{payable ? 'Continuar al pago' : 'Enviar comprobante'} <ArrowRight size={17} aria-hidden="true" /></a>}
         {!payable && <a class={`button ${submitReceipt ? 'secondary' : 'primary'}`} href="/perfumes">Volver a la tienda <ArrowRight size={17} aria-hidden="true" /></a>}
-        <a class="button secondary" href={`/gracias/${order.order_code}`}>Actualizar estado <RefreshCw size={16} aria-hidden="true" /></a>
+        <a class="button secondary" href={orderTrackingPath(order.order_code)}>Actualizar estado <RefreshCw size={16} aria-hidden="true" /></a>
         <WhatsAppSupport label="Soporte por WhatsApp" message={`Hola, necesito ayuda con mi pedido.\n\n${shareText}\n${trackingUrl}`} />
       </div>
     </div> : <div><h1 class="inner-title">Pedido no encontrado</h1><p class="inner-copy">Revisa el código del enlace de confirmación.</p><a class="button primary" href="/">Ir a la tienda <ArrowRight size={17} aria-hidden="true" /></a></div>}
@@ -110,9 +111,16 @@ const shareImageAlt = 'Fraganus. Estamos gestionando tu pedido. Van de reparto m
 </Base>
 
 <script>
+  import { orderTrackingPreviewParam } from '../../lib/order-sharing';
   import { copyValue } from '../../scripts/clipboard-value';
 
   const button = document.querySelector<HTMLButtonElement>('[data-order-share-link]');
+  const address = new URL(location.href);
+  if (button && !address.searchParams.has(orderTrackingPreviewParam)) {
+    address.search += `${address.search ? '&' : '?'}${orderTrackingPreviewParam}`;
+    history.replaceState(history.state, '', address);
+  }
+
   button?.addEventListener('click', async () => {
     const { orderShareLink: url, orderShareTitle: title, orderShareText: text } = button.dataset;
     if (!url) return;

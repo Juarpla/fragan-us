@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Clock3, Copy, Download, Upload } from '@lucide/a
 import Base from '../../layouts/Base.astro';
 import { money } from '../../lib/catalog';
 import { checkoutMode, validCode } from '../../lib/http';
+import { orderTrackingPath } from '../../lib/order-sharing';
 import { canSubmitReceipt, expireReservations, isPayable, type OrderRow } from '../../lib/orders';
 import { storeEnv } from '../../lib/runtime';
 
@@ -70,11 +71,11 @@ const clock = [Math.floor(seconds / 60), seconds % 60].map(part => String(part).
           </form>
         </div>
       </div>
-      <a class="button secondary payment-back" href={`/gracias/${order.order_code}`}><ArrowLeft size={16} aria-hidden="true" /> Volver al pedido</a>
+      <a class="button secondary payment-back" href={orderTrackingPath(order.order_code)}><ArrowLeft size={16} aria-hidden="true" /> Volver al pedido</a>
     </> : <>
       <h1 class="inner-title">{order ? 'Consulta el estado de tu pedido' : 'Pedido no encontrado'}</h1>
       <p class="inner-copy">{order ? 'Revisa el enlace de tu pedido para saber cuál es el siguiente paso.' : 'Revisa el código en el enlace que recibiste.'}</p>
-      <a class="button primary" href={order ? `/gracias/${order.order_code}` : '/'}>{order ? 'Ver estado del pedido' : 'Ir a la tienda'} <ArrowRight size={17} aria-hidden="true" /></a>
+      <a class="button primary" href={order ? orderTrackingPath(order.order_code) : '/'}>{order ? 'Ver estado del pedido' : 'Ir a la tienda'} <ArrowRight size={17} aria-hidden="true" /></a>
     </>}
   </section>
 </Base>

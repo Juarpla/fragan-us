@@ -1,4 +1,5 @@
 import { imageFormat } from '../lib/images';
+import { orderTrackingPath } from '../lib/order-sharing';
 
 function uploadReceipt(body: FormData, onProgress: (value: number) => void, onSent: () => void) {
   return new Promise<{ code?: string; error?: string }>((resolve, reject) => {
@@ -98,7 +99,7 @@ export function setupPaymentReceipt(form: HTMLFormElement) {
         status.textContent = 'Guardando el comprobante…';
       });
       if (!result.code) throw new Error(result.error ?? 'No pudimos registrar el comprobante. Intenta de nuevo.');
-      location.assign(`/gracias/${result.code}`);
+      location.assign(orderTrackingPath(result.code));
       return;
     } catch (failure) {
       error.textContent = failure instanceof Error ? failure.message : 'No pudimos enviar el comprobante.';
