@@ -1,7 +1,13 @@
 import { supplierPhone, type Supplier } from './admin-suppliers';
 import type { OrderItem } from './db';
 
-export type QuoteSupplier = Pick<Supplier, 'id' | 'name' | 'phone'>;
+type SupplierContact = Pick<Supplier, 'id' | 'name' | 'phone'>;
+
+export interface QuoteSupplier extends SupplierContact {
+  costCents: number | null;
+  quotedOn: string | null;
+  terms: string | null;
+}
 
 export interface QuoteLine {
   label: string;
@@ -9,25 +15,28 @@ export interface QuoteLine {
   suppliers: QuoteSupplier[];
 }
 
-export function orderProductLabel({ quantity, name, brand, volume }: OrderItem) {
+export function perfumeLabel({ name, brand, volume }: OrderItem) {
   const fullName = brand ? `${name} de ${brand}` : name;
-  return `${quantity} × ${fullName}${volume ? ` · ${volume} ml` : ''}`;
+  return `${fullName}${volume ? ` · ${volume} ml` : ''}`;
 }
 
-export function quoteGroups(lines: QuoteLine[], selections: ReadonlyMap<number, string> = new Map()) {
-  const groups = new Map<string, { supplier: QuoteSupplier; items: string[] }>();
-  for (const [index, line] of lines.entries()) {
-    const selected = line.suppliers.length === 1 ? line.suppliers[0].id : selections.get(index);
+export function orderProductLabel(item: OrderItem) {
+  return `${item.quantity} × ${perfumeLabel(item)}`;
+}
+
+export function quoteGroups(lines: QuoteLine[]) {
+  const groups = new Map<string, { supplier: SupplierContact; items: { label: string; offer: QuoteSupplier }[] }>();
+  for (const line of lines) {
     for (const supplier of line.suppliers) {
       const group = groups.get(supplier.id) ?? { supplier, items: [] };
-      if (supplier.id === selected) group.items.push(line.label);
+      group.items.push({ label: line.label, offer: supplier });
       groups.set(supplier.id, group);
     }
   }
   return groups;
 }
 
-export function quoteWhatsApp(supplier: QuoteSupplier, items: string[]) {
+export function quoteWhatsApp(supplier: SupplierContact, items: string[]) {
   const phone = supplierPhone(supplier.phone);
   if (!phone || !items.length) return undefined;
   const bullets = items.map(item => `• ${item}`).join('\n');

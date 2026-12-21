@@ -2,6 +2,7 @@ import { money } from './catalog';
 import { loadSupplierQuotes } from './admin-supplier-quotes';
 import { validCode } from './http';
 import { orderCustomerLine, orderShareDetails, orderShareTitle, orderTrackingLabel, orderTrackingUrl } from './order-sharing';
+import { shipmentsForOrders } from './order-shipments';
 import { expireReservations, orderStages, type OrderRow } from './orders';
 
 const dateFormat = new Intl.DateTimeFormat('es-PE', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Lima' });
@@ -78,6 +79,9 @@ export async function loadAdminOrders(db: D1Database, request: Request, url: URL
       ORDER BY COALESCE(shipped_at, created_at) DESC, order_code DESC LIMIT ? OFFSET ?`)
     .bind(...terms, limit + 1, (page - 1) * limit).all<OrderRow>();
   const orders = orderResult.results.slice(0, limit);
-  const supplierQuotes = await loadSupplierQuotes(db, orders);
-  return { orders, supplierQuotes, filter, query, page, hasNext: orderResult.results.length > limit, label: stages.find(stage => stage.id === filter)?.label };
+  const [supplierQuotes, shipments] = await Promise.all([
+    loadSupplierQuotes(db, orders),
+    shipmentsForOrders(db, orders.filter(order => ['PAID', 'PACKING', 'SHIPPED'].includes(order.status)).map(order => order.order_code)),
+  ]);
+  return { orders, supplierQuotes, shipments, filter, query, page, hasNext: orderResult.results.length > limit, label: stages.find(stage => stage.id === filter)?.label };
 }

@@ -3,20 +3,21 @@ import { ArrowUpRight, Copy } from '@lucide/astro';
 import { shalomTrackingLink, shalomTrackingUrl, type ShalomTracking } from '../lib/shalom-tracking';
 
 interface Props {
+  titleId: string;
   tracking: ShalomTracking;
   trackingId: string | null;
   hasReceipt: boolean;
 }
 
-const { tracking, trackingId, hasReceipt } = Astro.props;
+const { titleId, tracking, trackingId, hasReceipt } = Astro.props;
 const officialLink = shalomTrackingLink(trackingId, tracking.code);
 const values = [
   { label: 'N.º de orden', value: tracking.number, feedback: 'Número de orden copiado.' },
   { label: 'Código de orden', value: tracking.code, feedback: 'Código de orden copiado.' },
 ].filter(item => item.value);
 ---
-<section class="order-dispatch shalom-tracking" aria-labelledby="shalom-tracking-title" data-copy-region>
-  <h2 id="shalom-tracking-title">Seguimiento con Shalom</h2>
+<section class="order-dispatch shalom-tracking" aria-labelledby={titleId} data-copy-region>
+  <h3 id={titleId}>Seguimiento con Shalom</h3>
   <p class="muted">{officialLink !== shalomTrackingUrl
     ? 'Abre el rastreo oficial para consultar el estado en vivo.'
     : values.length === 2 ? 'Ingresa estos datos en la web de Shalom.'

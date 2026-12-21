@@ -1,5 +1,4 @@
 import { save } from './admin-ui';
-import { bindSupplierQuotes } from './admin-supplier-quotes';
 import { bindShalomReceipts } from './admin-shalom';
 import { maxPackingPhotoBytes, maxPackingPhotos } from '../lib/packing-photos';
 
@@ -13,9 +12,10 @@ if (panel) {
   const heading = panel.querySelector<HTMLElement>('#order-list')!;
   let results = panel.querySelector<HTMLElement>('[data-order-results]')!;
   let busy = false;
-  bindSupplierQuotes(results);
 
-  async function update(success: string, dispatchCode?: string) {
+  interface DispatchFocus { code: string; shipment: string }
+
+  async function update(success: string, dispatchFocus?: DispatchFocus) {
     const url = new URL(search.action);
     url.pathname += '/lista';
     url.searchParams.set('p', results.dataset.page ?? '1');
@@ -28,15 +28,16 @@ if (panel) {
     const next = new DOMParser().parseFromString(await response.text(), 'text/html')
       .querySelector<HTMLElement>('[data-order-results]');
     if (!next) throw new Error();
-    const dispatch = dispatchCode
-      ? next.querySelector<HTMLDetailsElement>(`[data-dispatch-code="${CSS.escape(dispatchCode)}"]`)
+    const dispatch = dispatchFocus
+      ? next.querySelector<HTMLDetailsElement>(`[data-dispatch-code="${CSS.escape(dispatchFocus.code)}"]`)
       : null;
     if (dispatch) dispatch.open = true;
+    const shipment = dispatchFocus && dispatch?.querySelector<HTMLDetailsElement>(`[data-dispatch-shipment="${CSS.escape(dispatchFocus.shipment)}"]`);
+    if (shipment) shipment.open = true;
     results.replaceWith(next);
     results = next;
-    bindSupplierQuotes(results);
     feedback.textContent = success;
-    return dispatch?.querySelector<HTMLElement>('summary');
+    return (shipment ?? dispatch)?.querySelector<HTMLElement>('summary');
   }
 
   function setBusy(active: boolean) {
@@ -46,7 +47,7 @@ if (panel) {
     if (active) feedback.textContent = '';
   }
 
-  async function changeOrder(button: HTMLButtonElement, alert: HTMLElement, url: string, init: RequestInit, success: string, dispatchCode?: string) {
+  async function changeOrder(button: HTMLButtonElement, alert: HTMLElement, url: string, init: RequestInit, success: string, dispatchFocus?: DispatchFocus) {
     if (busy || button.disabled) return;
     const focused = document.activeElement === button;
     let reopened: HTMLElement | null | undefined;
@@ -54,7 +55,7 @@ if (panel) {
     try {
       if (!await save(button, alert, url, init)) return;
       try {
-        reopened = await update(success, dispatchCode);
+        reopened = await update(success, dispatchFocus);
       } catch {
         feedback.textContent = `${success} Pulsa «Actualizar pedidos» para ver los cambios.`;
       }
@@ -98,16 +99,20 @@ if (panel) {
     const button = event.submitter instanceof HTMLButtonElement
       ? event.submitter : form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const alert = form.querySelector<HTMLElement>('[role=alert]')!;
-    const input = form.querySelector<HTMLInputElement>('input[name=packingPhotos]')!;
-    const photos = Array.from(input.files ?? []);
-    if (photos.length > maxPackingPhotos || photos.some(photo => photo.size > maxPackingPhotoBytes)) {
+    const input = form.querySelector<HTMLInputElement>('input[name=packingPhotos]');
+    const photos = Array.from(input?.files ?? []);
+    if (input && (photos.length > maxPackingPhotos || photos.some(photo => photo.size > maxPackingPhotoBytes))) {
       alert.textContent = `Adjunta hasta ${maxPackingPhotos} fotos de 5 MB cada una.`;
       input.focus();
       return;
     }
-    void changeOrder(button, alert, form.action, {
-      method: 'POST', body: new FormData(form, button),
-    }, button.value === 'save' ? 'Datos guardados. El pedido sigue en preparación.' : 'Datos de envío guardados.',
-    form.closest<HTMLDetailsElement>('[data-dispatch-code]')?.dataset.dispatchCode);
+    const data = new FormData(form, button);
+    const complete = data.get('intent') === 'complete';
+    if (complete && !window.confirm('¿Marcar el pedido completo como enviado?')) return;
+    const message = complete ? 'Pedido marcado como enviado.' : 'Datos del envío guardados.';
+    void changeOrder(button, alert, form.action, { method: 'POST', body: data }, message, complete ? undefined : {
+      code: String(data.get('code')),
+      shipment: String(data.get('shipment')),
+    });
   });
 }

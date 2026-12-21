@@ -1,24 +1,23 @@
 ---
-import { ArrowRight, Copy, Download, KeyRound, Link2, RefreshCw, Share2 } from '@lucide/astro';
+import { ArrowRight, Copy, Link2, RefreshCw, Share2 } from '@lucide/astro';
 import OrderTimeline from '../../components/OrderTimeline.astro';
-import ShalomTracking from '../../components/ShalomTracking.astro';
+import OrderShipmentTracking from '../../components/OrderShipmentTracking.astro';
 import WhatsAppSupport from '../../components/WhatsAppSupport.astro';
 import Base from '../../layouts/Base.astro';
 import { money } from '../../lib/catalog';
 import { checkoutMode, validCode } from '../../lib/http';
+import { shipmentsForOrders } from '../../lib/order-shipments';
 import { orderShareDetails, orderShareTitle, orderTrackingLabel, orderTrackingUrl } from '../../lib/order-sharing';
 import { canSubmitReceipt, expireReservations, isPayable, orderItems, type OrderRow } from '../../lib/orders';
 import { publicStoreOrigin, storeEnv } from '../../lib/runtime';
 
 const code = Astro.params.code;
 type OrderStatus = Pick<OrderRow, 'order_code' | 'customer_name' | 'items_json' | 'total_cents' | 'status' | 'is_demo' | 'created_at' | 'preparation_started_at' |
-  'shipped_at' | 'pickup_password' | 'shipping_receipt_key' | 'shipping_method' | 'shalom_order_number' | 'shalom_order_code' |
-  'shalom_tracking_id'>;
+  'shipped_at' | 'shipping_method'>;
 const db = storeEnv.DB;
 const order = validCode(code) && db && await expireReservations(db).then(() => db.prepare(
   `SELECT order_code, customer_name, items_json, total_cents, status, is_demo, created_at, preparation_started_at,
-    shipped_at, pickup_password, shipping_receipt_key, shipping_method, shalom_order_number, shalom_order_code,
-    shalom_tracking_id FROM orders WHERE order_code = ?`,
+    shipped_at, shipping_method FROM orders WHERE order_code = ?`,
 ).bind(code).first<OrderStatus>());
 if (!order) Astro.response.status = 404;
 Astro.response.headers.set('Cache-Control', 'private, no-store');
@@ -34,6 +33,9 @@ const message: Record<string, string> = {
   CANCELLED: 'El pedido fue cancelado.',
 };
 const items = order ? orderItems(order.items_json) : [];
+const shipments = db && order && order.status === 'SHIPPED'
+  ? (await shipmentsForOrders(db, [order.order_code])).get(order.order_code) ?? []
+  : [];
 const legacySlugs = [...new Set(items.filter(item => !item.volume).map(item => item.slug))];
 const legacyVolumes = new Map<string, number>();
 if (db && legacySlugs.length) {
@@ -48,6 +50,8 @@ const origin = publicStoreOrigin(Astro.url);
 const trackingUrl = order ? orderTrackingUrl(order.order_code, origin) : '';
 const shareText = order ? `${orderShareTitle}\n\n${orderShareDetails(order.order_code, order.customer_name)}\n\n${orderTrackingLabel}` : '';
 const shareDescription = 'Consulta el estado de tu pedido y los datos de envío en Fraganus.';
+const shareImage = new URL('/brand/seguimiento-pedido.jpg', origin).href;
+const shareImageAlt = 'Fraganus. Estamos gestionando tu pedido. Van de reparto morada con el logo de la tienda.';
 
 ---
 <Base title="Estado del pedido" description={shareDescription} minimal privatePage>
@@ -57,7 +61,14 @@ const shareDescription = 'Consulta el estado de tu pedido y los datos de envío 
     <meta property="og:title" content={orderShareTitle} />
     <meta property="og:description" content={shareDescription} />
     <meta property="og:url" content={trackingUrl} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareImageAlt} />
   </>}</Fragment>
   <section class="container inner-section">
     {order ? <div class="order-result">
@@ -68,10 +79,6 @@ const shareDescription = 'Consulta el estado de tu pedido y los datos de envío 
         <p class="muted">Código del pedido</p>
         <code class="order-code">{order.order_code}</code>
         {order.status !== 'CANCELLED' && <OrderTimeline order={order} />}
-        {order.status === 'SHIPPED' && order.shipping_method === 'SHALOM' &&
-          <ShalomTracking tracking={{ number: order.shalom_order_number, code: order.shalom_order_code }}
-            trackingId={order.shalom_tracking_id}
-            hasReceipt={Boolean(order.shipping_receipt_key)} />}
         <details class="order-items">
           <summary>Detalle del pedido</summary>
           <ul>{items.map(item => {
@@ -80,23 +87,7 @@ const shareDescription = 'Consulta el estado de tu pedido y los datos de envío 
           })}</ul>
         </details>
         <p class="order-freight"><span>Total</span><strong>{money(order.total_cents)}</strong></p>
-        {order.status === 'SHIPPED' && (order.shipping_receipt_key || order.pickup_password) && (
-          <section class="order-dispatch" aria-labelledby="order-dispatch-title">
-            <h2 id="order-dispatch-title">Recojo en agencia</h2>
-            <div class="order-dispatch-actions">
-              {order.shipping_receipt_key && <a class="button secondary" href={`/api/orders/shipping-receipt?code=${order.order_code}`} download><Download size={17} aria-hidden="true" /> Descargar comprobante de envío</a>}
-              {order.pickup_password && <details class="pickup-disclosure" data-copy-region>
-                <summary><KeyRound size={17} aria-hidden="true" /> <span>Clave de recojo</span></summary>
-                <div class="pickup-value">
-                  <code>{order.pickup_password}</code>
-                  <button type="button" class="icon-button" data-copy-value={order.pickup_password} data-copy-success="Clave copiada." aria-label="Copiar clave de recojo"><Copy size={17} aria-hidden="true" /></button>
-                </div>
-                <p class="muted pickup-status" role="status" data-copy-message></p>
-                <input aria-label="Clave para copiar" readonly data-copy-fallback hidden />
-              </details>}
-            </div>
-          </section>
-        )}
+        <OrderShipmentTracking {shipments} shalom={order.shipping_method === 'SHALOM'} />
         <div class="order-share" data-copy-region>
           <p class="muted">Guarda el enlace para consultar el estado de tu pedido.</p>
           <div class="order-share-actions">

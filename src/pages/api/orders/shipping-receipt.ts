@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { validCode } from '../../../lib/http';
+import { shipmentForFile, validShipmentId } from '../../../lib/order-shipments';
 import { storeEnv } from '../../../lib/runtime';
 
 const headers = {
@@ -12,13 +13,13 @@ const headers = {
 export const GET: APIRoute = async ({ url }) => {
   const { DB: db, RECEIPTS_BUCKET: bucket } = storeEnv;
   const code = url.searchParams.get('code');
+  const shipmentId = url.searchParams.get('envio');
   const missing = () => new Response(null, { status: 404, headers });
-  if (!db || !bucket || !validCode(code)) return missing();
-  const order = await db.prepare("SELECT shipping_receipt_key FROM orders WHERE order_code = ? AND status = 'SHIPPED'")
-    .bind(code).first<{ shipping_receipt_key: string | null }>();
-  if (!order?.shipping_receipt_key) return missing();
-  const receipt = await bucket.get(order.shipping_receipt_key);
-  const extension = order.shipping_receipt_key.split('.').at(-1);
+  if (!db || !bucket || !validCode(code) || (shipmentId !== null && !validShipmentId(shipmentId))) return missing();
+  const shipment = await shipmentForFile(db, code, shipmentId, 'customer', true);
+  if (!shipment?.shipping_receipt_key) return missing();
+  const receipt = await bucket.get(shipment.shipping_receipt_key);
+  const extension = shipment.shipping_receipt_key.split('.').at(-1);
   if (!receipt || !extension || !['pdf', 'jpg', 'png', 'webp'].includes(extension)) return missing();
   return new Response(receipt.body, {
     headers: {

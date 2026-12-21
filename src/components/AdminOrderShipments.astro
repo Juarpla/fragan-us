@@ -1,0 +1,95 @@
+---
+import { ArrowUpRight, PackagePlus, Truck } from '@lucide/astro';
+import AdminShalomFields from './AdminShalomFields.astro';
+import { shipmentFileUrl, type OrderShipment } from '../lib/order-shipments';
+import { maxPackingPhotos, packingPhotoKeys } from '../lib/packing-photos';
+import { shalomTrackingLink } from '../lib/shalom-tracking';
+import type { OrderRow } from '../lib/orders';
+
+interface Props { order: OrderRow; shipments: OrderShipment[] }
+const { order, shipments } = Astro.props;
+const shipped = order.status === 'SHIPPED';
+const entries = shipped ? shipments : [...shipments, null];
+const code = order.order_code;
+---
+<details class="admin-editor admin-dispatch" data-dispatch-code={code}>
+  <summary><Truck size={18} aria-hidden="true" /> {shipped ? 'Envíos del pedido' : 'Registrar envíos'}{shipments.length > 0 && ` (${shipments.length})`}</summary>
+  <div class="dispatch-packages">
+    {entries.map((shipment, index) => {
+      const id = shipment?.id ?? crypto.randomUUID();
+      const receiptView = shipment?.shipping_receipt_key ? shipmentFileUrl(code, id) : undefined;
+      const photos = packingPhotoKeys(shipment?.packing_photo_keys ?? '[]');
+      return <details class="admin-editor dispatch-package" data-dispatch-shipment={id} open={!shipment && !shipments.length}>
+        <summary>
+          {!shipment && <PackagePlus size={17} aria-hidden="true" />}
+          {shipment ? `Envío ${index + 1}${shipment.reference ? ` · ${shipment.reference}` : ''}` : 'Agregar envío parcial'}
+        </summary>
+        <form data-dispatch-form class="admin-editor-form" action="/api/admin/dispatch" method="post" enctype="multipart/form-data">
+          <input type="hidden" name="intent" value="save-package" />
+          <input type="hidden" name="code" value={code} />
+          <input type="hidden" name="shipment" value={id} />
+          <input type="hidden" name="version" value={shipment?.version ?? 0} />
+          <label class="field">Proveedor o referencia
+            <input name="reference" value={shipment?.reference ?? ''} maxlength="100" placeholder="Ej. Luxury o paquete de Trujillo" />
+            <span class="muted">Puedes escribir cualquier proveedor. Esta referencia es interna.</span>
+          </label>
+          <label class="field">Comprobante del transportista
+            <input name="receipt" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" />
+            <span class="muted">PDF, JPG, PNG o WebP, hasta 8 MB.{receiptView && ' Adjunta un archivo para reemplazar el comprobante guardado.'}</span>
+          </label>
+          {receiptView && <div class="admin-dispatch-receipt">
+            <a class="inline-link" href={shipped ? `/admin/comprobante/${code}?envio=${id}` : receiptView} target="_blank" rel="noreferrer">
+              Ver comprobante guardado <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+            {!shipment?.shipping_receipt_key?.endsWith('.pdf') && <a href={receiptView} target="_blank" rel="noreferrer">
+              <img src={receiptView} alt="Ampliar comprobante del transportista" width="180" height="120" loading="lazy" />
+            </a>}
+          </div>}
+          {order.shipping_method === 'SHALOM' && <AdminShalomFields {shipment} {receiptView} {shipped} />}
+          <label class="field">Fotos del embalaje
+            <input name="packingPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+            <span class="muted">Hasta {maxPackingPhotos} fotos en JPG, PNG o WebP, de 5 MB cada una.{photos.length > 0 && ' Si eliges nuevas fotos, reemplazarán las de este envío.'}</span>
+          </label>
+          {photos.length > 0 && <div class="admin-packing-gallery">
+            <p class="muted">Fotos guardadas</p>
+            <ul>{photos.map((_, index) => {
+              const url = shipmentFileUrl(code, id, index + 1);
+              return <li><a href={url} target="_blank" rel="noreferrer">
+                <img src={url} alt={`Ampliar foto del embalaje ${index + 1}`} width="180" height="135" loading="lazy" />
+              </a></li>;
+            })}</ul>
+          </div>}
+          <label class="field">Clave de recojo
+            <input name="password" maxlength="80" value={shipment?.pickup_password ?? ''} autocomplete="off" />
+          </label>
+          <div class="admin-editor-actions">
+            {shipped && order.shipping_method === 'SHALOM' && shipment && <a class="button secondary"
+              href={shalomTrackingLink(shipment.shalom_tracking_id, shipment.shalom_order_code)} target="_blank" rel="noreferrer">
+              Verificar en Shalom <ArrowUpRight size={15} aria-hidden="true" />
+            </a>}
+            <button class="button secondary" type="submit">{shipment ? 'Guardar cambios del envío' : 'Guardar envío parcial'}</button>
+          </div>
+          <p class="error-message" role="alert"></p>
+        </form>
+      </details>;
+    })}
+    {!shipped && shipments.length > 0 && <form class="dispatch-complete" data-dispatch-form action="/api/admin/dispatch" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="intent" value="complete" />
+      <input type="hidden" name="code" value={code} />
+      <p class="muted">Cuando hayas registrado todos los paquetes, marca el pedido como enviado. El cliente podrá consultar sus datos de recojo y rastreo.</p>
+      <button class="button primary" type="submit">Marcar pedido como enviado</button>
+      <p class="error-message" role="alert"></p>
+    </form>}
+  </div>
+</details>
+
+<style>
+  .dispatch-packages { display: grid; gap: 8px; max-width: 670px; }
+  .dispatch-package summary { background: #f7f2fa; overflow-wrap: anywhere; }
+  .dispatch-package .admin-editor-form { max-width: none; }
+  .admin-dispatch-receipt { display: grid; justify-items: start; gap: 8px; }
+  .admin-dispatch-receipt img { display: block; width: min(100%, 180px); height: auto; aspect-ratio: 3 / 2; object-fit: contain; border: 1px solid var(--line); border-radius: 8px; }
+  .admin-packing-gallery { margin-top: 0; }
+  .dispatch-complete { display: grid; justify-items: start; gap: 8px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .dispatch-complete .muted { font-size: .875rem; }
+</style>

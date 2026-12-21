@@ -1,0 +1,37 @@
+---
+import { Copy, Download, KeyRound } from '@lucide/astro';
+import ShalomTracking from './ShalomTracking.astro';
+import { shipmentReceiptUrl, type OrderShipment } from '../lib/order-shipments';
+
+interface Props { shipments: OrderShipment[]; shalom: boolean }
+const { shipments, shalom } = Astro.props;
+---
+{shipments.length > 0 && <section class="order-dispatch order-shipments" aria-labelledby="order-shipments-title">
+  <h2 id="order-shipments-title">{shipments.length === 1 ? 'Datos del envío' : `Envíos de tu pedido (${shipments.length})`}</h2>
+  {shipments.map((shipment, index) => <section class="order-shipment" aria-label={`Envío ${index + 1}`}>
+    {shipments.length > 1 && <h3>Envío {index + 1}</h3>}
+    {shalom && <ShalomTracking titleId={`shalom-tracking-${index + 1}`}
+      tracking={{ number: shipment.shalom_order_number, code: shipment.shalom_order_code }}
+      trackingId={shipment.shalom_tracking_id} hasReceipt={Boolean(shipment.shipping_receipt_key)} />}
+    {shipment.shipping_receipt_key || shipment.pickup_password ? <div class="order-dispatch-actions">
+      {shipment.shipping_receipt_key && <a class="button secondary" href={shipmentReceiptUrl(shipment.order_code, shipment.id)} download>
+        <Download size={17} aria-hidden="true" /> Descargar comprobante de envío
+      </a>}
+      {shipment.pickup_password && <details class="pickup-disclosure" data-copy-region>
+        <summary><KeyRound size={17} aria-hidden="true" /> <span>Clave de recojo</span></summary>
+        <div class="pickup-value">
+          <code>{shipment.pickup_password}</code>
+          <button type="button" class="icon-button" data-copy-value={shipment.pickup_password} data-copy-success="Clave copiada." aria-label="Copiar clave de recojo"><Copy size={17} aria-hidden="true" /></button>
+        </div>
+        <p class="muted pickup-status" role="status" data-copy-message></p>
+        <input aria-label="Clave para copiar" readonly data-copy-fallback hidden />
+      </details>}
+    </div> : !shalom && <p class="muted">Datos de recojo pendientes.</p>}
+  </section>)}
+</section>}
+
+<style>
+  .order-shipment + .order-shipment { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+  .order-shipment h3 { color: var(--purple-deep); font-size: .95rem; }
+  .order-shipment .order-dispatch { border: 0; padding: 0; }
+</style>

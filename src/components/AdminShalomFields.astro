@@ -1,30 +1,27 @@
 ---
 import { LoaderCircle, ScanLine } from '@lucide/astro';
-import type { OrderRow } from '../lib/orders';
+import type { OrderShipment } from '../lib/order-shipments';
 import { shalomCodePattern, shalomNumberPattern } from '../lib/shalom-tracking';
 
 interface Props {
-  order: Pick<OrderRow, 'order_code' | 'status' | 'shipping_receipt_key' | 'shalom_order_number' | 'shalom_order_code' |
-    'shalom_tracking_id'>;
+  shipment: OrderShipment | null;
+  receiptView?: string;
+  shipped: boolean;
 }
 
-const { order } = Astro.props;
-const savedReceipt = order.shipping_receipt_key ? `/api/admin/dispatch-file?code=${order.order_code}` : undefined;
+const { shipment, receiptView, shipped } = Astro.props;
 ---
 <fieldset data-shalom-fields>
   <legend>Rastreo de Shalom</legend>
-  <input type="hidden" name="previousShalomNumber" value={order.shalom_order_number ?? ''} />
-  <input type="hidden" name="previousShalomCode" value={order.shalom_order_code ?? ''} />
-  <input type="hidden" name="previousShalomTrackingId" value={order.shalom_tracking_id ?? ''} />
   <div class="shalom-inputs">
     <label class="field">N.º de orden
-      <input name="shalomNumber" value={order.shalom_order_number ?? ''} maxlength="10" pattern={shalomNumberPattern} inputmode="numeric" autocomplete="off" />
+      <input name="shalomNumber" value={shipment?.shalom_order_number ?? ''} maxlength="10" pattern={shalomNumberPattern} inputmode="numeric" autocomplete="off" />
     </label>
     <label class="field">Código de orden
-      <input name="shalomCode" value={order.shalom_order_code ?? ''} maxlength="4" pattern={shalomCodePattern} autocomplete="off" autocapitalize="characters" spellcheck="false" />
+      <input name="shalomCode" value={shipment?.shalom_order_code ?? ''} maxlength="4" pattern={shalomCodePattern} autocomplete="off" autocapitalize="characters" spellcheck="false" />
     </label>
   </div>
-  <button class="button secondary" type="button" data-read-shalom={savedReceipt ?? ''} hidden={!savedReceipt}>
+  <button class="button secondary" type="button" data-read-shalom={receiptView ?? ''} hidden={!receiptView}>
     <ScanLine size={17} aria-hidden="true" /> Leer comprobante
   </button>
   <p class="muted shalom-reading shalom-status" role="status">
@@ -35,12 +32,12 @@ const savedReceipt = order.shipping_receipt_key ? `/api/admin/dispatch-file?code
     <summary>Enlace del transportista</summary>
     <div class="shalom-carrier-fields">
       <label class="field">Enlace oficial o ID del QR
-        <input name="shalomTrackingId" value={order.shalom_tracking_id ?? ''} maxlength="160" autocomplete="off" spellcheck="false" />
+        <input name="shalomTrackingId" value={shipment?.shalom_tracking_id ?? ''} maxlength="160" autocomplete="off" spellcheck="false" />
         <span class="muted">Si se detecta el QR, se rellena automáticamente. También puedes pegar el enlace de Shalom.</span>
       </label>
     </div>
   </details>
-  {order.status !== 'SHIPPED' && <p class="muted shalom-reading">El cliente verá el rastreo cuando marques el pedido como enviado.</p>}
+  {!shipped && <p class="muted shalom-reading">El rastreo se muestra al cliente al marcar el pedido completo como enviado.</p>}
 </fieldset>
 
 <style>

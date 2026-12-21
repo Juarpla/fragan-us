@@ -4,7 +4,8 @@ import AdminLayout from '../../../layouts/AdminLayout.astro';
 import { guardAdmin, validCode } from '../../../lib/http';
 import { orderWhatsApp } from '../../../lib/admin-orders';
 import type { OrderRow } from '../../../lib/orders';
-import { packingPhotoKeys, packingPhotoUrl } from '../../../lib/packing-photos';
+import { shipmentForFile, shipmentFileUrl, shipmentReceiptUrl, validShipmentId } from '../../../lib/order-shipments';
+import { packingPhotoKeys } from '../../../lib/packing-photos';
 import { publicStoreOrigin, storeEnv } from '../../../lib/runtime';
 
 const denied = await guardAdmin(Astro.request, storeEnv);
@@ -13,29 +14,33 @@ Astro.response.headers.set('Cache-Control', 'private, no-store');
 Astro.response.headers.set('Referrer-Policy', 'no-referrer');
 
 const { code } = Astro.params;
-const order = validCode(code) && await storeEnv.DB?.prepare("SELECT * FROM orders WHERE order_code = ? AND status = 'SHIPPED' AND shipping_receipt_key IS NOT NULL")
-  .bind(code).first<OrderRow>();
-if (!order) Astro.response.status = 404;
-const preview = `/api/admin/dispatch-file?code=${code}`;
-const download = `/api/orders/shipping-receipt?code=${code}`;
+const id = Astro.url.searchParams.get('envio');
+const db = storeEnv.DB;
+const order = db && validCode(code) && (id === null || validShipmentId(id)) && await db
+  .prepare("SELECT * FROM orders WHERE order_code = ? AND status = 'SHIPPED'").bind(code).first<OrderRow>();
+const shipment = order && db && await shipmentForFile(db, order.order_code, id, 'customer', true);
+if (!shipment) Astro.response.status = 404;
+const preview = shipment ? shipmentFileUrl(shipment.order_code, shipment.id) : '';
+const download = shipment ? shipmentReceiptUrl(shipment.order_code, shipment.id) : '';
+const trackingLink = shipment ? `/gracias/${shipment.order_code}` : '';
 const origin = publicStoreOrigin(Astro.url);
 const whatsapp = order && orderWhatsApp(order, origin);
-const photos = order ? packingPhotoKeys(order.packing_photo_keys) : [];
+const photos = shipment ? packingPhotoKeys(shipment.packing_photo_keys) : [];
 ---
 <AdminLayout title="Comprobante de envío" current="pedidos">
   <section class="panel admin-section" data-copy-region>
     <a class="inline-link admin-back-link" href="/admin/pedidos?estado=SHIPPED"><ArrowLeft size={16} aria-hidden="true" /> Volver a enviados</a>
-    <h2>{order ? 'Comprobante de envío' : 'Comprobante no disponible'}</h2>
-    {order && <>
-      <p class="muted">{order.order_code}</p>
+    <h2>{shipment ? 'Comprobante de envío' : 'Comprobante no disponible'}</h2>
+    {order && shipment && <>
+      <p class="muted">{order.order_code}{shipment.reference && ` · ${shipment.reference}`}</p>
       <div class="admin-proof">
-        {order.shipping_receipt_key?.endsWith('.pdf')
+        {shipment.shipping_receipt_key?.endsWith('.pdf')
           ? <iframe src={preview} title="Vista previa del comprobante de envío en PDF"></iframe>
           : <img src={preview} alt="Comprobante del transportista" data-proof-image />}
       </div>
       <div class="checkout-actions">
         <a class="button primary" href={download} download><Download size={17} aria-hidden="true" /> Descargar comprobante</a>
-        <button class="button secondary" type="button" data-copy-value={new URL(download, origin).href} data-copy-success="Enlace copiado."><Link2 size={17} aria-hidden="true" /> Copiar enlace</button>
+        <button class="button secondary" type="button" data-copy-value={new URL(trackingLink, origin).href} data-copy-success="Enlace copiado."><Link2 size={17} aria-hidden="true" /> Copiar enlace de seguimiento</button>
         <button class="button secondary" type="button" data-copy-proof hidden><ImageIcon size={17} aria-hidden="true" /> Copiar imagen</button>
         {order.is_demo !== 1 && whatsapp && <a class="button whatsapp-support" href={whatsapp.href} target="_blank" rel="noreferrer"><MessageCircle size={17} aria-hidden="true" /> {whatsapp.label}</a>}
         {order.is_demo !== 1 && whatsapp && whatsapp.noticeText && <button class="button secondary" type="button" data-copy-value={whatsapp.noticeText} data-copy-success="Aviso copiado."><Copy size={17} aria-hidden="true" /> Copiar aviso al cliente</button>}
@@ -46,7 +51,7 @@ const photos = order ? packingPhotoKeys(order.packing_photo_keys) : [];
         <h3 id="packing-gallery-title">Fotos del embalaje</h3>
         <ul>
           {photos.map((_, index) => {
-            const url = packingPhotoUrl(order.order_code, index + 1);
+            const url = shipmentFileUrl(order.order_code, shipment.id, index + 1);
             return <li><a href={url} target="_blank" rel="noreferrer"><img src={url} alt={`Foto del embalaje ${index + 1}`} width="240" height="180" loading="lazy" /></a></li>;
           })}
         </ul>
