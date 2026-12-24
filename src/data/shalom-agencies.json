@@ -1,6 +1,6 @@
 {
-  "sourceVersion": "4658",
-  "checkedAt": "2026-12-21T19:52:43.037Z",
+  "sourceVersion": "4736",
+  "checkedAt": "2026-12-24T17:22:46.724Z",
   "agencies": [
     {"id":2,"ubigeo":"060701","name":"BAMBAMARCA","address":"AV. TUPAC AMARU 1105, REFERENCIA: AL COSTADO DEL PARADERO AL CUMBE","latitude":-6.677954,"longitude":-78.525601},
     {"id":3,"ubigeo":"010101","name":"CHACHAPOYAS CO DOS DE MAYO","address":"JR. DOS DE MAYO CDRA. 15 S/N CHACHAPOYAS, REFERENCIA: JUNTO A TERMINAL DE COMBIS ETSA","latitude":-6.238673,"longitude":-77.868008},
@@ -24,7 +24,7 @@
     {"id":22,"ubigeo":"150501","name":"CAÑETE SAN VICENTE","address":"AA.HH. VÍCTOR ANDRÉS BELAUNDE MZ. B LT. 12, SAN VICENTE DE CAÑETE - CAÑETE - LIMA","latitude":-13.076518,"longitude":-76.391289},
     {"id":23,"ubigeo":"110201","name":"PROLONG LUIS MASSARO","address":"PROLONGACION LUIS MASSARO N°247 - CHINCHA ALTA","latitude":-13.417292,"longitude":-76.139622},
     {"id":24,"ubigeo":"120114","name":"AV MARISCAL CASTILLA PARQ INDUSTRIAL","address":"AV MARISCAL CASTILLA 2769 RefERENCIA : Frente al colegio Andres bello","latitude":-12.042875,"longitude":-75.226721},
-    {"id":25,"ubigeo":"140106","name":"AV VICTOR R. HAYA CO","address":"av. VÍCTOR RAUL HAYA DE LA TORRE 2470 La Victoria - Chiclayo REFERENCIA : ENTRE LA VIA EVITAMIENTO Y PANAMERICANA","latitude":-6.800376,"longitude":-79.830527},
+    {"id":25,"ubigeo":"140106","name":"AV VICTOR R. HAYA","address":"av. VÍCTOR RAUL HAYA DE LA TORRE 2470 La Victoria - Chiclayo REFERENCIA : ENTRE LA VIA EVITAMIENTO Y PANAMERICANA","latitude":-6.800376,"longitude":-79.830527},
     {"id":26,"ubigeo":"120201","name":"CONCEPCION","address":"CARRETERA CENTRAL LT. 7 - MZ. E5, CONCEPCIÓN - CONCEPCIÓN - JUNÍN, REF. ESQUINA CON TUPAC AMARU","latitude":-11.918186,"longitude":-75.322057},
     {"id":27,"ubigeo":"100101","name":"JR MAYRO","address":"JR. MAYRO N° 344, REF. A UNA CDRA. DEL PARQUE SAN PEDRO","latitude":-9.931906,"longitude":-76.246646},
     {"id":28,"ubigeo":"060801","name":"JAEN CO","address":"AV. PAKAMMUROS CUADRA 6 S/N - referencia: ESQUINA CON CALLE LIBERTAD N° 490","latitude":-5.709847,"longitude":-78.803058},
@@ -500,6 +500,7 @@
     {"id":730,"ubigeo":"130105","name":"URB MANUEL AREVALO","address":"MZ. B21 LT. 05 URB MANUEL AREVALO III ETAPA B, REF. CRUCE CON AV. CAHUIDE A UNA CDRA. DEL COMPLEJO DEPORTIVO PAZ Y AMISTAD","latitude":-8.072806,"longitude":-79.061049},
     {"id":732,"ubigeo":"020105","name":"HUARAZ INDEPENDENCIA","address":"JR. CANDELARIA VILLAR N. 631, REF. ESQUINA CON CON JR. HUAYLAS CASA DE 4 PISOS AMARILLO","latitude":-9.518169,"longitude":-77.53261},
     {"id":734,"ubigeo":"030104","name":"CURAHUASI","address":"AV. PANAMERICANA S/N. REF. AL COSTADO DE LA COOPERTIVA SAN PEDRO.","latitude":-13.539399,"longitude":-72.695055},
+    {"id":735,"ubigeo":"140106","name":"CHOSICA DEL NORTE CO","address":"MZ. 1 LOTE 1C-2 URB. LOTIZACION CHOSICA DEL NORTE, REF. A MEDIA CDRA. DE LA INTERSECCIÓN CON CALLE SAN MARTIN / A UNOS MTS. DE ALBORADA EVENTOS Y RECEPCIONES","latitude":-6.842362,"longitude":-79.829417},
     {"id":736,"ubigeo":"080108","name":"AV. HUAYRUROPATA","address":"AV. TOMASA TITO CONDEMAYTA N1706, REF. AL COSTADO DEL TERMINAL DE SICUANI DE BUSES RÁPIDOS POR LA VIA DEL IPD","latitude":-13.527112,"longitude":-71.957251},
     {"id":741,"ubigeo":"080101","name":"COLLASUYO","address":"FRACCIÓN A, MZ. O - LT. 12. URB. UCCHULLO. REF. INGRESA POR LA AV. UNIVERSITARIA Y AVANZA UNA CDRA. DESDE LA PUERTA N.° 6 DE LA UNSAAC, EN DIRECCIÓN A LA AV. COLLASUYO.","latitude":-13.519445,"longitude":-71.960971},
     {"id":742,"ubigeo":"021001","name":"HUARI","address":"AV. CIRCUNVALACIÓN BAJA N.° 865. REF: FRENTE A LA PLAZA DE TOROS.","latitude":-9.346706,"longitude":-77.168945},
