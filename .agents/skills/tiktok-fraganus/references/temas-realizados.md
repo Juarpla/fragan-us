@@ -35,6 +35,9 @@
 | El último fin de semana · Serie continua | Mateo compra dos pasajes antes de preguntarle a Sofía. La pareja atraviesa un fin de semana entre la oficina, el gimnasio, una feria bajo el sol, la playa de noche, una salida de invierno y la cena donde toma una decisión en común. La edición ampliada aclara que Mateo viaja a Arequipa y Sofía se queda en Lima. Incluye seis perfumes árabes de Fraganus con sus fotografías: Ana Abiyedh, Hayaati, Opulent Dubai, Hawas for Him, Khamrah Qahwa y Yara Moi. | `media/fraganus-el-ultimo-fin-de-semana-01-oficina.mp4`, `media/fraganus-el-ultimo-fin-de-semana-02-gimnasio.mp4`, `media/fraganus-el-ultimo-fin-de-semana-03-feria.mp4`, `media/fraganus-el-ultimo-fin-de-semana-04-playa.mp4`, `media/fraganus-el-ultimo-fin-de-semana-05-invierno.mp4`, `media/fraganus-el-ultimo-fin-de-semana-06-cena.mp4` |
 | Perfumes árabes · ¿Por qué triunfan? | En la versión corregida, Leo confunde su perfume de diseñador de S/ 500 con uno árabe de S/ 120 en una prueba a ciegas. Ambos huelen muy parecido. Historia y precios ficticios. Las redes sociales y el precio ayudan a explicar el interés por estas fragancias. | `media/fraganus-perfumes-arabes-prueba-a-ciegas-tiktok.mp4`, máster `media/fraganus-perfumes-arabes-prueba-a-ciegas.mp4`, versión cinematográfica `media/fraganus-perfumes-arabes-prueba-a-ciegas-cine.mp4`, edición corregida `media/fraganus-perfumes-arabes-cine-500-vs-120.mp4` |
 | ¿Un perfume inspirado es una falsificación? | Lucía busca un regalo para su hermana. Un caso de la alerta Digemid 025-2026 ilustra cómo una falsificación puede llevar un lote real. La revisión abre con Lucía examinando el frasco y presenta un ejemplo ficticio de uso de marca ajena sin permiso para vender un perfume como original. | `media/fraganus-inspirado-o-falsificacion.mp4`, revisión `media/fraganus-inspirado-o-falsificacion-v2.mp4` |
+| ¿Dulce y fresco con este calor? | En una terraza limeña, Inés compara un perfume de vainilla y praliné con uno frutal de maracuyá. Le gustan los dos y elige el que le apetece llevar al almuerzo. Historia ficticia y reacción subjetiva. | `media/fraganus-dulce-con-calor.mp4` |
+| ¿A qué huele un perfume limpio? | Lucía prueba tres tiras en una perfumería. Identifica asociaciones distintas con jabón, ropa recién lavada y un almizcle suave cercano a la piel. La prueba ilustrada ayuda a describir qué se entiende por limpio. | `media/fraganus-perfume-limpio.mp4` |
+| ¿El café reinicia el olfato? | Diego compara la costumbre de oler café entre perfumes con un estudio exploratorio que comparó café, limón y aire. Termina haciendo una pausa y tomando una sola tira. | `media/fraganus-cafe-entre-perfumes.mp4` |
 
 ## On-screen follow titles
 
@@ -57,3 +60,15 @@
 
 1. Aprende a reconocer un perfume falso
 2. Distingue inspiración y falsificación
+
+**¿Dulce y fresco con este calor?**
+
+1. Elige tu dulzor de verano
+
+**¿A qué huele un perfume limpio?**
+
+1. Descubre a qué huele limpio
+
+**¿El café reinicia el olfato?**
+
+1. Pon a prueba tu olfato
