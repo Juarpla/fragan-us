@@ -31,11 +31,11 @@ const { shipment, receiptView } = Astro.props;
     <span data-shalom-status>Al adjuntar el comprobante, revisa los datos detectados o escríbelos aquí.</span>
   </p>
   <details>
-    <summary>Enlace de rastreo {shipment?.shalom_tracking_id && '· Guardado'}</summary>
+    <summary>Enlace de rastreo {shipment?.shalom_tracking_id ? '· Guardado' : '· Sin ID del QR'}</summary>
     <div class="shalom-carrier-fields">
       <label class="field">Enlace oficial o ID del QR
         <input name="shalomTrackingId" value={shipment?.shalom_tracking_id ?? ''} maxlength="160" autocomplete="off" spellcheck="false" />
-        <span class="muted">Si se detecta el QR, se rellena automáticamente. También puedes pegar el enlace de Shalom.</span>
+        <span class="muted">El enlace directo usa el ID del QR y el código de orden. Si la lectura no detecta el ID, puedes pegar el enlace directo de Shalom.</span>
       </label>
     </div>
   </details>

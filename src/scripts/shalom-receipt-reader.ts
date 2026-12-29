@@ -55,7 +55,10 @@ function crop(source: HTMLCanvasElement, fraction: number, grayscale = false, in
 
 function qrData({ canvas, context }: ReturnType<typeof makeCanvas>) {
   const image = context.getImageData(0, 0, canvas.width, canvas.height);
-  const scan = () => jsQR(image.data, canvas.width, canvas.height, { inversionAttempts: 'dontInvert' })?.data;
+  const scan = () => {
+    const data = jsQR(image.data, canvas.width, canvas.height, { inversionAttempts: 'dontInvert' })?.data;
+    return data && (readShalomTrackingId(data) || numberFromQr(data)) ? data : undefined;
+  };
   let result = scan();
   if (!result) {
     for (let i = 0; i < image.data.length; i += 4) {
@@ -69,16 +72,19 @@ function qrData({ canvas, context }: ReturnType<typeof makeCanvas>) {
 
 function readQr(canvas: HTMLCanvasElement) {
   const upper = qrData(crop(canvas, .66));
-  if (upper) return upper;
+  if (upper && readShalomTrackingId(upper)) return upper;
 
-  // Printed Shalom tickets place the QR below the order details, slightly to the right.
-  const width = canvas.width * .32;
-  const height = canvas.height * .19;
-  const focused = makeCanvas(520, Math.ceil(520 * height / width));
+  // Some tickets have a promotional QR above the shipment details.
+  const width = canvas.width * .46;
+  const height = canvas.height * .30;
+  const focused = makeCanvas(640, Math.round(640 * height / width));
   focused.context.filter = 'grayscale(1)';
-  focused.context.drawImage(canvas, canvas.width * .40, canvas.height * .17,
+  focused.context.drawImage(canvas, canvas.width * .30, canvas.height * .16,
     width, height, 0, 0, focused.canvas.width, focused.canvas.height);
-  return qrData(focused) ?? '';
+  const centered = qrData(focused);
+  if (centered && readShalomTrackingId(centered)) return centered;
+
+  return qrData(crop(canvas, 1)) ?? centered ?? upper ?? '';
 }
 
 function consensus(values: (string | null)[]) {

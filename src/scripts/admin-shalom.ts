@@ -60,10 +60,14 @@ export function bindShalomReceipts(panel: HTMLElement) {
         }
       }
       status.textContent = disagrees
-        ? 'El comprobante muestra datos distintos. Revisa el número y el código antes de guardar.'
+        ? 'El comprobante muestra datos distintos. Revisa el número, el código y el ID del QR antes de guardar.'
         : detected.number && detected.code
-        ? 'Detectamos los dos datos. Compáralos con el comprobante antes de guardar.'
-        : detected.number || detected.code
+        ? trackingId.value.trim()
+          ? 'Detectamos los datos de rastreo. Compáralos con el comprobante antes de guardar.'
+          : 'Detectamos el número y el código. Agrega el ID del QR o el enlace oficial para activar el rastreo directo.'
+        : detected.trackingId
+          ? 'Detectamos el ID del QR. Revisa el número y el código en el comprobante antes de guardar.'
+          : detected.number || detected.code
           ? 'Detectamos un dato. Puedes revisarlo y añadir el otro.'
           : 'No pudimos leer los datos. Puedes ingresarlos si los tienes.';
     } catch {
