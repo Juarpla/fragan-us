@@ -1,6 +1,6 @@
 {
-  "sourceVersion": "dee5282f40223208",
-  "checkedAt": "2026-12-27T17:02:06.396Z",
+  "sourceVersion": "3c4dadd527a7915f",
+  "checkedAt": "2026-12-30T17:50:06.421Z",
   "agencies": [
     {"id":2,"ubigeo":"060701","name":"BAMBAMARCA","address":"AV. TUPAC AMARU 1105, REFERENCIA: AL COSTADO DEL PARADERO AL CUMBE","latitude":-6.677954,"longitude":-78.525601},
     {"id":3,"ubigeo":"010101","name":"CHACHAPOYAS CO DOS DE MAYO","address":"JR. DOS DE MAYO CDRA. 15 S/N CHACHAPOYAS, REFERENCIA: JUNTO A TERMINAL DE COMBIS ETSA","latitude":-6.238673,"longitude":-77.868008},
