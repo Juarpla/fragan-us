@@ -1,0 +1,35 @@
+# Fraganus
+
+> Fraganus es una tienda en línea de perfumes árabes y de diseñador con envíos a todo el Perú. Publica en español y muestra los precios en soles peruanos (PEN). Sus guías ayudan a elegir una fragancia según los gustos, el clima y la ocasión.
+
+Para comprobar el precio y la disponibilidad de un perfume, consulta su ficha en el catálogo. Verifica la marca, la concentración y el volumen en mililitros antes de comparar dos presentaciones. La ficha también puede incluir la familia olfativa y las notas de salida, corazón y fondo.
+
+Las guías explican cómo elegir y usar perfumes. Que una fragancia aparezca en un artículo no significa que esté a la venta. La duración y la proyección pueden variar según la piel y el entorno.
+
+## Tienda y catálogo
+
+- [Inicio de Fraganus](https://fraganus.link/): Perfumes destacados y recomendaciones para empezar a explorar la tienda.
+- [Catálogo de perfumes](https://fraganus.link/perfumes): Permite buscar por nombre, marca, familia olfativa o nota y combinar filtros de clima, ocasión y preferencia.
+- [Clima cálido](https://fraganus.link/perfumes?f=calido): Fragancias que la tienda recomienda para días de calor.
+- [Clima fresco](https://fraganus.link/perfumes?f=fresco): Selección para temperaturas más bajas.
+- [Día a día](https://fraganus.link/perfumes?f=diario): Perfumes para uso cotidiano.
+- [Noche y eventos](https://fraganus.link/perfumes?f=noche): Opciones para salir de noche o asistir a una celebración.
+
+## Compra, pago y recojo
+
+- [Pagos y envíos en Perú](https://fraganus.link/envios): El cliente elige una agencia, paga los perfumes por Yape o Plin y adjunta el comprobante. Fraganus verifica el pago antes de preparar el pedido. Shalom es el transportista preferente. El transportista fija y cobra el flete por separado al recoger el pedido.
+- [Ayuda y contacto](https://fraganus.link/#ayuda): Preguntas frecuentes sobre la compra y acceso a la atención por WhatsApp.
+- [Sobre Fraganus](https://fraganus.link/nosotros): Cómo selecciona la tienda sus perfumes árabes importados.
+- [Privacidad](https://fraganus.link/privacidad): Uso de los datos de contacto, los comprobantes de pago y la información de entrega.
+
+## Guías para elegir y cuidar un perfume
+
+- [Todas las guías de Fraganus](https://fraganus.link/guias): Artículos sobre fragancias, ingredientes, lugares de origen y tradiciones de perfumería.
+- [Costa, sierra y selva del Perú](https://fraganus.link/guias/perfumes-costa-sierra-selva-peru): Cómo tener en cuenta el calor, la humedad y los cambios de temperatura al elegir un perfume.
+- [Oficina, salidas y regalos](https://fraganus.link/guias/perfume-oficina-salida-regalo): Qué considerar al compartir un espacio o elegir una fragancia para otra persona.
+- [Familias olfativas](https://fraganus.link/guias/como-leer-familia-olfativa): Cómo interpretar las notas, los acordes y las familias de una ficha de perfume.
+- [EDT, EDP y extrait](https://fraganus.link/guias/edt-edp-extrait): Qué indican las etiquetas de concentración y por qué dos versiones pueden oler distinto.
+- [Cómo probar un perfume](https://fraganus.link/guias/como-probar-perfume): Cómo comparar muestras y observar la evolución del aroma en la piel.
+- [Duración, proyección y estela](https://fraganus.link/guias/duracion-proyeccion-y-estela): Diferencias entre cuánto persiste un aroma, a qué distancia se percibe y qué rastro deja.
+- [Cómo guardar un perfume](https://fraganus.link/guias/como-guardar-perfume): Consejos para proteger el frasco de la luz, el calor y las fugas al viajar.
+- [Mapa de guías en XML](https://fraganus.link/sitemap.xml): Lista automática de las direcciones de todas las guías publicadas, incluidas las nuevas.
